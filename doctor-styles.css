@@ -1,0 +1,1810 @@
+/**
+ * doctor.css
+ * التنسيقات الخاصة بلوحة تحكم الدكتور - بنفس نمط الطالب (ألوان فاتحة)
+ */
+
+/* ============================================
+   🎨 1. المتغيرات - ألوان فاتحة وناعمة
+   ============================================ */
+:root {
+    /* الألوان الأساسية - فاتحة وناعمة */
+    --dr-primary-light: #4A6FA5;
+    --dr-primary-soft: #6B8FC4;
+    --dr-primary-gold: #E8C84A;
+    --dr-gold-soft: #F5E6A3;
+    --dr-gold-light: #FAF0D8;
+    /* درجات الأزرق الفاتح */
+    --dr-blue-50: #F0F4F8;
+    --dr-blue-100: #E8EEF5;
+    --dr-blue-200: #D5DEE7;
+    --dr-blue-300: #B5C8D9;
+    /* درجات الرمادي */
+    --dr-gray-50: #F8FAFC;
+    --dr-gray-100: #F1F5F9;
+    --dr-gray-200: #E2E8F0;
+    --dr-gray-300: #CBD5E1;
+    --dr-gray-400: #94A3B8;
+    --dr-gray-500: #64748B;
+    --dr-gray-600: #475569;
+    --dr-gray-700: #334155;
+    /* ألوان الحالات */
+    --dr-success: #2D7D5A;
+    --dr-success-light: #E3F5EC;
+    --dr-danger: #B33A3A;
+    --dr-danger-light: #FDE8E8;
+    --dr-warning: #8A6D2B;
+    --dr-warning-light: #FEF6E0;
+    /* خلفيات */
+    --dr-bg-page: #F0F4F8;
+    --dr-bg-white: #FFFFFF;
+    --dr-bg-soft: #F7FAFD;
+    --dr-bg-card: rgba(255, 255, 255, 0.95);
+    --dr-border: #E2E8F0;
+    /* الظلال - خفيفة */
+    --dr-shadow-sm: 0 2px 12px rgba(74, 111, 165, 0.06);
+    --dr-shadow: 0 4px 20px rgba(74, 111, 165, 0.08);
+    --dr-shadow-md: 0 8px 32px rgba(74, 111, 165, 0.10);
+    --dr-shadow-lg: 0 12px 48px rgba(74, 111, 165, 0.12);
+    /* الزوايا المدورة */
+    --dr-radius-sm: 8px;
+    --dr-radius: 12px;
+    --dr-radius-lg: 16px;
+    --dr-radius-xl: 20px;
+    --dr-radius-2xl: 24px;
+    --dr-radius-full: 40px;
+    /* الانتقالات */
+    --dr-transition: all 0.25s ease;
+    --dr-transition-slow: all 0.4s ease;
+}
+
+/* ============================================
+   📦 2. إعادة تعيين واستايلات عامة
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(145deg, #F0F4F8 0%, #E8EEF5 100%);
+    font-family: 'Segoe UI', 'Tajawal', 'Cairo', system-ui, sans-serif;
+    color: var(--dr-gray-700);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+    /* خلفية مزخرفة ناعمة */
+    body::before {
+        content: '';
+        position: fixed;
+        top: -30%;
+        right: -20%;
+        width: 60%;
+        height: 80%;
+        background: radial-gradient(ellipse, rgba(232, 200, 74, 0.06) 0%, transparent 70%);
+        z-index: 0;
+        pointer-events: none;
+        border-radius: 50%;
+    }
+
+    body::after {
+        content: '';
+        position: fixed;
+        bottom: -30%;
+        left: -20%;
+        width: 60%;
+        height: 80%;
+        background: radial-gradient(ellipse, rgba(74, 111, 165, 0.04) 0%, transparent 70%);
+        z-index: 0;
+        pointer-events: none;
+        border-radius: 50%;
+    }
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+/* ============================================
+   🧭 4. رأس الصفحة
+   ============================================ */
+.main-header {
+    background: var(--dr-bg-white);
+    border-radius: var(--dr-radius-xl);
+    padding: 12px 24px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--dr-shadow-sm);
+    border: 1px solid rgba(74, 111, 165, 0.06);
+    backdrop-filter: blur(10px);
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.menu-toggle-btn {
+    background: rgba(232, 200, 74, 0.10);
+    border: 1px solid rgba(232, 200, 74, 0.15);
+    cursor: pointer;
+    padding: 10px;
+    border-radius: var(--dr-radius);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    transition: var(--dr-transition);
+}
+
+    .menu-toggle-btn:hover {
+        background: var(--dr-primary-gold);
+        border-color: var(--dr-primary-gold);
+    }
+
+        .menu-toggle-btn:hover span {
+            background: var(--dr-gray-700);
+        }
+
+    .menu-toggle-btn span {
+        width: 22px;
+        height: 2px;
+        background: var(--dr-primary-gold);
+        border-radius: 2px;
+        transition: var(--dr-transition);
+    }
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.doctor-logo-img {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--dr-radius);
+    object-fit: cover;
+    background: var(--dr-bg-soft);
+    padding: 6px;
+    border: 1px solid rgba(74, 111, 165, 0.06);
+}
+
+.logo-text h2 {
+    color: var(--dr-gray-700);
+    font-size: 1.2rem;
+    margin: 0;
+    font-weight: 700;
+}
+
+.logo-text span {
+    color: var(--dr-primary-gold);
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.logout-btn {
+    background: rgba(232, 200, 74, 0.10);
+    border: 1px solid rgba(232, 200, 74, 0.15);
+    color: var(--dr-primary-gold);
+    cursor: pointer;
+    padding: 8px 18px;
+    border-radius: var(--dr-radius);
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: var(--dr-transition);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+    .logout-btn:hover {
+        background: var(--dr-primary-gold);
+        color: var(--dr-gray-700);
+        transform: translateY(-1px);
+    }
+
+/* ============================================
+   🏠 5. رسالة الترحيب
+   ============================================ */
+.welcome-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 50px 20px;
+    background: var(--dr-bg-white);
+    border-radius: var(--dr-radius-xl);
+    margin-bottom: 24px;
+    border: 1px solid rgba(74, 111, 165, 0.04);
+    box-shadow: var(--dr-shadow-sm);
+}
+
+    .welcome-message i {
+        font-size: 3.5rem;
+        color: var(--dr-primary-gold);
+        margin-bottom: 16px;
+    }
+
+    .welcome-message h3 {
+        font-size: 1.4rem;
+        margin-bottom: 8px;
+        color: var(--dr-gray-700);
+    }
+
+    .welcome-message p {
+        font-size: 0.85rem;
+        color: var(--dr-gray-500);
+    }
+
+/* ============================================
+   📐 6. المسار الأكاديمي
+   ============================================ */
+.academic-path {
+    background: var(--dr-bg-white);
+    border-radius: var(--dr-radius-lg);
+    padding: 12px 20px;
+    margin-bottom: 24px;
+    box-shadow: var(--dr-shadow-sm);
+    border: 1px solid rgba(74, 111, 165, 0.04);
+    width: 100%;
+    transition: var(--dr-transition);
+}
+
+    .academic-path:hover {
+        box-shadow: var(--dr-shadow);
+    }
+
+.path-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.path-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--dr-bg-soft);
+    padding: 6px 15px;
+    border-radius: var(--dr-radius-full);
+    font-size: 0.8rem;
+    transition: var(--dr-transition);
+    border: 1px solid rgba(74, 111, 165, 0.04);
+    flex: 1;
+    justify-content: center;
+    min-width: 120px;
+}
+
+    .path-item:hover {
+        background: rgba(232, 200, 74, 0.06);
+        transform: translateY(-1px);
+    }
+
+    .path-item i {
+        color: var(--dr-primary-gold);
+        font-size: 0.8rem;
+    }
+
+.path-label {
+    color: var(--dr-gray-500);
+    font-weight: 500;
+}
+
+.path-value {
+    color: var(--dr-gray-700);
+    font-weight: 700;
+}
+
+/* ============================================
+   🔧 7. شريط الاختيار
+   ============================================ */
+.selection-bar {
+    background: var(--dr-bg-white);
+    border-radius: var(--dr-radius);
+    padding: 6px 12px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    box-shadow: var(--dr-shadow-sm);
+    border: 1px solid rgba(74, 111, 165, 0.04);
+}
+
+.selection-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    min-width: 150px;
+}
+
+    .selection-group label {
+        font-weight: 600;
+        color: var(--dr-gray-700);
+        font-size: 0.75rem;
+        white-space: nowrap;
+    }
+
+        .selection-group label i {
+            color: var(--dr-primary-gold);
+            margin-left: 4px;
+            font-size: 0.7rem;
+        }
+
+    .selection-group select {
+        flex: 1;
+        padding: 4px 8px;
+        border: 2px solid var(--dr-border);
+        border-radius: var(--dr-radius-sm);
+        background: var(--dr-bg-soft);
+        color: var(--dr-gray-700);
+        font-size: 0.75rem;
+        cursor: pointer;
+        transition: var(--dr-transition);
+    }
+
+        .selection-group select:focus {
+            outline: none;
+            border-color: var(--dr-primary-gold);
+            box-shadow: 0 0 0 3px rgba(232, 200, 74, 0.10);
+        }
+
+.report-icon-btn {
+    background: var(--dr-primary-gold);
+    border: none;
+    padding: 4px 12px;
+    border-radius: var(--dr-radius-full);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    font-size: 0.7rem;
+    color: var(--dr-gray-700);
+    transition: var(--dr-transition);
+}
+
+    .report-icon-btn:hover {
+        background: #D4B040;
+        transform: scale(1.02);
+    }
+
+/* ============================================
+   📑 8. التبويبات
+   ============================================ */
+.tabs-container {
+    display: flex;
+    gap: 8px;
+    background: var(--dr-bg-white);
+    padding: 6px;
+    border-radius: var(--dr-radius-full);
+    margin-bottom: 24px;
+    box-shadow: var(--dr-shadow-sm);
+    border: 1px solid rgba(74, 111, 165, 0.04);
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 8px 16px;
+    border: none;
+    background: transparent;
+    border-radius: var(--dr-radius-full);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: var(--dr-gray-500);
+    transition: var(--dr-transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+    .tab-btn i {
+        font-size: 0.85rem;
+    }
+
+    .tab-btn.active {
+        background: linear-gradient(135deg, var(--dr-primary-light), var(--dr-primary-soft));
+        color: white;
+    }
+
+        .tab-btn.active i {
+            color: var(--dr-primary-gold);
+        }
+
+    .tab-btn:hover:not(.active) {
+        background: var(--dr-gray-50);
+        color: var(--dr-gray-700);
+    }
+
+.tab-content {
+    display: none;
+}
+
+    .tab-content.active {
+        display: block;
+        animation: fadeIn 0.3s ease;
+    }
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   🛠️ 9. شريط الأدوات
+   ============================================ */
+.toolbar {
+    background: var(--dr-bg-white);
+    border-radius: var(--dr-radius);
+    padding: 8px 12px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--dr-shadow-sm);
+    border: 1px solid rgba(74, 111, 165, 0.04);
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background: var(--dr-bg-soft);
+    border-radius: var(--dr-radius-full);
+    padding: 3px 12px;
+    flex: 1;
+    min-width: 200px;
+    transition: var(--dr-transition);
+    border: 2px solid transparent;
+}
+
+    .search-box:focus-within {
+        border-color: var(--dr-primary-gold);
+        box-shadow: 0 0 0 3px rgba(232, 200, 74, 0.08);
+    }
+
+    .search-box i {
+        color: var(--dr-gray-400);
+        margin-left: 6px;
+        font-size: 0.75rem;
+    }
+
+    .search-box input {
+        border: none;
+        background: transparent;
+        padding: 6px 0;
+        width: 100%;
+        outline: none;
+        color: var(--dr-gray-700);
+        font-size: 0.75rem;
+    }
+
+        .search-box input::placeholder {
+            color: var(--dr-gray-400);
+            font-size: 0.7rem;
+        }
+
+.select-filter {
+    padding: 6px 10px;
+    border: 2px solid var(--dr-border);
+    border-radius: var(--dr-radius-sm);
+    background: var(--dr-bg-soft);
+    color: var(--dr-gray-700);
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: var(--dr-transition);
+}
+
+    .select-filter:focus {
+        outline: none;
+        border-color: var(--dr-primary-gold);
+    }
+
+.action-buttons {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+/* ============================================
+   🔘 10. الأزرار
+   ============================================ */
+.btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: var(--dr-radius-sm);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.7rem;
+    transition: var(--dr-transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+    .btn i {
+        font-size: 0.75rem;
+    }
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--dr-primary-light), var(--dr-primary-soft));
+    color: white;
+}
+
+    .btn-primary:hover {
+        background: var(--dr-primary-gold);
+        color: var(--dr-gray-700);
+        transform: translateY(-1px);
+    }
+
+.btn-success {
+    background: var(--dr-success);
+    color: white;
+}
+
+    .btn-success:hover {
+        background: #236B4E;
+        transform: translateY(-1px);
+    }
+
+.btn-danger {
+    background: var(--dr-danger);
+    color: white;
+}
+
+    .btn-danger:hover {
+        background: #8F2E2E;
+        transform: translateY(-1px);
+    }
+
+.btn-secondary {
+    background: var(--dr-gray-500);
+    color: white;
+}
+
+    .btn-secondary:hover {
+        background: var(--dr-gray-600);
+        transform: translateY(-1px);
+    }
+
+.btn-info {
+    background: var(--dr-primary-soft);
+    color: white;
+}
+
+    .btn-info:hover {
+        background: var(--dr-primary-light);
+        transform: translateY(-1px);
+    }
+
+/* ============================================
+   📊 11. الجداول
+   ============================================ */
+.table-wrapper {
+    background: var(--dr-bg-white);
+    border-radius: var(--dr-radius-lg);
+    overflow-x: auto;
+    box-shadow: var(--dr-shadow-sm);
+    border: 1px solid rgba(74, 111, 165, 0.04);
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.75rem;
+}
+
+    .data-table thead tr {
+        background: linear-gradient(135deg, var(--dr-primary-light), var(--dr-primary-soft));
+    }
+
+    .data-table th {
+        padding: 10px 8px;
+        text-align: center;
+        color: white;
+        font-weight: 600;
+        font-size: 0.75rem;
+        border-left: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+        .data-table th:last-child {
+            border-left: none;
+        }
+
+        .data-table th i {
+            color: var(--dr-primary-gold);
+            margin-left: 5px;
+        }
+
+    .data-table td {
+        padding: 8px 6px;
+        text-align: center;
+        border-bottom: 1px solid var(--dr-border);
+        color: var(--dr-gray-600);
+        font-size: 0.75rem;
+        background: var(--dr-bg-white);
+    }
+
+    .data-table tbody tr {
+        transition: var(--dr-transition);
+    }
+
+        .data-table tbody tr:hover td {
+            background: var(--dr-gray-50);
+        }
+
+        .data-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+/* ============================================
+   📝 12. حقول الإدخال
+   ============================================ */
+.grade-input {
+    width: 60px;
+    padding: 6px;
+    border: 2px solid var(--dr-border);
+    border-radius: var(--dr-radius-sm);
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--dr-gray-700);
+    transition: var(--dr-transition);
+    background: var(--dr-bg-soft);
+}
+
+    .grade-input:focus {
+        outline: none;
+        border-color: var(--dr-primary-gold);
+        box-shadow: 0 0 0 3px rgba(232, 200, 74, 0.10);
+        background: var(--dr-bg-white);
+    }
+
+    .grade-input.error {
+        border-color: var(--dr-danger);
+        background: var(--dr-danger-light);
+    }
+
+/* ============================================
+   🏷️ 13. حالة الدرجة
+   ============================================ */
+.status-badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: var(--dr-radius-full);
+    font-size: 0.65rem;
+    font-weight: 600;
+}
+
+.status-pass {
+    background: var(--dr-success-light);
+    color: var(--dr-success);
+}
+
+.status-warning {
+    background: var(--dr-warning-light);
+    color: var(--dr-warning);
+}
+
+.status-fail {
+    background: var(--dr-danger-light);
+    color: var(--dr-danger);
+}
+
+.status-empty {
+    background: var(--dr-gray-100);
+    color: var(--dr-gray-500);
+}
+
+/* ============================================
+   ⚡ 14. أزرار الإجراءات
+   ============================================ */
+.action-icons {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+}
+
+    .action-icons i {
+        cursor: pointer;
+        font-size: 0.8rem;
+        transition: var(--dr-transition);
+        padding: 4px;
+        border-radius: var(--dr-radius-sm);
+    }
+
+    .action-icons .fa-save {
+        color: var(--dr-success);
+    }
+
+        .action-icons .fa-save:hover {
+            background: var(--dr-success);
+            color: white;
+            transform: scale(1.05);
+        }
+
+    .action-icons .fa-trash-alt {
+        color: var(--dr-danger);
+    }
+
+        .action-icons .fa-trash-alt:hover {
+            background: var(--dr-danger);
+            color: white;
+            transform: scale(1.05);
+        }
+
+    .action-icons .fa-undo-alt {
+        color: var(--dr-gray-500);
+    }
+
+        .action-icons .fa-undo-alt:hover {
+            background: var(--dr-gray-500);
+            color: white;
+            transform: scale(1.05);
+        }
+
+/* ============================================
+   📋 15. القائمة الجانبية
+   ============================================ */
+.sidebar-menu {
+    position: fixed;
+    top: 0;
+    right: -320px;
+    width: 280px;
+    height: 100%;
+    background: var(--dr-bg-white);
+    box-shadow: var(--dr-shadow-lg);
+    z-index: 1050;
+    transition: right 0.3s ease;
+    overflow-y: auto;
+    direction: rtl;
+    border-left: 1px solid rgba(74, 111, 165, 0.04);
+}
+
+    .sidebar-menu.open {
+        right: 0;
+    }
+
+.menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(4px);
+    z-index: 1040;
+    display: none;
+}
+
+    .menu-overlay.show {
+        display: block;
+    }
+
+.sidebar-header {
+    background: linear-gradient(135deg, var(--dr-primary-light), var(--dr-primary-soft));
+    padding: 24px 20px;
+    text-align: center;
+    position: relative;
+    border-bottom: 3px solid var(--dr-primary-gold);
+}
+
+    .sidebar-header h3 {
+        color: white;
+        margin: 0;
+        font-size: 1.1rem;
+        font-weight: 600;
+    }
+
+    .sidebar-header p {
+        color: var(--dr-gold-light);
+        font-size: 0.7rem;
+        margin-top: 6px;
+    }
+
+.close-sidebar {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--dr-transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .close-sidebar:hover {
+        background: var(--dr-primary-gold);
+        color: var(--dr-gray-700);
+        transform: rotate(90deg);
+    }
+
+.main-menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu-main-item {
+    border-bottom: 1px solid var(--dr-border);
+}
+
+.menu-main-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    color: var(--dr-gray-700);
+    font-weight: 700;
+    font-size: 0.9rem;
+    background: var(--dr-gray-50);
+    cursor: default;
+}
+
+    .menu-main-title i {
+        width: 24px;
+        color: var(--dr-primary-gold);
+        font-size: 0.9rem;
+    }
+
+.menu-sub-items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    background: var(--dr-bg-white);
+    display: block !important;
+}
+
+    .menu-sub-items li {
+        border-top: 1px solid var(--dr-border);
+    }
+
+    .menu-sub-items button {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 20px 10px 28px;
+        width: 100%;
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: var(--dr-gray-600);
+        font-size: 0.85rem;
+        font-weight: 500;
+        text-align: right;
+        transition: var(--dr-transition);
+    }
+
+        .menu-sub-items button i {
+            width: 22px;
+            font-size: 0.85rem;
+            color: var(--dr-primary-gold);
+        }
+
+        .menu-sub-items button:hover {
+            background: var(--dr-gray-50);
+            color: var(--dr-gray-700);
+            padding-right: 28px;
+        }
+
+/* ============================================
+   📄 16. نافذة التقارير المنبثقة
+   ============================================ */
+.report-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--dr-bg-white);
+    border-radius: var(--dr-radius-lg);
+    box-shadow: var(--dr-shadow-lg);
+    padding: 16px;
+    z-index: 1100;
+    display: none;
+    min-width: 240px;
+    border: 1px solid rgba(74, 111, 165, 0.04);
+    direction: rtl;
+}
+
+.report-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--dr-border);
+}
+
+    .report-modal-header strong {
+        color: var(--dr-gray-700);
+        font-size: 0.85rem;
+    }
+
+    .report-modal-header button {
+        background: none;
+        border: none;
+        font-size: 1rem;
+        cursor: pointer;
+        color: var(--dr-gray-500);
+    }
+
+.report-option {
+    padding: 6px 10px;
+    cursor: pointer;
+    border-radius: var(--dr-radius-sm);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: var(--dr-transition);
+    font-size: 0.75rem;
+    color: var(--dr-gray-700);
+}
+
+    .report-option:hover {
+        background: var(--dr-gray-50);
+    }
+
+    .report-option.active {
+        background: #EFF6FF;
+        border-right: 3px solid var(--dr-primary-gold);
+    }
+
+/* ============================================
+   🔑 17. نافذة تغيير كلمة المرور
+   ============================================ */
+.password-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--dr-bg-white);
+    border-radius: var(--dr-radius-lg);
+    box-shadow: var(--dr-shadow-lg);
+    padding: 20px;
+    z-index: 1100;
+    display: none;
+    width: 360px;
+    max-width: 90%;
+    direction: rtl;
+    border: 1px solid rgba(74, 111, 165, 0.04);
+}
+
+    .password-modal h3 {
+        color: var(--dr-gray-700);
+        margin-bottom: 16px;
+        font-size: 1rem;
+        border-bottom: 2px solid var(--dr-primary-gold);
+        display: inline-block;
+        padding-bottom: 4px;
+    }
+
+    .password-modal .form-group {
+        margin-bottom: 12px;
+    }
+
+    .password-modal label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: 600;
+        font-size: 0.75rem;
+        color: var(--dr-gray-700);
+    }
+
+    .password-modal input {
+        width: 100%;
+        padding: 8px 10px;
+        border: 2px solid var(--dr-border);
+        border-radius: var(--dr-radius-sm);
+        font-size: 0.8rem;
+        transition: var(--dr-transition);
+        background: var(--dr-bg-soft);
+    }
+
+        .password-modal input:focus {
+            outline: none;
+            border-color: var(--dr-primary-gold);
+            box-shadow: 0 0 0 3px rgba(232, 200, 74, 0.10);
+            background: var(--dr-bg-white);
+        }
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+    .modal-buttons button {
+        flex: 1;
+        padding: 8px;
+        border: none;
+        border-radius: var(--dr-radius-sm);
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.75rem;
+        transition: var(--dr-transition);
+    }
+
+.btn-save-password {
+    background: var(--dr-primary-gold);
+    color: var(--dr-gray-700);
+}
+
+    .btn-save-password:hover {
+        background: #D4B040;
+        transform: translateY(-1px);
+    }
+
+.btn-cancel-password {
+    background: var(--dr-gray-200);
+    color: var(--dr-gray-700);
+}
+
+    .btn-cancel-password:hover {
+        background: var(--dr-gray-300);
+        transform: translateY(-1px);
+    }
+
+/* ============================================
+   💬 18. رسائل التوست
+   ============================================ */
+.toast-msg {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    background: var(--dr-bg-white);
+    color: var(--dr-gray-700);
+    padding: 10px 20px;
+    border-radius: var(--dr-radius-full);
+    z-index: 10002;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    font-size: 0.8rem;
+    box-shadow: var(--dr-shadow-md);
+    border-right: 3px solid var(--dr-primary-gold);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+    .toast-msg.show {
+        opacity: 1;
+    }
+
+    .toast-msg i {
+        color: var(--dr-primary-gold);
+    }
+
+/* ============================================
+   📭 19. رسائل فارغة
+   ============================================ */
+.empty-msg {
+    text-align: center;
+    padding: 40px;
+    color: var(--dr-gray-500);
+    background: var(--dr-bg-white);
+    border-radius: var(--dr-radius);
+    font-size: 0.8rem;
+    border: 1px solid rgba(74, 111, 165, 0.04);
+}
+
+    .empty-msg i {
+        font-size: 2rem;
+        color: var(--dr-gray-300);
+        margin-bottom: 10px;
+    }
+
+/* ============================================
+   📚 20. المكتبة الرقمية
+   ============================================ */
+.library-view {
+    background: var(--dr-bg-page);
+    border-radius: var(--dr-radius-xl);
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.library-header {
+    background: linear-gradient(135deg, var(--dr-primary-light), var(--dr-primary-soft));
+    border-radius: var(--dr-radius);
+    padding: 14px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: white;
+}
+
+    .library-header h2 {
+        margin: 0;
+        font-size: 1.1rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .library-header h2 i {
+            color: var(--dr-primary-gold);
+        }
+
+    .library-header p {
+        margin: 0;
+        font-size: 0.7rem;
+        color: var(--dr-gold-light);
+    }
+
+.resources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.resource-card {
+    background: var(--dr-bg-white);
+    border-radius: var(--dr-radius-lg);
+    overflow: hidden;
+    transition: var(--dr-transition);
+    box-shadow: var(--dr-shadow-sm);
+    border: 1px solid rgba(74, 111, 165, 0.04);
+}
+
+    .resource-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--dr-shadow-md);
+    }
+
+.media-preview {
+    height: 120px;
+    background: var(--dr-gray-50);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--dr-border);
+}
+
+    .media-preview i {
+        font-size: 2rem;
+        color: var(--dr-primary-gold);
+    }
+
+.card-content {
+    padding: 12px;
+}
+
+.card-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--dr-gray-700);
+    margin-bottom: 5px;
+}
+
+.card-meta {
+    display: flex;
+    gap: 8px;
+    font-size: 0.6rem;
+    color: var(--dr-gray-500);
+    margin-bottom: 8px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--dr-border);
+}
+
+.description {
+    color: var(--dr-gray-600);
+    font-size: 0.7rem;
+    line-height: 1.4;
+    margin: 6px 0;
+}
+
+.card-actions {
+    padding: 10px 12px;
+    border-top: 1px solid var(--dr-border);
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn-view, .btn-edit, .btn-delete {
+    padding: 4px 10px;
+    font-size: 0.6rem;
+    border-radius: var(--dr-radius-full);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    border: none;
+    transition: var(--dr-transition);
+}
+
+.btn-view {
+    background: linear-gradient(135deg, var(--dr-primary-light), var(--dr-primary-soft));
+    color: white;
+}
+
+    .btn-view:hover {
+        transform: translateY(-1px);
+    }
+
+.btn-edit {
+    background: var(--dr-primary-gold);
+    color: var(--dr-gray-700);
+}
+
+    .btn-edit:hover {
+        background: #D4B040;
+        transform: translateY(-1px);
+    }
+
+.btn-delete {
+    background: var(--dr-danger);
+    color: white;
+}
+
+    .btn-delete:hover {
+        background: #8F2E2E;
+        transform: translateY(-1px);
+    }
+
+/* ============================================
+   🖱️ 21. شريط التمرير
+   ============================================ */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--dr-gray-200);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--dr-primary-gold);
+    border-radius: 10px;
+}
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #D4B040;
+    }
+
+/* ============================================
+   📱 22. استجابة للشاشات الصغيرة
+   ============================================ */
+@media (max-width: 992px) {
+    .main-header {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+
+    .user-info {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .logo-area {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .logout-btn {
+        margin-right: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 12px;
+    }
+
+    .main-header {
+        padding: 12px 16px;
+        border-radius: var(--dr-radius-lg);
+    }
+
+    .logo-text h2 {
+        font-size: 1rem;
+    }
+
+    .doctor-logo-img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .welcome-message {
+        padding: 30px 20px;
+    }
+
+        .welcome-message h3 {
+            font-size: 1.2rem;
+        }
+
+        .welcome-message i {
+            font-size: 2.5rem;
+        }
+
+    .academic-path {
+        padding: 10px 16px;
+    }
+
+    .path-container {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .path-item {
+        width: 100%;
+        justify-content: space-between;
+        font-size: 0.7rem;
+        padding: 5px 12px;
+    }
+
+    .tabs-container {
+        flex-direction: column;
+        border-radius: var(--dr-radius);
+    }
+
+    .tab-btn {
+        justify-content: center;
+        padding: 10px;
+    }
+
+    .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-box {
+        min-width: 100%;
+    }
+
+    .action-buttons {
+        justify-content: center;
+    }
+
+    .selection-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .selection-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+        .selection-group label {
+            white-space: normal;
+        }
+
+    .data-table th,
+    .data-table td {
+        padding: 6px 3px;
+        font-size: 0.65rem;
+    }
+
+    .grade-input {
+        width: 50px;
+        padding: 4px;
+    }
+
+    .toast-msg {
+        bottom: 20px;
+        left: 20px;
+        right: 20px;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .sidebar-menu {
+        width: 260px;
+    }
+
+    .password-modal {
+        width: 90%;
+        padding: 16px;
+    }
+
+    .report-modal {
+        min-width: 200px;
+        padding: 12px;
+    }
+
+    .resources-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .library-header {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-header {
+        padding: 10px 12px;
+    }
+
+    .menu-toggle-btn {
+        padding: 8px;
+    }
+
+        .menu-toggle-btn span {
+            width: 18px;
+        }
+
+    .logout-btn {
+        padding: 6px 12px;
+        font-size: 0.75rem;
+    }
+
+    .logo-text h2 {
+        font-size: 0.9rem;
+    }
+
+    .logo-text span {
+        font-size: 0.6rem;
+    }
+
+    .doctor-logo-img {
+        width: 34px;
+        height: 34px;
+    }
+
+    .welcome-message {
+        padding: 20px 15px;
+    }
+
+        .welcome-message h3 {
+            font-size: 1rem;
+        }
+
+        .welcome-message p {
+            font-size: 0.75rem;
+        }
+
+    .data-table th,
+    .data-table td {
+        padding: 4px 2px;
+        font-size: 0.6rem;
+    }
+
+    .grade-input {
+        width: 40px;
+        padding: 3px;
+        font-size: 0.65rem;
+    }
+
+    .status-badge {
+        font-size: 0.55rem;
+        padding: 2px 6px;
+    }
+
+    .btn {
+        font-size: 0.65rem;
+        padding: 4px 8px;
+    }
+
+    .sidebar-menu {
+        width: 220px;
+    }
+
+    .menu-main-title {
+        font-size: 0.8rem;
+        padding: 10px 16px;
+    }
+
+    .menu-sub-items button {
+        font-size: 0.75rem;
+        padding: 8px 16px 8px 20px;
+    }
+}
+
+/* ============================================
+   🌙 23. دعم الوضع المظلم
+   ============================================ */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --dr-bg-page: #142026;
+        --dr-bg-white: #1A2A32;
+        --dr-bg-soft: #1E2A38;
+        --dr-gray-50: #1E2A38;
+        --dr-gray-100: #2D3B4A;
+        --dr-gray-200: #3A4A5A;
+        --dr-gray-300: #4A5A6A;
+        --dr-gray-400: #6A7A8A;
+        --dr-gray-500: #8A9AAA;
+        --dr-gray-600: #A8BCCE;
+        --dr-gray-700: #E8EEF5;
+        --dr-border: #2D3B4A;
+        --dr-primary-light: #6B8FC4;
+        --dr-primary-soft: #8AACD4;
+        --dr-primary-gold: #E8C84A;
+        --dr-shadow-sm: 0 2px 12px rgba(0,0,0,0.2);
+        --dr-shadow: 0 4px 20px rgba(0,0,0,0.25);
+        --dr-shadow-md: 0 8px 32px rgba(0,0,0,0.3);
+        --dr-shadow-lg: 0 12px 48px rgba(0,0,0,0.35);
+    }
+
+    body {
+        background: linear-gradient(145deg, #142026 0%, #1A2A32 100%);
+    }
+
+        body::before {
+            background: radial-gradient(ellipse, rgba(232, 200, 74, 0.04) 0%, transparent 70%);
+        }
+
+        body::after {
+            background: radial-gradient(ellipse, rgba(107, 143, 196, 0.03) 0%, transparent 70%);
+        }
+
+    .main-header {
+        background: #1A2A32;
+        border-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .welcome-message {
+        background: #1A2A32;
+        border-color: rgba(255, 255, 255, 0.04);
+    }
+
+        .welcome-message h3 {
+            color: var(--dr-gray-700);
+        }
+
+        .welcome-message p {
+            color: var(--dr-gray-500);
+        }
+
+    .academic-path {
+        background: #1A2A32;
+        border-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .path-item {
+        background: rgba(255, 255, 255, 0.02);
+        border-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .path-value {
+        color: var(--dr-gray-700);
+    }
+
+    .path-label {
+        color: var(--dr-gray-500);
+    }
+
+    .selection-bar {
+        background: #1A2A32;
+        border-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .selection-group select {
+        background: #142026;
+        border-color: #2D3B4A;
+        color: var(--dr-gray-600);
+    }
+
+        .selection-group select:focus {
+            border-color: var(--dr-primary-gold);
+        }
+
+    .tabs-container {
+        background: #1A2A32;
+        border-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .tab-btn {
+        color: var(--dr-gray-500);
+    }
+
+        .tab-btn:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--dr-gray-700);
+        }
+
+    .toolbar {
+        background: #1A2A32;
+        border-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .search-box {
+        background: #142026;
+    }
+
+        .search-box input {
+            color: var(--dr-gray-700);
+        }
+
+            .search-box input::placeholder {
+                color: var(--dr-gray-500);
+            }
+
+    .select-filter {
+        background: #142026;
+        border-color: #2D3B4A;
+        color: var(--dr-gray-600);
+    }
+
+    .table-wrapper {
+        background: #1A2A32;
+        border-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .data-table td {
+        background: #1A2A32;
+        border-color: rgba(255, 255, 255, 0.04);
+        color: var(--dr-gray-500);
+    }
+
+    .data-table tbody tr:hover td {
+        background: rgba(255, 255, 255, 0.02);
+    }
+
+    .grade-input {
+        background: #142026;
+        border-color: #2D3B4A;
+        color: var(--dr-gray-600);
+    }
+
+        .grade-input:focus {
+            background: #1A2A32;
+            border-color: var(--dr-primary-gold);
+        }
+
+    .sidebar-menu {
+        background: #1A2A32;
+        border-left-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .menu-main-title {
+        background: rgba(255, 255, 255, 0.02);
+        color: var(--dr-gray-700);
+    }
+
+    .menu-sub-items {
+        background: #1A2A32;
+    }
+
+        .menu-sub-items button {
+            color: var(--dr-gray-500);
+        }
+
+            .menu-sub-items button:hover {
+                background: rgba(255, 255, 255, 0.02);
+                color: var(--dr-gray-700);
+            }
+
+    .password-modal {
+        background: #1A2A32;
+        border-color: rgba(255, 255, 255, 0.04);
+    }
+
+        .password-modal h3 {
+            color: var(--dr-gray-700);
+        }
+
+        .password-modal input {
+            background: #142026;
+            border-color: #2D3B4A;
+            color: var(--dr-gray-600);
+        }
+
+            .password-modal input:focus {
+                background: #1A2A32;
+            }
+
+        .password-modal label {
+            color: var(--dr-gray-500);
+        }
+
+    .report-modal {
+        background: #1A2A32;
+        border-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .report-modal-header strong {
+        color: var(--dr-gray-700);
+    }
+
+    .report-option {
+        color: var(--dr-gray-500);
+    }
+
+        .report-option:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+    .toast-msg {
+        background: #1A2A32;
+        color: var(--dr-gray-700);
+        border-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .empty-msg {
+        background: #1A2A32;
+        border-color: rgba(255, 255, 255, 0.04);
+        color: var(--dr-gray-500);
+    }
+
+    .resource-card {
+        background: #1A2A32;
+        border-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .card-title {
+        color: var(--dr-gray-700);
+    }
+
+    .card-meta {
+        color: var(--dr-gray-500);
+    }
+
+    .description {
+        color: var(--dr-gray-500);
+    }
+
+    .media-preview {
+        background: rgba(255, 255, 255, 0.02);
+        border-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .library-header {
+        background: linear-gradient(135deg, #1A2A32, #2D3B4A);
+    }
+
+    .logout-btn {
+        border-color: rgba(232, 200, 74, 0.15);
+        color: var(--dr-primary-gold);
+    }
+
+        .logout-btn:hover {
+            background: var(--dr-primary-gold);
+            color: var(--dr-gray-700);
+        }
+
+    .menu-toggle-btn {
+        border-color: rgba(232, 200, 74, 0.15);
+    }
+
+        .menu-toggle-btn span {
+            background: var(--dr-primary-gold);
+        }
+
+        .menu-toggle-btn:hover {
+            background: var(--dr-primary-gold);
+        }
+
+            .menu-toggle-btn:hover span {
+                background: var(--dr-gray-700);
+            }
+}

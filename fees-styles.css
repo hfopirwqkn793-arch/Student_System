@@ -1,0 +1,787 @@
+/* ==============================================
+   تنسيقات صفحة الشؤون المالية -    
+   الألوان: كحلي (#0A2647) - ذهبي (#FFB800)
+   ============================================== */
+
+/* ========== المتغيرات ========== */
+:root {
+    --fin-primary-dark: #0A2647;
+    --fin-primary-main: #1B3A5C;
+    --fin-primary-light: #2C4A6E;
+    --fin-gold: #FFB800;
+    --fin-gold-dark: #E5A500;
+    --fin-gold-light: #FFD966;
+    
+    /* درجات الرمادي */
+    --fin-gray-50: #F8FAFC;
+    --fin-gray-100: #F1F5F9;
+    --fin-gray-200: #E2E8F0;
+    --fin-gray-300: #CBD5E1;
+    --fin-gray-400: #94A3B8;
+    --fin-gray-500: #64748B;
+    --fin-gray-600: #475569;
+    --fin-gray-700: #334155;
+    
+    /* ألوان الحالات */
+    --fin-success: #10B981;
+    --fin-success-light: #D1FAE5;
+    --fin-danger: #EF4444;
+    --fin-danger-light: #FEE2E2;
+    --fin-warning: #F59E0B;
+    --fin-warning-light: #FED7AA;
+    
+    /* خلفيات */
+    --fin-bg-page: #F1F5F9;
+    --fin-bg-white: #FFFFFF;
+    --fin-bg-gray: #F8FAFC;
+    --fin-border: #E2E8F0;
+    
+    /* الظلال */
+    --fin-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --fin-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    --fin-shadow-md: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    --fin-shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.15);
+    
+    /* الزوايا */
+    --fin-radius-sm: 8px;
+    --fin-radius: 12px;
+    --fin-radius-lg: 16px;
+    --fin-radius-xl: 20px;
+    
+    /* الانتقالات */
+    --fin-transition: all 0.2s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--fin-bg-page);
+    font-family: 'Segoe UI', 'Tajawal', 'Cairo', system-ui, sans-serif;
+    color: var(--fin-primary-dark);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* ========== رأس الصفحة ========== */
+.main-header {
+    background: var(--fin-primary-dark);
+    border-radius: var(--fin-radius-xl);
+    padding: 12px 24px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--fin-shadow);
+    border-bottom: 3px solid var(--fin-gold);
+}
+
+.menu-toggle-btn {
+    background: rgba(255, 184, 0, 0.15);
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: var(--fin-radius);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    transition: var(--fin-transition);
+}
+
+.menu-toggle-btn:hover {
+    background: var(--fin-gold);
+}
+
+.menu-toggle-btn:hover span {
+    background: var(--fin-primary-dark);
+}
+
+.menu-toggle-btn span {
+    width: 22px;
+    height: 2px;
+    background: var(--fin-gold);
+    border-radius: 2px;
+    transition: var(--fin-transition);
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.fin-logo-img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: none;
+}
+
+.logo-text h2 {
+    color: white;
+    font-size: 1.2rem;
+    margin: 0;
+    font-weight: 700;
+}
+
+.logo-text span {
+    color: var(--fin-gold-light);
+    font-size: 0.7rem;
+}
+
+.logout-btn {
+    background: rgba(255, 184, 0, 0.15);
+    border: 1px solid var(--fin-gold);
+    color: var(--fin-gold);
+    cursor: pointer;
+    padding: 8px 18px;
+    border-radius: var(--fin-radius);
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: var(--fin-transition);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logout-btn:hover {
+    background: var(--fin-gold);
+    color: var(--fin-primary-dark);
+    transform: translateY(-1px);
+}
+
+/* ========== رسالة الترحيب ========== */
+.welcome-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 50px 20px;
+    background: transparent;
+    border-radius: var(--fin-radius-xl);
+    margin-bottom: 24px;
+    color: var(--fin-primary-dark);
+    border: none;
+    box-shadow: none;
+}
+
+.welcome-message i {
+    font-size: 3.5rem;
+    color: var(--fin-gold);
+    margin-bottom: 16px;
+}
+
+.welcome-message h3 {
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+    color: var(--fin-primary-dark);
+}
+
+.welcome-message p {
+    font-size: 0.85rem;
+    color: var(--fin-gray-500);
+}
+
+/* ========== حاوية المحتوى ========== */
+.main-content-area {
+    width: 100%;
+}
+
+/* ========== شريط الفلاتر ========== */
+.filter-bar {
+    background: var(--fin-bg-gray);
+    border-radius: var(--fin-radius);
+    padding: 8px 16px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    box-shadow: var(--fin-shadow-sm);
+    border: 1px solid var(--fin-border);
+}
+
+.search-box {
+    flex: 2;
+    min-width: 200px;
+    display: flex;
+    align-items: center;
+    background: var(--fin-bg-white);
+    border-radius: 30px;
+    padding: 0 14px;
+    border: 1px solid var(--fin-border);
+    transition: var(--fin-transition);
+}
+
+.search-box:focus-within {
+    border-color: var(--fin-gold);
+    background: white;
+}
+
+.search-box i {
+    color: var(--fin-gray-400);
+    font-size: 0.8rem;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 8px 8px;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 0.8rem;
+    color: var(--fin-gray-700);
+}
+
+.search-box input::placeholder {
+    color: var(--fin-gray-400);
+    font-size: 0.75rem;
+}
+
+.filter-select {
+    padding: 6px 12px;
+    border: 1px solid var(--fin-border);
+    border-radius: var(--fin-radius-sm);
+    background: var(--fin-bg-white);
+    color: var(--fin-gray-700);
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: var(--fin-transition);
+}
+
+.filter-select:focus {
+    outline: none;
+    border-color: var(--fin-gold);
+}
+
+/* ========== الجدول ========== */
+.table-wrapper {
+    background: var(--fin-bg-white);
+    border-radius: var(--fin-radius-lg);
+    overflow-x: auto;
+    box-shadow: var(--fin-shadow-sm);
+    border: 1px solid var(--fin-border);
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.75rem;
+}
+
+.data-table thead tr {
+    background: linear-gradient(135deg, var(--fin-primary-dark), var(--fin-primary-main));
+}
+
+.data-table th {
+    padding: 10px 8px;
+    text-align: center;
+    color: white;
+    font-weight: 600;
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+
+.data-table th i {
+    color: var(--fin-gold);
+    margin-left: 5px;
+}
+
+.data-table td {
+    padding: 8px 6px;
+    text-align: center;
+    border-bottom: 1px solid var(--fin-border);
+    color: var(--fin-gray-600);
+    font-size: 0.75rem;
+    background: var(--fin-bg-white);
+}
+
+.data-table tbody tr {
+    transition: var(--fin-transition);
+}
+
+.data-table tbody tr:hover td {
+    background: var(--fin-gray-50);
+    color: var(--fin-primary-dark);
+}
+
+.data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ========== حالات الدفع ========== */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px 10px;
+    border-radius: 30px;
+    font-size: 0.65rem;
+    font-weight: 600;
+}
+
+.status-pass {
+    background: var(--fin-success-light);
+    color: #065F46;
+}
+
+.status-warning {
+    background: var(--fin-warning-light);
+    color: #92400E;
+}
+
+.status-fail {
+    background: var(--fin-danger-light);
+    color: #991B1B;
+}
+
+/* ========== زر عرض التفاصيل ========== */
+.btn-view-details {
+    background: var(--fin-gray-500);
+    border: none;
+    border-radius: 30px;
+    padding: 4px 12px;
+    cursor: pointer;
+    color: white;
+    font-weight: 600;
+    font-size: 0.65rem;
+    transition: var(--fin-transition);
+}
+
+.btn-view-details:hover {
+    background: var(--fin-gray-600);
+    transform: translateY(-1px);
+}
+
+/* ========== بطاقات الإحصائيات ========== */
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background: var(--fin-bg-white);
+    border-radius: var(--fin-radius);
+    padding: 16px;
+    text-align: center;
+    border: 1px solid var(--fin-border);
+    border-bottom: 3px solid var(--fin-gold);
+    transition: var(--fin-transition);
+    cursor: pointer;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--fin-shadow-md);
+}
+
+.stat-card i {
+    font-size: 1.5rem;
+    color: var(--fin-gold);
+    margin-bottom: 8px;
+}
+
+.stat-card h4 {
+    color: var(--fin-gray-500);
+    font-size: 0.7rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.stat-card .value {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--fin-primary-dark);
+}
+
+/* ========== القائمة الجانبية ========== */
+.sidebar-menu {
+    position: fixed;
+    top: 0;
+    right: -320px;
+    width: 280px;
+    height: 100%;
+    background: var(--fin-bg-white);
+    box-shadow: var(--fin-shadow-lg);
+    z-index: 1050;
+    transition: right 0.3s ease;
+    overflow-y: auto;
+    direction: rtl;
+}
+
+.sidebar-menu.open {
+    right: 0;
+}
+
+.menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(3px);
+    z-index: 1040;
+    display: none;
+}
+
+.menu-overlay.show {
+    display: block;
+}
+
+.sidebar-header {
+    background: linear-gradient(135deg, var(--fin-primary-dark), var(--fin-primary-main));
+    padding: 24px 20px;
+    text-align: center;
+    position: relative;
+    border-bottom: 3px solid var(--fin-gold);
+}
+
+.sidebar-header h3 {
+    color: white;
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.sidebar-header p {
+    color: var(--fin-gold-light);
+    font-size: 0.7rem;
+    margin-top: 6px;
+}
+
+.close-sidebar {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: rgba(255, 184, 0, 0.15);
+    border: none;
+    color: var(--fin-gold);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--fin-transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-sidebar:hover {
+    background: var(--fin-gold);
+    color: var(--fin-primary-dark);
+    transform: rotate(90deg);
+}
+
+.main-menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu-main-item {
+    border-bottom: 1px solid var(--fin-border);
+}
+
+.menu-main-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    color: var(--fin-primary-dark);
+    font-weight: 700;
+    font-size: 0.9rem;
+    background: var(--fin-gray-50);
+    cursor: default;
+}
+
+.menu-main-title i {
+    width: 24px;
+    color: var(--fin-gold);
+    font-size: 0.9rem;
+}
+
+.menu-sub-items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    background: var(--fin-bg-white);
+    display: block !important;
+}
+
+.menu-sub-items li {
+    border-top: 1px solid var(--fin-border);
+}
+
+.menu-sub-items button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 20px 10px 28px;
+    width: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--fin-gray-700);
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-align: right;
+    transition: var(--fin-transition);
+}
+
+.menu-sub-items button i {
+    width: 22px;
+    font-size: 0.85rem;
+    color: var(--fin-gold);
+}
+
+.menu-sub-items button:hover {
+    background: var(--fin-gray-100);
+    color: var(--fin-primary-dark);
+    padding-right: 28px;
+}
+
+/* ========== نافذة تغيير كلمة المرور ========== */
+.password-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--fin-bg-white);
+    border-radius: var(--fin-radius-lg);
+    box-shadow: var(--fin-shadow-lg);
+    padding: 25px;
+    z-index: 1100;
+    display: none;
+    width: 400px;
+    max-width: 90%;
+    direction: rtl;
+}
+
+.password-modal h3 {
+    margin-bottom: 20px;
+    color: var(--fin-primary-dark);
+    border-bottom: 2px solid var(--fin-gold);
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+.password-modal .form-group {
+    margin-bottom: 15px;
+}
+
+.password-modal label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: var(--fin-gray-700);
+    font-size: 0.8rem;
+}
+
+.password-modal input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--fin-border);
+    border-radius: var(--fin-radius-sm);
+    font-size: 0.85rem;
+}
+
+.password-modal input:focus {
+    outline: none;
+    border-color: var(--fin-gold);
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.modal-buttons button {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: var(--fin-radius-sm);
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.8rem;
+}
+
+.btn-save-password {
+    background: var(--fin-gold);
+    color: var(--fin-primary-dark);
+}
+
+.btn-save-password:hover {
+    background: var(--fin-gold-dark);
+}
+
+.btn-cancel-password {
+    background: var(--fin-gray-200);
+    color: var(--fin-gray-700);
+}
+
+.btn-cancel-password:hover {
+    background: var(--fin-gray-300);
+}
+
+/* ========== نافذة تفاصيل الدفع ========== */
+.payment-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 38, 71, 0.4);
+    backdrop-filter: blur(3px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    padding: 15px;
+}
+
+.payment-modal-content {
+    background: var(--fin-bg-white);
+    border-radius: var(--fin-radius-lg);
+    width: 100%;
+    max-width: 550px;
+    padding: 20px;
+    box-shadow: var(--fin-shadow-lg);
+    animation: modalSlideUp 0.3s ease;
+    border: 1px solid var(--fin-border);
+}
+
+@keyframes modalSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========== رسائل التوست ========== */
+.toast-msg {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    background: var(--fin-primary-dark);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    z-index: 10002;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    font-size: 0.8rem;
+    box-shadow: var(--fin-shadow-md);
+    border-right: 3px solid var(--fin-gold);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.toast-msg.show {
+    opacity: 1;
+}
+
+.toast-msg i {
+    color: var(--fin-gold);
+}
+
+/* ========== رسالة فارغة ========== */
+.empty-msg {
+    text-align: center;
+    padding: 40px;
+    color: var(--fin-gray-500);
+    background: var(--fin-bg-white);
+    border-radius: var(--fin-radius);
+    font-size: 0.8rem;
+    border: 1px solid var(--fin-border);
+}
+
+.empty-msg i {
+    font-size: 2rem;
+    color: var(--fin-gray-300);
+    margin-bottom: 10px;
+}
+
+/* ========== شريط التمرير ========== */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--fin-gray-200);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--fin-gold);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--fin-primary-dark);
+}
+
+/* ========== استجابة للشاشات الصغيرة ========== */
+@media (max-width: 768px) {
+    body {
+        padding: 12px;
+    }
+
+    .main-header {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+
+    .logo-area {
+        justify-content: center;
+    }
+
+    .filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+
+    .data-table th,
+    .data-table td {
+        padding: 6px 3px;
+        font-size: 0.65rem;
+    }
+
+    .sidebar-menu {
+        width: 260px;
+    }
+
+    .password-modal {
+        width: 90%;
+        padding: 16px;
+    }
+}
