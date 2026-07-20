@@ -1,0 +1,1183 @@
+/**
+ * student.css
+ * تنسيق صفحة الطالب - ألوان فاتحة وناعمة مثل باقي الصفحات
+ */
+
+:root {
+    /* الألوان الأساسية - فاتحة وناعمة */
+    --primary-light: #4A6FA5;
+    --primary-soft: #6B8FC4;
+    --primary-gold: #E8C84A;
+    --gold-soft: #F5E6A3;
+    --gold-light: #FAF0D8;
+    /* درجات الأزرق الفاتح */
+    --blue-50: #F0F4F8;
+    --blue-100: #E8EEF5;
+    --blue-200: #D5DEE7;
+    --blue-300: #B5C8D9;
+    /* درجات الرمادي */
+    --gray-50: #F8FAFC;
+    --gray-100: #F1F5F9;
+    --gray-200: #E2E8F0;
+    --gray-300: #CBD5E1;
+    --gray-400: #94A3B8;
+    --gray-500: #64748B;
+    --gray-600: #475569;
+    --gray-700: #334155;
+    /* ألوان الحالات */
+    --success: #2D7D5A;
+    --success-light: #E3F5EC;
+    --danger: #B33A3A;
+    --danger-light: #FDE8E8;
+    --warning: #8A6D2B;
+    --warning-light: #FEF6E0;
+    /* خلفيات */
+    --bg-page: #F0F4F8;
+    --bg-white: #FFFFFF;
+    --bg-soft: #F7FAFD;
+    --bg-card: rgba(255, 255, 255, 0.95);
+    --bg-table-stripe: #F8FAFC;
+    --border: #E2E8F0;
+    /* الظلال - خفيفة */
+    --shadow-sm: 0 2px 12px rgba(74, 111, 165, 0.06);
+    --shadow: 0 4px 20px rgba(74, 111, 165, 0.08);
+    --shadow-md: 0 8px 32px rgba(74, 111, 165, 0.10);
+    --shadow-lg: 0 12px 48px rgba(74, 111, 165, 0.12);
+    /* الزوايا المدورة */
+    --radius-sm: 8px;
+    --radius: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+    --radius-2xl: 24px;
+    --radius-full: 40px;
+    /* الانتقالات */
+    --transition: all 0.25s ease;
+    --transition-slow: all 0.4s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(145deg, #F0F4F8 0%, #E8EEF5 100%);
+    font-family: 'Segoe UI', 'Tahoma', 'Cairo', 'Poppins', sans-serif;
+    color: var(--gray-700);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+    /* خلفية مزخرفة ناعمة */
+    body::before {
+        content: '';
+        position: fixed;
+        top: -30%;
+        right: -20%;
+        width: 60%;
+        height: 80%;
+        background: radial-gradient(ellipse, rgba(232, 200, 74, 0.06) 0%, transparent 70%);
+        z-index: 0;
+        pointer-events: none;
+        border-radius: 50%;
+    }
+
+    body::after {
+        content: '';
+        position: fixed;
+        bottom: -30%;
+        left: -20%;
+        width: 60%;
+        height: 80%;
+        background: radial-gradient(ellipse, rgba(74, 111, 165, 0.04) 0%, transparent 70%);
+        z-index: 0;
+        pointer-events: none;
+        border-radius: 50%;
+    }
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ========== الرأس الرئيسي ========== */
+.main-header {
+    background: var(--bg-white);
+    padding: 12px 25px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(74, 111, 165, 0.06);
+    backdrop-filter: blur(10px);
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+    .logo-area img {
+        width: 48px;
+        height: 48px;
+        object-fit: cover;
+        border-radius: var(--radius);
+        background: var(--bg-soft);
+        padding: 6px;
+        border: 1px solid rgba(74, 111, 165, 0.06);
+    }
+
+.logo-text h2 {
+    color: var(--gray-700);
+    font-size: 1.3rem;
+    margin: 0;
+    font-weight: 700;
+}
+
+.logo-text span {
+    color: var(--primary-gold);
+    font-weight: 800;
+}
+
+.logo-text .sub-text {
+    color: var(--gray-500);
+    font-size: 0.7rem;
+    font-weight: 500;
+    display: block;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.menu-toggle-btn {
+    background: rgba(232, 200, 74, 0.10);
+    border: 1px solid rgba(232, 200, 74, 0.15);
+    cursor: pointer;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    border-radius: var(--radius);
+    transition: var(--transition);
+}
+
+    .menu-toggle-btn:hover {
+        background: var(--primary-gold);
+        border-color: var(--primary-gold);
+    }
+
+        .menu-toggle-btn:hover span {
+            background: var(--gray-700);
+        }
+
+    .menu-toggle-btn span {
+        width: 22px;
+        height: 2px;
+        background: var(--primary-gold);
+        border-radius: 2px;
+        transition: var(--transition);
+    }
+
+/* ========== بطاقة معلومات الطالب ========== */
+.student-info-card {
+    background: var(--bg-white);
+    padding: 20px 25px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(74, 111, 165, 0.04);
+    transition: var(--transition);
+}
+
+    .student-info-card:hover {
+        box-shadow: var(--shadow);
+        transform: translateY(-2px);
+    }
+
+.student-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--primary-light), var(--primary-soft));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--primary-gold);
+}
+
+    .student-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+.student-details h3 {
+    color: var(--gray-700);
+    font-size: 1.3rem;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.student-details p {
+    color: var(--gray-500);
+    font-size: 0.9rem;
+}
+
+/* ========== المسار الأكاديمي ========== */
+.academic-path {
+    background: transparent;
+    padding: 10px 0;
+    margin-bottom: 20px;
+    animation: slideDown 0.4s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.path-container {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: var(--gray-700);
+    font-size: 0.9rem;
+}
+
+.path-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg-white);
+    padding: 5px 14px;
+    border-radius: var(--radius-full);
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(74, 111, 165, 0.04);
+}
+
+    .path-item:hover {
+        background: var(--primary-gold);
+        color: var(--gray-700);
+        transform: translateY(-1px);
+    }
+
+.path-label {
+    font-weight: 500;
+    color: var(--gray-500);
+    font-size: 0.8rem;
+}
+
+.path-value {
+    font-weight: 700;
+    color: var(--gray-700);
+}
+
+.path-item:hover .path-label,
+.path-item:hover .path-value {
+    color: var(--gray-700);
+}
+
+/* ========== منطقة المحتوى الرئيسية ========== */
+.main-content-area {
+    min-height: 400px;
+}
+
+/* رسالة الترحيب */
+.welcome-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px;
+    background: var(--bg-white);
+    border-radius: var(--radius-xl);
+    border: 1px solid rgba(74, 111, 165, 0.04);
+    box-shadow: var(--shadow-sm);
+}
+
+    .welcome-message i {
+        font-size: 80px;
+        color: var(--primary-gold);
+        margin-bottom: 20px;
+    }
+
+    .welcome-message h3 {
+        color: var(--gray-700);
+        margin-bottom: 10px;
+        font-size: 1.5rem;
+    }
+
+    .welcome-message p {
+        color: var(--gray-500);
+    }
+
+.dynamic-content {
+    display: none;
+}
+
+/* ========== الجداول ========== */
+.data-table {
+    width: 100%;
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid rgba(74, 111, 165, 0.04);
+}
+
+    .data-table thead tr {
+        background: linear-gradient(135deg, var(--primary-light), var(--primary-soft));
+    }
+
+    .data-table th {
+        padding: 12px 15px;
+        text-align: right;
+        color: white;
+        font-weight: 600;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+        border-bottom: 2px solid var(--primary-gold);
+    }
+
+    .data-table td {
+        padding: 10px 15px;
+        border-bottom: 1px solid var(--border);
+        color: var(--gray-600);
+        font-size: 0.85rem;
+        background: var(--bg-white);
+    }
+
+    .data-table tbody tr {
+        transition: var(--transition);
+    }
+
+        .data-table tbody tr:hover td {
+            background: var(--gray-50);
+        }
+
+        .data-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+/* جدول عمودين */
+.two-col-table {
+    width: 100%;
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid rgba(74, 111, 165, 0.04);
+}
+
+    .two-col-table tr {
+        transition: var(--transition);
+    }
+
+        .two-col-table tr:hover td {
+            background: var(--gray-50);
+        }
+
+    .two-col-table td {
+        padding: 10px 15px;
+        vertical-align: middle;
+        border-bottom: 1px solid var(--border);
+    }
+
+        .two-col-table td:first-child {
+            width: 25%;
+            background: var(--gray-50);
+            font-weight: 600;
+            color: var(--gray-700);
+            border-left: 2px solid var(--primary-gold);
+        }
+
+        .two-col-table td:last-child {
+            width: 75%;
+            color: var(--gray-600);
+            background: var(--bg-white);
+        }
+
+    .two-col-table tr:last-child td {
+        border-bottom: none;
+    }
+
+/* جدول النتائج الدراسية */
+.results-table {
+    width: 100%;
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid rgba(74, 111, 165, 0.04);
+}
+
+    .results-table thead tr {
+        background: linear-gradient(135deg, var(--primary-light), var(--primary-soft));
+    }
+
+    .results-table th {
+        padding: 12px 12px;
+        text-align: center;
+        color: white;
+        font-weight: 600;
+        font-size: 0.8rem;
+        border-bottom: 2px solid var(--primary-gold);
+    }
+
+    .results-table td {
+        padding: 10px 12px;
+        text-align: center;
+        border-bottom: 1px solid var(--border);
+        color: var(--gray-600);
+        background: var(--bg-white);
+        font-size: 0.85rem;
+    }
+
+    .results-table tbody tr:hover td {
+        background: var(--gray-50);
+    }
+
+    .results-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+/* ========== كروت البيانات ========== */
+.data-card {
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    margin-bottom: 20px;
+    transition: var(--transition);
+    border: 1px solid rgba(74, 111, 165, 0.04);
+}
+
+    .data-card:hover {
+        box-shadow: var(--shadow);
+        transform: translateY(-2px);
+    }
+
+.card-header {
+    background: linear-gradient(135deg, var(--primary-light), var(--primary-soft));
+    padding: 12px 20px;
+    border-bottom: 2px solid var(--primary-gold);
+}
+
+    .card-header h3 {
+        color: white;
+        margin: 0;
+        font-size: 0.95rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .card-header h3 i {
+            color: var(--primary-gold);
+            font-size: 1.1rem;
+        }
+
+.card-body {
+    padding: 15px;
+}
+
+/* ========== حالات النجاح والرسوب ========== */
+.status-pass {
+    background: var(--success-light);
+    color: var(--success);
+    padding: 4px 12px;
+    border-radius: var(--radius-full);
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-align: center;
+    min-width: 70px;
+}
+
+.status-fail {
+    background: var(--danger-light);
+    color: var(--danger);
+    padding: 4px 12px;
+    border-radius: var(--radius-full);
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-align: center;
+    min-width: 70px;
+}
+
+/* ========== الأزرار ========== */
+.btn {
+    padding: 6px 16px;
+    border-radius: var(--radius);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-light), var(--primary-soft));
+    color: white;
+}
+
+    .btn-primary:hover {
+        background: var(--primary-gold);
+        color: var(--gray-700);
+        transform: translateY(-1px);
+        box-shadow: var(--shadow);
+    }
+
+/* ========== القائمة الجانبية ========== */
+.sidebar-menu {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: auto;
+    min-width: 280px;
+    max-width: 350px;
+    height: 100vh;
+    background: var(--bg-white);
+    box-shadow: var(--shadow-lg);
+    z-index: 1000;
+    transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow-y: auto;
+    direction: rtl;
+    border-left: 1px solid rgba(74, 111, 165, 0.04);
+}
+
+    .sidebar-menu.open {
+        right: 0;
+    }
+
+.sidebar-header {
+    background: linear-gradient(135deg, var(--primary-light), var(--primary-soft));
+    padding: 30px 20px;
+    text-align: center;
+    position: relative;
+    border-bottom: 3px solid var(--primary-gold);
+}
+
+    .sidebar-header h3 {
+        color: white;
+        margin: 0;
+        font-size: 1.2rem;
+        font-weight: 600;
+    }
+
+    .sidebar-header p {
+        color: var(--gold-light);
+        font-size: 0.75rem;
+        margin-top: 6px;
+    }
+
+.close-sidebar {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .close-sidebar:hover {
+        background: var(--primary-gold);
+        color: var(--gray-700);
+        transform: rotate(90deg);
+    }
+
+.main-menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu-main-item {
+    border-bottom: 1px solid var(--border);
+}
+
+.menu-main-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 22px;
+    color: var(--gray-700);
+    font-weight: 600;
+    font-size: 0.95rem;
+    background: var(--gray-50);
+    cursor: default;
+}
+
+    .menu-main-title i {
+        width: 26px;
+        color: var(--primary-gold);
+        font-size: 1.1rem;
+    }
+
+.menu-sub-items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    background: var(--bg-white);
+}
+
+    .menu-sub-items li a {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 22px 12px 50px;
+        color: var(--gray-600);
+        text-decoration: none;
+        font-size: 0.85rem;
+        transition: var(--transition);
+        cursor: pointer;
+        border-right: 3px solid transparent;
+    }
+
+        .menu-sub-items li a i {
+            width: 24px;
+            font-size: 0.85rem;
+            color: var(--primary-gold);
+        }
+
+        .menu-sub-items li a:hover {
+            background: var(--gray-50);
+            border-right-color: var(--primary-gold);
+            color: var(--gray-700);
+            padding-right: 26px;
+        }
+
+/* ========== قائمة الفصول ========== */
+.semester-sidebar {
+    position: fixed;
+    top: 50%;
+    right: -380px;
+    width: 280px;
+    height: auto;
+    max-height: 480px;
+    background: var(--bg-white);
+    box-shadow: var(--shadow-lg);
+    z-index: 1100;
+    transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    direction: rtl;
+    border-radius: var(--radius-xl) 0 0 var(--radius-xl);
+    transform: translateY(-50%);
+    overflow: hidden;
+    border: 1px solid rgba(74, 111, 165, 0.04);
+    border-left: none;
+}
+
+    .semester-sidebar.open {
+        right: 320px;
+    }
+
+.semester-header {
+    background: linear-gradient(135deg, var(--primary-light), var(--primary-soft));
+    padding: 18px 20px;
+    text-align: center;
+    position: relative;
+    border-bottom: 3px solid var(--primary-gold);
+}
+
+    .semester-header h3 {
+        color: white;
+        margin: 0;
+        font-size: 0.95rem;
+        font-weight: 600;
+    }
+
+        .semester-header h3 i {
+            color: var(--primary-gold);
+            margin-left: 6px;
+        }
+
+.close-semester {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    color: white;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    font-size: 13px;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .close-semester:hover {
+        background: var(--primary-gold);
+        color: var(--gray-700);
+        transform: rotate(90deg);
+    }
+
+.semester-list {
+    list-style: none;
+    padding: 10px;
+    margin: 0;
+    background: var(--bg-white);
+    max-height: 380px;
+    overflow-y: auto;
+}
+
+    .semester-list li {
+        margin-bottom: 6px;
+    }
+
+        .semester-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .semester-list li a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            color: var(--gray-700);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            cursor: pointer;
+            border-radius: var(--radius);
+            background: var(--gray-50);
+            border-right: 2px solid var(--gray-300);
+        }
+
+            .semester-list li a i {
+                width: 24px;
+                font-size: 0.9rem;
+                color: var(--primary-gold);
+            }
+
+            .semester-list li a:hover {
+                background: var(--primary-light);
+                color: white;
+                transform: translateX(-3px);
+                border-right-color: var(--primary-gold);
+            }
+
+                .semester-list li a:hover i {
+                    color: var(--primary-gold);
+                }
+
+/* ========== طبقات التغطية ========== */
+.menu-overlay,
+.semester-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(4px);
+    z-index: 999;
+    display: none;
+}
+
+    .menu-overlay.active,
+    .semester-overlay.active {
+        display: block;
+    }
+
+/* ========== نافذة تغيير كلمة المرور ========== */
+.change-password-container {
+    max-width: 500px;
+    margin: 0 auto;
+    background: var(--bg-white);
+    padding: 25px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(74, 111, 165, 0.04);
+}
+
+.password-input {
+    width: 100%;
+    padding: 10px 15px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 0.85rem;
+    transition: var(--transition);
+    margin-bottom: 12px;
+    background: var(--bg-soft);
+}
+
+    .password-input:focus {
+        outline: none;
+        border-color: var(--primary-gold);
+        box-shadow: 0 0 0 3px rgba(232, 200, 74, 0.10);
+        background: var(--bg-white);
+    }
+
+.btn-save {
+    background: linear-gradient(135deg, var(--primary-light), var(--primary-soft));
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    padding: 10px 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+    width: 100%;
+}
+
+    .btn-save:hover {
+        background: var(--primary-gold);
+        color: var(--gray-700);
+        transform: translateY(-1px);
+        box-shadow: var(--shadow);
+    }
+
+/* ========== رسائل فارغة ========== */
+.empty-msg {
+    text-align: center;
+    padding: 40px;
+    color: var(--gray-500);
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    font-size: 0.85rem;
+    border: 1px solid rgba(74, 111, 165, 0.04);
+}
+
+    .empty-msg i {
+        font-size: 40px;
+        color: var(--gray-300);
+        margin-bottom: 12px;
+    }
+
+/* ========== شريط التمرير ========== */
+.sidebar-menu::-webkit-scrollbar,
+.semester-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar-menu::-webkit-scrollbar-track,
+.semester-list::-webkit-scrollbar-track {
+    background: var(--border);
+}
+
+.sidebar-menu::-webkit-scrollbar-thumb,
+.semester-list::-webkit-scrollbar-thumb {
+    background: var(--primary-gold);
+    border-radius: 10px;
+}
+
+/* ========== استجابة للشاشات الصغيرة ========== */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+
+    .sidebar-menu {
+        min-width: 250px;
+        max-width: 300px;
+    }
+
+    .semester-sidebar {
+        width: 260px;
+        max-height: 420px;
+    }
+
+        .semester-sidebar.open {
+            right: 250px;
+        }
+
+    .two-col-table td:first-child {
+        width: 35%;
+    }
+
+    .two-col-table td:last-child {
+        width: 65%;
+    }
+
+    .main-header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .user-info {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .student-info-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .path-container {
+        gap: 8px;
+        justify-content: center;
+    }
+
+    .path-item {
+        font-size: 0.7rem;
+        padding: 4px 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+
+    .main-header {
+        padding: 10px 15px;
+    }
+
+    .logo-text h2 {
+        font-size: 1rem;
+    }
+
+    .student-avatar {
+        width: 60px;
+        height: 60px;
+    }
+
+    .student-details h3 {
+        font-size: 1.1rem;
+    }
+
+    .welcome-message {
+        padding: 40px 15px;
+    }
+
+        .welcome-message i {
+            font-size: 50px;
+        }
+
+    .data-table th,
+    .data-table td {
+        padding: 6px 8px;
+        font-size: 0.75rem;
+    }
+
+    .results-table th,
+    .results-table td {
+        padding: 6px 8px;
+        font-size: 0.75rem;
+    }
+}
+
+/* ========== دعم الوضع المظلم ========== */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-page: #142026;
+        --bg-white: #1A2A32;
+        --bg-soft: #1E2A38;
+        --gray-50: #1E2A38;
+        --gray-100: #2D3B4A;
+        --gray-200: #3A4A5A;
+        --gray-300: #4A5A6A;
+        --gray-400: #6A7A8A;
+        --gray-500: #8A9AAA;
+        --gray-600: #A8BCCE;
+        --gray-700: #E8EEF5;
+        --border: #2D3B4A;
+        --primary-light: #6B8FC4;
+        --primary-soft: #8AACD4;
+        --primary-gold: #E8C84A;
+        --shadow-sm: 0 2px 12px rgba(0,0,0,0.2);
+        --shadow: 0 4px 20px rgba(0,0,0,0.25);
+        --shadow-md: 0 8px 32px rgba(0,0,0,0.3);
+        --shadow-lg: 0 12px 48px rgba(0,0,0,0.35);
+    }
+
+    body {
+        background: linear-gradient(145deg, #142026 0%, #1A2A32 100%);
+    }
+
+        body::before {
+            background: radial-gradient(ellipse, rgba(232, 200, 74, 0.04) 0%, transparent 70%);
+        }
+
+        body::after {
+            background: radial-gradient(ellipse, rgba(107, 143, 196, 0.03) 0%, transparent 70%);
+        }
+
+    .main-header {
+        background: #1A2A32;
+        border-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .student-info-card {
+        background: #1A2A32;
+        border-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .student-details h3 {
+        color: var(--gray-700);
+    }
+
+    .path-item {
+        background: #1A2A32;
+        border-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .welcome-message {
+        background: #1A2A32;
+        border-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .data-table {
+        background: #1A2A32;
+        border-color: rgba(255, 255, 255, 0.04);
+    }
+
+        .data-table td {
+            background: #1A2A32;
+            border-color: rgba(255, 255, 255, 0.04);
+            color: var(--gray-500);
+        }
+
+        .data-table tbody tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+    .two-col-table {
+        background: #1A2A32;
+        border-color: rgba(255, 255, 255, 0.04);
+    }
+
+        .two-col-table td:first-child {
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--gray-700);
+        }
+
+        .two-col-table td:last-child {
+            background: #1A2A32;
+            color: var(--gray-500);
+        }
+
+    .results-table {
+        background: #1A2A32;
+        border-color: rgba(255, 255, 255, 0.04);
+    }
+
+        .results-table td {
+            background: #1A2A32;
+            border-color: rgba(255, 255, 255, 0.04);
+            color: var(--gray-500);
+        }
+
+        .results-table tbody tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+    .data-card {
+        background: #1A2A32;
+        border-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .sidebar-menu {
+        background: #1A2A32;
+        border-left-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .menu-main-title {
+        background: rgba(255, 255, 255, 0.02);
+        color: var(--gray-700);
+    }
+
+    .menu-sub-items {
+        background: #1A2A32;
+    }
+
+        .menu-sub-items li a {
+            color: var(--gray-500);
+        }
+
+            .menu-sub-items li a:hover {
+                background: rgba(255, 255, 255, 0.02);
+                color: var(--gray-700);
+            }
+
+    .semester-sidebar {
+        background: #1A2A32;
+        border-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .semester-list {
+        background: #1A2A32;
+    }
+
+        .semester-list li a {
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--gray-500);
+            border-right-color: rgba(255, 255, 255, 0.04);
+        }
+
+            .semester-list li a:hover {
+                background: var(--primary-light);
+                color: white;
+            }
+
+    .change-password-container {
+        background: #1A2A32;
+        border-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .password-input {
+        background: #142026;
+        border-color: #2D3B4A;
+        color: var(--gray-700);
+    }
+
+        .password-input:focus {
+            background: #1A2A32;
+        }
+
+    .empty-msg {
+        background: #1A2A32;
+        border-color: rgba(255, 255, 255, 0.04);
+        color: var(--gray-500);
+    }
+}

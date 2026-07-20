@@ -1,0 +1,431 @@
+
+  /**
+ * style.css
+ * التنسيقات الأساسية للنظام (إضافية إلى BaseStyles.js)
+ * الألوان: هادئة وناعمة وموحدة
+ */
+
+/* ========== متغيرات إضافية ========== */
+:root {
+    --primary-light: #EFF6FF;
+    --danger-light: #FEF2F2;
+    --success-light: #ECFDF5;
+    --warning-light: #FFFBEB;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* ========== تحسينات عامة ========== */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Tajawal', 'Segoe UI', 'Cairo', system-ui, sans-serif;
+    background: #F4F6F9;
+    color: #1F2937;
+    min-height: 100vh;
+}
+
+/* ========== حاويات ========== */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* ========== رأس الصفحة ========== */
+.main-header {
+    background: white;
+    border-radius: 16px;
+    padding: 16px 24px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-area img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.logo-text h2 {
+    font-size: 1.3rem;
+    color: #1F2937;
+}
+
+.logo-text span {
+    font-size: 0.8rem;
+    color: #6B7280;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.user-name {
+    font-weight: bold;
+    color: #2563EB;
+}
+
+/* ========== أزرار ========== */
+.btn {
+    padding: 8px 18px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+}
+
+.btn-primary { background: #2563EB; color: white; }
+.btn-primary:hover { background: #1D4ED8; transform: translateY(-1px); }
+
+.btn-success { background: #10B981; color: white; }
+.btn-success:hover { background: #059669; }
+
+.btn-danger { background: #EF4444; color: white; }
+.btn-danger:hover { background: #DC2626; }
+
+.btn-secondary { background: #6B7280; color: white; }
+.btn-secondary:hover { background: #4B5563; }
+
+.btn-info { background: #06B6D4; color: white; }
+.btn-info:hover { background: #0891B2; }
+
+.btn-outline { background: transparent; border: 1px solid #E5E7EB; color: #1F2937; }
+.btn-outline:hover { border-color: #2563EB; color: #2563EB; }
+
+/* ========== أشرطة الاختيار (Selection Bar) ========== */
+.selection-bar {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+    background: white;
+    padding: 15px 20px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.select-filter {
+    padding: 8px 16px;
+    border-radius: 40px;
+    border: 1px solid #E5E7EB;
+    background: white;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+/* ========== شريط الأدوات ========== */
+.toolbar {
+    background: white;
+    border-radius: 16px;
+    padding: 12px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.search-box {
+    flex: 1;
+    position: relative;
+    min-width: 200px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 8px 40px 8px 16px;
+    border: 1px solid #E5E7EB;
+    border-radius: 40px;
+    font-size: 0.9rem;
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: #2563EB;
+}
+
+.search-box i {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9CA3AF;
+}
+
+/* ========== التبويبات ========== */
+.tabs-container {
+    display: flex;
+    gap: 8px;
+    background: white;
+    padding: 6px;
+    border-radius: 60px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 10px 20px;
+    border: none;
+    background: transparent;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #6B7280;
+    transition: all 0.2s;
+}
+
+.tab-btn.active {
+    background: #2563EB;
+    color: white;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+}
+
+.tab-btn:hover:not(.active) {
+    background: #F3F4F6;
+    color: #1F2937;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* ========== الجداول ========== */
+.table-wrapper {
+    background: white;
+    border-radius: 16px;
+    overflow-x: auto;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+.data-table th {
+    background: #F8FAFC;
+    padding: 14px 12px;
+    text-align: center;
+    font-weight: bold;
+    color: #1F2937;
+    border-bottom: 2px solid #E5E7EB;
+}
+
+.data-table td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #F3F4F6;
+}
+
+.data-table tr:hover {
+    background: #F8FAFC;
+}
+
+/* ========== حقول الإدخال ========== */
+.grade-input {
+    padding: 8px 12px;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    text-align: center;
+    width: 85px;
+}
+
+.grade-input:focus {
+    outline: none;
+    border-color: #2563EB;
+}
+
+/* ========== أيقونات الإجراءات ========== */
+.action-icons {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.action-icons i {
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: transform 0.2s;
+}
+
+.action-icons i:hover {
+    transform: scale(1.1);
+}
+
+.action-icons .fa-save { color: #2563EB; }
+.action-icons .fa-edit { color: #F59E0B; }
+.action-icons .fa-trash-alt { color: #EF4444; }
+.action-icons .fa-undo-alt { color: #6B7280; }
+
+/* ========== شارات الحالة ========== */
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 30px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.status-pass {
+    background: #ECFDF5;
+    color: #065F46;
+}
+
+.status-warning {
+    background: #FFFBEB;
+    color: #92400E;
+}
+
+.status-fail {
+    background: #FEF2F2;
+    color: #991B1B;
+}
+
+.status-empty {
+    background: #F3F4F6;
+    color: #6B7280;
+}
+
+/* ========== المسار الأكاديمي ========== */
+.academic-path {
+    background: #EFF6FF;
+    border-radius: 12px;
+    padding: 12px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    border-right: 4px solid #2563EB;
+}
+
+.path-item {
+    font-size: 0.85rem;
+    color: #6B7280;
+}
+
+.path-item strong {
+    color: #1F2937;
+    margin-left: 5px;
+}
+
+/* ========== بطاقات الإحصائيات ========== */
+.stats-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 16px;
+    padding: 15px 20px;
+    flex: 1;
+    min-width: 120px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    border-top: 3px solid #2563EB;
+}
+
+.stat-card h4 {
+    font-size: 0.8rem;
+    color: #6B7280;
+    margin-bottom: 8px;
+}
+
+.stat-card .value {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #2563EB;
+}
+
+/* ========== رسائل التوست ========== */
+.toast-msg {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: #1F2937;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 50px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+    z-index: 1000;
+    font-size: 0.85rem;
+}
+
+.toast-msg.show {
+    opacity: 1;
+}
+
+/* ========== رسائل الخطأ والفارغة ========== */
+.empty-msg {
+    text-align: center;
+    padding: 50px;
+    color: #9CA3AF;
+}
+
+.empty-msg i {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    display: block;
+}
+
+/* ========== استجابة للشاشات الصغيرة ========== */
+@media (max-width: 768px) {
+    body {
+        padding: 12px;
+    }
+    .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .tabs-container {
+        flex-direction: column;
+        border-radius: 16px;
+    }
+    .tab-btn {
+        border-radius: 40px;
+    }
+    .stats-container {
+        flex-direction: column;
+    }
+    .grade-input {
+        width: 60px;
+    }
+    .selection-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
