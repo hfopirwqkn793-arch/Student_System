@@ -1,0 +1,2036 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم المدير - جامعة تعز</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/user-management.css">
+    <link rel="stylesheet" href="css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* ============================================
+           🎨 1. المتغيرات - ألوان فاتحة وناعمة
+           ============================================ */
+        :root {
+            /* الألوان الأساسية - فاتحة وناعمة */
+            --admin-primary-light: #4A6FA5;
+            --admin-primary-soft: #6B8FC4;
+            --admin-primary-gold: #E8C84A;
+            --admin-gold-soft: #F5E6A3;
+            --admin-gold-light: #FAF0D8;
+            /* درجات الأزرق الفاتح */
+            --admin-blue-50: #F0F4F8;
+            --admin-blue-100: #E8EEF5;
+            --admin-blue-200: #D5DEE7;
+            /* درجات الرمادي */
+            --admin-gray-50: #F8FAFC;
+            --admin-gray-100: #F1F5F9;
+            --admin-gray-200: #E2E8F0;
+            --admin-gray-300: #CBD5E1;
+            --admin-gray-400: #94A3B8;
+            --admin-gray-500: #64748B;
+            --admin-gray-600: #475569;
+            --admin-gray-700: #334155;
+            /* ألوان الحالات */
+            --admin-success: #2D7D5A;
+            --admin-success-light: #E3F5EC;
+            --admin-danger: #B33A3A;
+            --admin-danger-light: #FDE8E8;
+            --admin-warning: #8A6D2B;
+            --admin-warning-light: #FEF6E0;
+            --admin-info: #4A6FA5;
+            --admin-info-light: #E8EEF5;
+            /* خلفيات */
+            --admin-bg-page: #F0F4F8;
+            --admin-bg-white: #FFFFFF;
+            --admin-bg-soft: #F7FAFD;
+            --admin-bg-card: rgba(255, 255, 255, 0.95);
+            --admin-border: #E2E8F0;
+            /* الظلال - خفيفة */
+            --admin-shadow-sm: 0 2px 12px rgba(74, 111, 165, 0.06);
+            --admin-shadow: 0 4px 20px rgba(74, 111, 165, 0.08);
+            --admin-shadow-md: 0 8px 32px rgba(74, 111, 165, 0.10);
+            --admin-shadow-lg: 0 12px 48px rgba(74, 111, 165, 0.12);
+            /* الزوايا المدورة */
+            --admin-radius-sm: 8px;
+            --admin-radius: 12px;
+            --admin-radius-lg: 16px;
+            --admin-radius-xl: 20px;
+            --admin-radius-2xl: 24px;
+            --admin-radius-full: 40px;
+            /* الانتقالات */
+            --admin-transition: all 0.25s ease;
+            --admin-transition-slow: all 0.4s ease;
+        }
+
+        /* ============================================
+           📦 2. إعادة تعيين واستايلات عامة
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #F0F4F8 0%, #E8EEF5 100%);
+            font-family: 'Segoe UI', Tahoma, 'Cairo', 'Poppins', sans-serif;
+            color: var(--admin-gray-700);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+            /* خلفية مزخرفة ناعمة */
+            body::before {
+                content: '';
+                position: fixed;
+                top: -30%;
+                right: -20%;
+                width: 60%;
+                height: 80%;
+                background: radial-gradient(ellipse, rgba(232, 200, 74, 0.06) 0%, transparent 70%);
+                z-index: 0;
+                pointer-events: none;
+                border-radius: 50%;
+            }
+
+            body::after {
+                content: '';
+                position: fixed;
+                bottom: -30%;
+                left: -20%;
+                width: 60%;
+                height: 80%;
+                background: radial-gradient(ellipse, rgba(74, 111, 165, 0.04) 0%, transparent 70%);
+                z-index: 0;
+                pointer-events: none;
+                border-radius: 50%;
+            }
+
+        .affairs-container {
+            display: flex;
+            min-height: 100vh;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============================================
+           📋 3. القائمة الجانبية
+           ============================================ */
+        .affairs-sidebar {
+            position: fixed;
+            top: 0;
+            right: -320px;
+            width: 280px;
+            max-width: 320px;
+            height: 100vh;
+            background: var(--admin-bg-white);
+            box-shadow: var(--admin-shadow-lg);
+            z-index: 1000;
+            transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-y: auto;
+            direction: rtl;
+            border-left: 1px solid rgba(74, 111, 165, 0.04);
+        }
+
+            .affairs-sidebar.open {
+                right: 0;
+            }
+
+        .fullscreen-mode .affairs-sidebar {
+            display: none;
+        }
+
+        .fullscreen-mode .affairs-main {
+            margin-right: 0 !important;
+            width: 100% !important;
+        }
+
+        .affairs-sidebar-header {
+            background: linear-gradient(135deg, var(--admin-primary-light), var(--admin-primary-soft));
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 3px solid var(--admin-primary-gold);
+        }
+
+            .affairs-sidebar-header h2 {
+                color: white;
+                font-size: 1.2rem;
+                font-weight: 600;
+            }
+
+            .affairs-sidebar-header p {
+                color: var(--admin-gold-light);
+                font-size: 0.75rem;
+                margin-top: 6px;
+            }
+
+        .affairs-nav-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .affairs-nav-item {
+            border-bottom: 1px solid var(--admin-border);
+        }
+
+        .affairs-nav-link {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 22px;
+            color: var(--admin-gray-700);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--admin-transition);
+            text-decoration: none;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: right;
+        }
+
+            .affairs-nav-link i {
+                width: 26px;
+                color: var(--admin-primary-gold);
+                font-size: 1.1rem;
+            }
+
+            .affairs-nav-link:hover {
+                background: var(--admin-gray-50);
+                padding-right: 26px;
+                color: var(--admin-primary-light);
+            }
+
+        .has-submenu {
+            position: relative;
+        }
+
+            .has-submenu > .affairs-nav-link {
+                cursor: pointer;
+            }
+
+                .has-submenu > .affairs-nav-link::after {
+                    content: '\f054';
+                    font-family: 'Font Awesome 6 Free';
+                    font-weight: 900;
+                    margin-right: auto;
+                    font-size: 0.7rem;
+                    transition: transform 0.3s;
+                }
+
+            .has-submenu.open > .affairs-nav-link::after {
+                transform: rotate(90deg);
+            }
+
+        .affairs-submenu {
+            list-style: none;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            background: var(--admin-bg-white);
+        }
+
+            .affairs-submenu.open {
+                max-height: 600px;
+            }
+
+            .affairs-submenu li a {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                padding: 12px 22px 12px 50px;
+                color: var(--admin-gray-500);
+                text-decoration: none;
+                font-size: 0.85rem;
+                transition: var(--admin-transition);
+                cursor: pointer;
+                border-right: 3px solid transparent;
+                border: none;
+                background: none;
+                width: 100%;
+                text-align: right;
+            }
+
+                .affairs-submenu li a i {
+                    width: 24px;
+                    font-size: 0.85rem;
+                    color: var(--admin-primary-gold);
+                }
+
+                .affairs-submenu li a:hover {
+                    background: var(--admin-gray-50);
+                    border-right-color: var(--admin-primary-gold);
+                    color: var(--admin-gray-700);
+                    padding-right: 26px;
+                }
+
+        /* ============================================
+           🏗️ 4. المحتوى الرئيسي
+           ============================================ */
+        .affairs-main {
+            flex: 1;
+            margin-right: 0;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        /* ============================================
+           🧭 5. رأس الصفحة
+           ============================================ */
+        .affairs-header {
+            background: var(--admin-bg-white);
+            padding: 12px 25px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: var(--admin-radius-xl);
+            box-shadow: var(--admin-shadow-sm);
+            border: 1px solid rgba(74, 111, 165, 0.06);
+            backdrop-filter: blur(10px);
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .menu-toggle-btn {
+            background: rgba(232, 200, 74, 0.10);
+            border: 1px solid rgba(232, 200, 74, 0.15);
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: var(--admin-radius);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            transition: var(--admin-transition);
+        }
+
+            .menu-toggle-btn:hover {
+                background: var(--admin-primary-gold);
+                border-color: var(--admin-primary-gold);
+            }
+
+                .menu-toggle-btn:hover span {
+                    background: var(--admin-gray-700);
+                }
+
+            .menu-toggle-btn span {
+                width: 22px;
+                height: 2px;
+                background: var(--admin-primary-gold);
+                border-radius: 2px;
+                transition: var(--admin-transition);
+            }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+            .logo-area img {
+                width: 48px;
+                height: 48px;
+                object-fit: cover;
+                border-radius: var(--admin-radius);
+                background: var(--admin-bg-soft);
+                padding: 6px;
+                border: 1px solid rgba(74, 111, 165, 0.06);
+            }
+
+        .logo-text h2 {
+            color: var(--admin-gray-700);
+            font-size: 1.3rem;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .logo-text span {
+            color: var(--admin-gray-500);
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-fullscreen-header {
+            background: rgba(232, 200, 74, 0.10);
+            border: 1px solid rgba(232, 200, 74, 0.15);
+            color: var(--admin-primary-gold);
+            padding: 8px 16px;
+            border-radius: var(--admin-radius-full);
+            cursor: pointer;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--admin-transition);
+        }
+
+            .btn-fullscreen-header:hover {
+                background: var(--admin-primary-gold);
+                color: var(--admin-gray-700);
+                transform: translateY(-1px);
+            }
+
+        .user-info-header {
+            background: rgba(232, 200, 74, 0.10);
+            padding: 8px 16px;
+            border-radius: var(--admin-radius-full);
+            color: var(--admin-primary-gold);
+            font-weight: 500;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+            .user-info-header i {
+                color: var(--admin-primary-gold);
+            }
+
+        .logout-btn-header {
+            background: rgba(232, 200, 74, 0.10);
+            border: 1px solid rgba(232, 200, 74, 0.15);
+            color: var(--admin-primary-gold);
+            padding: 8px 16px;
+            border-radius: var(--admin-radius-full);
+            cursor: pointer;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--admin-transition);
+        }
+
+            .logout-btn-header:hover {
+                background: var(--admin-primary-gold);
+                color: var(--admin-gray-700);
+                transform: translateY(-1px);
+            }
+
+        /* ============================================
+           📊 6. الجداول
+           ============================================ */
+        .data-table {
+            width: 100%;
+            background: var(--admin-bg-white);
+            border-radius: var(--admin-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--admin-shadow-sm);
+            border-collapse: separate;
+            border-spacing: 0;
+            border: 1px solid rgba(74, 111, 165, 0.04);
+        }
+
+            .data-table thead tr {
+                background: linear-gradient(135deg, var(--admin-primary-light), var(--admin-primary-soft));
+            }
+
+            .data-table th {
+                padding: 12px 15px;
+                text-align: right;
+                color: white;
+                font-weight: 600;
+                font-size: 0.85rem;
+                letter-spacing: 0.5px;
+                border-bottom: 2px solid var(--admin-primary-gold);
+                border-left: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+                .data-table th:last-child {
+                    border-left: none;
+                }
+
+            .data-table td {
+                padding: 10px 15px;
+                border-bottom: 1px solid var(--admin-border);
+                color: var(--admin-gray-600);
+                font-size: 0.85rem;
+                background: var(--admin-bg-white);
+            }
+
+            .data-table tbody tr:hover td {
+                background: var(--admin-gray-50);
+            }
+
+            .data-table tbody tr:last-child td {
+                border-bottom: none;
+            }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+            .table-wrapper .data-table {
+                min-width: 700px;
+            }
+
+        /* ============================================
+           💳 7. بطاقات البيانات
+           ============================================ */
+        .data-card {
+            background: var(--admin-bg-white);
+            border-radius: var(--admin-radius-lg);
+            box-shadow: var(--admin-shadow-sm);
+            overflow: hidden;
+            margin-bottom: 20px;
+            transition: var(--admin-transition);
+            border: 1px solid rgba(74, 111, 165, 0.04);
+        }
+
+            .data-card:hover {
+                box-shadow: var(--admin-shadow);
+                transform: translateY(-2px);
+            }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--admin-primary-light), var(--admin-primary-soft));
+            padding: 12px 20px;
+            border-bottom: 2px solid var(--admin-primary-gold);
+        }
+
+            .card-header h3 {
+                color: white;
+                margin: 0;
+                font-size: 0.95rem;
+                font-weight: 600;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+                .card-header h3 i {
+                    color: var(--admin-primary-gold);
+                }
+
+        .card-body {
+            padding: 15px;
+        }
+
+        /* ============================================
+           🔘 8. الأزرار
+           ============================================ */
+        .btn {
+            padding: 6px 16px;
+            border-radius: var(--admin-radius);
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--admin-transition);
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--admin-primary-light), var(--admin-primary-soft));
+            color: white;
+        }
+
+            .btn-primary:hover {
+                background: var(--admin-primary-gold);
+                color: var(--admin-gray-700);
+                transform: translateY(-1px);
+            }
+
+        .btn-success {
+            background: var(--admin-success);
+            color: white;
+        }
+
+            .btn-success:hover {
+                background: #236B4E;
+                transform: translateY(-1px);
+            }
+
+        .btn-danger {
+            background: var(--admin-danger);
+            color: white;
+        }
+
+            .btn-danger:hover {
+                background: #8F2E2E;
+                transform: translateY(-1px);
+            }
+
+        .btn-warning {
+            background: var(--admin-warning);
+            color: white;
+        }
+
+            .btn-warning:hover {
+                background: #6F5522;
+                transform: translateY(-1px);
+            }
+
+        .btn-secondary {
+            background: var(--admin-gray-200);
+            color: var(--admin-gray-700);
+        }
+
+            .btn-secondary:hover {
+                background: var(--admin-gray-300);
+                transform: translateY(-1px);
+            }
+
+        .btn-sm {
+            padding: 4px 10px;
+            font-size: 0.7rem;
+        }
+
+        .btn-lg {
+            padding: 12px 28px;
+            font-size: 16px;
+            height: 48px;
+        }
+
+        /* ============================================
+           💬 9. رسائل التنبيه
+           ============================================ */
+        .error-message {
+            background: var(--admin-danger-light);
+            color: var(--admin-danger);
+            padding: 12px 20px;
+            border-radius: var(--admin-radius);
+            margin: 10px 0;
+            border-right: 4px solid var(--admin-danger);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideIn 0.3s ease;
+        }
+
+            .error-message i {
+                font-size: 1.2rem;
+            }
+
+            .error-message .close-error {
+                margin-right: auto;
+                cursor: pointer;
+                transition: var(--admin-transition);
+            }
+
+                .error-message .close-error:hover {
+                    transform: scale(1.2);
+                }
+
+        .warning-message {
+            background: var(--admin-warning-light);
+            color: var(--admin-warning);
+            border-right-color: var(--admin-warning);
+        }
+
+        .info-message {
+            background: var(--admin-info-light);
+            color: var(--admin-info);
+            border-right-color: var(--admin-info);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(50px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* ============================================
+           🏷️ 10. حالات النجاح والرسوب
+           ============================================ */
+        .status-pass {
+            background: var(--admin-success-light);
+            color: var(--admin-success);
+            padding: 4px 12px;
+            border-radius: var(--admin-radius-full);
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .status-fail {
+            background: var(--admin-danger-light);
+            color: var(--admin-danger);
+            padding: 4px 12px;
+            border-radius: var(--admin-radius-full);
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        /* ============================================
+           📭 11. رسائل فارغة
+           ============================================ */
+        .empty-msg {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 20px;
+            background: var(--admin-bg-white);
+            border-radius: var(--admin-radius-xl);
+            border: 1px solid rgba(74, 111, 165, 0.04);
+            box-shadow: var(--admin-shadow-sm);
+        }
+
+            .empty-msg i {
+                font-size: 80px;
+                color: var(--admin-primary-gold);
+                margin-bottom: 20px;
+            }
+
+            .empty-msg h3 {
+                color: var(--admin-gray-700);
+                margin-bottom: 10px;
+                font-size: 1.5rem;
+            }
+
+            .empty-msg p {
+                color: var(--admin-gray-500);
+            }
+
+        /* ============================================
+           🔍 12. شريط الفلاتر
+           ============================================ */
+        .filters-bar {
+            background: var(--admin-bg-white);
+            border-radius: var(--admin-radius-lg);
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            box-shadow: var(--admin-shadow-sm);
+            border: 1px solid rgba(74, 111, 165, 0.04);
+        }
+
+        .search-box {
+            flex: 2;
+            display: flex;
+            align-items: center;
+            background: var(--admin-gray-50);
+            border-radius: var(--admin-radius-full);
+            padding: 8px 18px;
+            border: 2px solid transparent;
+            transition: var(--admin-transition);
+        }
+
+            .search-box:focus-within {
+                border-color: var(--admin-primary-gold);
+                box-shadow: 0 0 0 3px rgba(232, 200, 74, 0.08);
+            }
+
+            .search-box i {
+                color: var(--admin-gray-400);
+                margin-left: 10px;
+            }
+
+            .search-box input {
+                flex: 1;
+                border: none;
+                background: transparent;
+                outline: none;
+                font-size: 14px;
+                color: var(--admin-gray-700);
+            }
+
+                .search-box input::placeholder {
+                    color: var(--admin-gray-400);
+                }
+
+        .filter-select {
+            padding: 8px 15px;
+            border: 2px solid var(--admin-border);
+            border-radius: var(--admin-radius-full);
+            background: var(--admin-bg-white);
+            cursor: pointer;
+            font-size: 14px;
+            color: var(--admin-gray-700);
+            transition: var(--admin-transition);
+        }
+
+            .filter-select:focus {
+                outline: none;
+                border-color: var(--admin-primary-gold);
+            }
+
+        /* ============================================
+           🖱️ 13. طبقة التعتيم
+           ============================================ */
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(4px);
+            z-index: 999;
+            display: none;
+        }
+
+            .menu-overlay.active {
+                display: block;
+            }
+
+        /* ============================================
+           💬 14. رسائل التوست
+           ============================================ */
+        .toast-msg {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: var(--admin-bg-white);
+            color: var(--admin-gray-700);
+            padding: 12px 24px;
+            border-radius: var(--admin-radius-full);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1000;
+            box-shadow: var(--admin-shadow-md);
+            border-right: 3px solid var(--admin-primary-gold);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+            .toast-msg.show {
+                opacity: 1;
+            }
+
+            .toast-msg i {
+                color: var(--admin-primary-gold);
+            }
+
+        /* ============================================
+           🖱️ 15. شريط التمرير
+           ============================================ */
+        .affairs-sidebar::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .affairs-sidebar::-webkit-scrollbar-track {
+            background: var(--admin-border);
+        }
+
+        .affairs-sidebar::-webkit-scrollbar-thumb {
+            background: var(--admin-primary-gold);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--admin-gray-200);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--admin-primary-gold);
+            border-radius: 10px;
+        }
+
+            ::-webkit-scrollbar-thumb:hover {
+                background: #D4B040;
+            }
+
+        /* ============================================
+           📱 16. استجابة للشاشات الصغيرة
+           ============================================ */
+        @media (max-width: 992px) {
+            .affairs-header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+            }
+
+            .header-actions {
+                justify-content: center;
+            }
+
+            .logo-area {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .affairs-main {
+                padding: 15px;
+            }
+
+            .affairs-sidebar {
+                width: 260px;
+            }
+
+            .affairs-header {
+                padding: 12px 16px;
+                border-radius: var(--admin-radius-lg);
+            }
+
+            .header-actions {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .user-info-header {
+                font-size: 0.75rem;
+                padding: 6px 12px;
+            }
+
+            .logout-btn-header {
+                font-size: 0.75rem;
+                padding: 6px 12px;
+            }
+
+            .btn-fullscreen-header {
+                font-size: 0.75rem;
+                padding: 6px 12px;
+            }
+
+            .logo-text h2 {
+                font-size: 1rem;
+            }
+
+            .filters-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .filter-select {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .affairs-main {
+                padding: 10px;
+            }
+
+            .affairs-header {
+                padding: 10px 12px;
+            }
+
+            .menu-toggle-btn {
+                width: 34px;
+                height: 34px;
+            }
+
+                .menu-toggle-btn span {
+                    width: 18px;
+                    height: 2px;
+                }
+
+            .logo-area img {
+                width: 36px;
+                height: 36px;
+            }
+
+            .logo-text h2 {
+                font-size: 0.9rem;
+            }
+
+            .logo-text span {
+                font-size: 0.6rem;
+            }
+
+            .data-table th,
+            .data-table td {
+                padding: 6px 8px;
+                font-size: 0.7rem;
+            }
+
+            .empty-msg {
+                padding: 40px 15px;
+            }
+
+                .empty-msg i {
+                    font-size: 50px;
+                }
+
+                .empty-msg h3 {
+                    font-size: 1.1rem;
+                }
+        }
+
+        /* ============================================
+           🌙 17. دعم الوضع المظلم
+           ============================================ */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --admin-bg-page: #142026;
+                --admin-bg-white: #1A2A32;
+                --admin-bg-soft: #1E2A38;
+                --admin-gray-50: #1E2A38;
+                --admin-gray-100: #2D3B4A;
+                --admin-gray-200: #3A4A5A;
+                --admin-gray-300: #4A5A6A;
+                --admin-gray-400: #6A7A8A;
+                --admin-gray-500: #8A9AAA;
+                --admin-gray-600: #A8BCCE;
+                --admin-gray-700: #E8EEF5;
+                --admin-border: #2D3B4A;
+                --admin-primary-light: #6B8FC4;
+                --admin-primary-soft: #8AACD4;
+                --admin-primary-gold: #E8C84A;
+                --admin-shadow-sm: 0 2px 12px rgba(0,0,0,0.2);
+                --admin-shadow: 0 4px 20px rgba(0,0,0,0.25);
+                --admin-shadow-md: 0 8px 32px rgba(0,0,0,0.3);
+                --admin-shadow-lg: 0 12px 48px rgba(0,0,0,0.35);
+            }
+
+            body {
+                background: linear-gradient(145deg, #142026 0%, #1A2A32 100%);
+            }
+
+                body::before {
+                    background: radial-gradient(ellipse, rgba(232, 200, 74, 0.04) 0%, transparent 70%);
+                }
+
+                body::after {
+                    background: radial-gradient(ellipse, rgba(107, 143, 196, 0.03) 0%, transparent 70%);
+                }
+
+            .affairs-sidebar {
+                background: #1A2A32;
+                border-left-color: rgba(255, 255, 255, 0.04);
+            }
+
+            .affairs-sidebar-header {
+                background: linear-gradient(135deg, #1A2A32, #2D3B4A);
+            }
+
+                .affairs-sidebar-header h2 {
+                    color: var(--admin-gray-700);
+                }
+
+            .affairs-nav-link {
+                color: var(--admin-gray-500);
+            }
+
+                .affairs-nav-link:hover {
+                    background: rgba(255, 255, 255, 0.02);
+                    color: var(--admin-gray-700);
+                }
+
+            .affairs-nav-item {
+                border-bottom-color: rgba(255, 255, 255, 0.04);
+            }
+
+            .affairs-submenu li a {
+                color: var(--admin-gray-500);
+            }
+
+                .affairs-submenu li a:hover {
+                    background: rgba(255, 255, 255, 0.02);
+                    color: var(--admin-gray-700);
+                }
+
+            .affairs-header {
+                background: #1A2A32;
+                border-color: rgba(255, 255, 255, 0.04);
+            }
+
+            .logo-text h2 {
+                color: var(--admin-gray-700);
+            }
+
+            .logo-text span {
+                color: var(--admin-gray-500);
+            }
+
+            .data-table {
+                background: #1A2A32;
+                border-color: rgba(255, 255, 255, 0.04);
+            }
+
+                .data-table td {
+                    background: #1A2A32;
+                    border-color: rgba(255, 255, 255, 0.04);
+                    color: var(--admin-gray-500);
+                }
+
+                .data-table tbody tr:hover td {
+                    background: rgba(255, 255, 255, 0.02);
+                }
+
+            .data-card {
+                background: #1A2A32;
+                border-color: rgba(255, 255, 255, 0.04);
+            }
+
+            .card-header {
+                background: linear-gradient(135deg, #1A2A32, #2D3B4A);
+            }
+
+            .empty-msg {
+                background: #1A2A32;
+                border-color: rgba(255, 255, 255, 0.04);
+            }
+
+                .empty-msg h3 {
+                    color: var(--admin-gray-700);
+                }
+
+                .empty-msg p {
+                    color: var(--admin-gray-500);
+                }
+
+            .filters-bar {
+                background: #1A2A32;
+                border-color: rgba(255, 255, 255, 0.04);
+            }
+
+            .search-box {
+                background: #142026;
+            }
+
+                .search-box input {
+                    color: var(--admin-gray-600);
+                }
+
+                    .search-box input::placeholder {
+                        color: var(--admin-gray-500);
+                    }
+
+            .filter-select {
+                background: #142026;
+                border-color: #2D3B4A;
+                color: var(--admin-gray-600);
+            }
+
+            .toast-msg {
+                background: #1A2A32;
+                color: var(--admin-gray-700);
+                border-color: rgba(255, 255, 255, 0.04);
+            }
+
+            .logout-btn-header {
+                border-color: rgba(232, 200, 74, 0.15);
+                color: var(--admin-primary-gold);
+            }
+
+                .logout-btn-header:hover {
+                    background: var(--admin-primary-gold);
+                    color: var(--admin-gray-700);
+                }
+
+            .btn-fullscreen-header {
+                border-color: rgba(232, 200, 74, 0.15);
+                color: var(--admin-primary-gold);
+            }
+
+                .btn-fullscreen-header:hover {
+                    background: var(--admin-primary-gold);
+                    color: var(--admin-gray-700);
+                }
+
+            .user-info-header {
+                color: var(--admin-primary-gold);
+            }
+
+            .menu-toggle-btn {
+                border-color: rgba(232, 200, 74, 0.15);
+            }
+
+                .menu-toggle-btn span {
+                    background: var(--admin-primary-gold);
+                }
+
+                .menu-toggle-btn:hover {
+                    background: var(--admin-primary-gold);
+                }
+
+                    .menu-toggle-btn:hover span {
+                        background: var(--admin-gray-700);
+                    }
+
+            .btn-primary {
+                background: linear-gradient(135deg, #4A6FA5, #6B8FC4);
+            }
+
+                .btn-primary:hover {
+                    background: var(--admin-primary-gold);
+                    color: var(--admin-gray-700);
+                }
+
+            .btn-secondary {
+                background: #2D3B4A;
+                color: var(--admin-gray-500);
+            }
+
+                .btn-secondary:hover {
+                    background: #3A4A5A;
+                }
+
+            .error-message {
+                background: rgba(179, 58, 58, 0.15);
+                color: #E88A8A;
+                border-right-color: #B33A3A;
+            }
+
+            .warning-message {
+                background: rgba(138, 109, 43, 0.15);
+                color: #E8C84A;
+                border-right-color: #8A6D2B;
+            }
+
+            .info-message {
+                background: rgba(74, 111, 165, 0.15);
+                color: #6B8FC4;
+                border-right-color: #4A6FA5;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="affairs-container" id="affairsContainer">
+        <!-- ========== القائمة الجانبية ========== -->
+        <aside class="affairs-sidebar" id="sidebarMenu">
+            <div class="affairs-sidebar-header">
+                <h2><i class="fas fa-building"></i> جامعة تعز</h2>
+                <p>لوحة تحكم المدير</p>
+            </div>
+            <nav class="affairs-sidebar-nav">
+                <ul class="affairs-nav-list">
+                    <li class="affairs-nav-item">
+                        <button data-page="dashboard" class="affairs-nav-link">
+                            <i class="fas fa-tachometer-alt"></i> لوحة التحكم
+                        </button>
+                    </li>
+                    <li class="affairs-nav-item">
+                        <button data-page="user-management" class="affairs-nav-link">
+                            <i class="fas fa-users-cog"></i> إدارة المستخدمين
+                        </button>
+                    </li>
+                    <li class="affairs-nav-item">
+                        <button data-page="add-student" class="affairs-nav-link">
+                            <i class="fas fa-user-plus"></i> إضافة طالب
+                        </button>
+                    </li>
+                    <li class="affairs-nav-item">
+                        <button data-page="manage-fees" class="affairs-nav-link">
+                            <i class="fas fa-coins"></i> إدارة الرسوم
+                        </button>
+                    </li>
+                    <li class="affairs-nav-item">
+                        <button data-page="grade-management" class="affairs-nav-link">
+                            <i class="fas fa-graduation-cap"></i> إدارة الدرجات
+                        </button>
+                    </li>
+                    <li class="affairs-nav-item">
+                        <button data-page="dashboard-stats" class="affairs-nav-link">
+                            <i class="fas fa-chart-pie"></i> الإحصائيات والرسوم البيانية
+                        </button>
+                    </li>
+                    <li class="affairs-nav-item">
+                        <button data-page="library" class="affairs-nav-link">
+                            <i class="fas fa-book"></i> إدارة المكتبة
+                        </button>
+                    </li>
+                    <li class="affairs-nav-item">
+                        <button data-page="change-password" class="affairs-nav-link">
+                            <i class="fas fa-key"></i> تغيير كلمة المرور
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- ========== طبقة التعتيم ========== -->
+        <div id="menuOverlay" class="menu-overlay"></div>
+
+        <!-- ========== المحتوى الرئيسي ========== -->
+        <main class="affairs-main" id="mainContent">
+            <div class="affairs-header">
+                <button id="menuToggleBtn" class="menu-toggle-btn"><span></span><span></span><span></span></button>
+                <div class="logo-area">
+                    <img src="https://via.placeholder.com/48?text=Logo" alt="شعار الجامعة">
+                    <div class="logo-text"><h2>جامعة تعز</h2><span>نظام إدارة شؤون الطلاب</span></div>
+                </div>
+                <div class="header-actions">
+                    <button id="globalFullscreenBtn" class="btn-fullscreen-header"><i class="fas fa-expand"></i> تكبير</button>
+                    <div class="user-info-header" id="userInfoHeader"><i class="fas fa-user-shield"></i> <span id="userNameHeader">المدير</span></div>
+                    <button id="logoutBtnHeader" class="logout-btn-header"><i class="fas fa-sign-out-alt"></i> خروج</button>
+                </div>
+            </div>
+            <div id="dynamicContent"></div>
+        </main>
+    </div>
+
+    <!-- ========== حاوية عرض الأخطاء العامة ========== -->
+    <div id="globalErrorContainer" style="position: fixed; top: 80px; right: 20px; left: 20px; z-index: 10001; max-width: 500px; margin-right: auto;"></div>
+
+    <!-- ========== رسالة منبثقة ========== -->
+    <div id="toastMsg" class="toast-msg"><i class="fas fa-info-circle"></i> <span id="toastText"></span></div>
+
+    <!-- ============================================================ -->
+    <!-- ===== استيراد جميع الكلاسات الخارجية ===== -->
+    <!-- ============================================================ -->
+    <script src="js/user-management.js"></script>
+    <script src="js/grades-table.js"></script>
+    <script src="js/schedule-table.js"></script>
+    <script src="js/library.js"></script>
+    <script src="js/lecture-schedule-view.js"></script>
+    <script src="js/university-data.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/colleges.js"></script>
+    <script src="js/advertisements.js"></script>
+    <script src="js/teachers.js"></script>
+    <script src="js/news.js"></script>
+    <script src="js/images.js"></script>
+    <script src="js/specializations-info.js"></script>
+    <script src="js/registration-requirements.js"></script>
+    <script src="js/academic-calendar.js"></script>
+    <script src="js/academic-support.js"></script>
+    <script src="js/accreditation-certificates.js"></script>
+    <script src="js/AddStudent.js"></script>
+    <script src="js/change-homepage.js"></script>
+    <script src="js/change-password.js"></script>
+    <script src="js/communication.js"></script>
+    <script src="js/educational-sites.js"></script>
+    <script src="js/exam-schedule.js"></script>
+    <script src="js/fees-statistics.js"></script>
+    <script src="js/lecture-schedule.js"></script>
+    <script src="js/levels.js"></script>
+    <script src="js/ManageFees.js"></script>
+    <script src="js/ManageSubjects.js"></script>
+    <script src="js/monthly-alerts.js"></script>
+    <script src="js/weekly-alerts.js"></script>
+    <script src="js/yearly-alerts.js"></script>
+    <script src="js/site.js"></script>
+    <script src="js/DashboardStatistics.js"></script>
+    <script src="js/GradeManagement.js"></script>
+
+    <script>
+        // ============================================================
+        // 1. التكوين
+        // ============================================================
+        const CONFIG = {
+            API_BASE_URL: "https://localhost:7190/api",
+            TOKEN_KEY: "auth_token",
+            USER_KEY: "current_user"
+        };
+
+        // ============================================================
+        // 2. دوال Toast والرسائل
+        // ============================================================
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toastMsg');
+            const text = document.getElementById('toastText');
+            text.textContent = message;
+            const colors = {
+                success: '#2D7D5A',
+                error: '#B33A3A',
+                warning: '#8A6D2B',
+                info: '#4A6FA5'
+            };
+            toast.style.borderRightColor = colors[type] || colors.success;
+            toast.style.background = type === 'error' ? '#FDE8E8' : type === 'warning' ? '#FEF6E0' : '#FFFFFF';
+            toast.style.color = type === 'error' ? '#B33A3A' : type === 'warning' ? '#8A6D2B' : '#334155';
+            toast.classList.add('show');
+            clearTimeout(toast._timeout);
+            toast._timeout = setTimeout(() => toast.classList.remove('show'), 3500);
+        }
+
+        function showErrorMessage(message, type = 'error') {
+            const container = document.getElementById('globalErrorContainer');
+            if (!container) return;
+            const errorDiv = document.createElement('div');
+            let icon = 'fa-exclamation-triangle';
+            let className = 'error-message';
+            if (type === 'warning') {
+                icon = 'fa-exclamation-circle';
+                className = 'error-message warning-message';
+            } else if (type === 'info') {
+                icon = 'fa-info-circle';
+                className = 'error-message info-message';
+            }
+            errorDiv.className = className;
+            errorDiv.innerHTML =
+                `<i class="fas ${icon}"></i><span>${message}</span><i class="fas fa-times close-error"></i>`;
+            errorDiv.querySelector('.close-error').onclick = () => errorDiv.remove();
+            container.appendChild(errorDiv);
+            setTimeout(() => { if (errorDiv.parentNode) errorDiv.remove(); }, 8000);
+        }
+
+        window.showToast = showToast;
+        window.showErrorMessage = showErrorMessage;
+
+        // ============================================================
+        // 3. ValidationService
+        // ============================================================
+        class ValidationService {
+            getValue(obj, keys, defaultValue = '—') {
+                if (!obj) return defaultValue;
+                for (let key of keys) {
+                    if (obj[key] !== undefined && obj[key] !== null && obj[key] !== '') {
+                        return obj[key];
+                    }
+                }
+                return defaultValue;
+            }
+            getSemesterText(semester) {
+                if (typeof semester === 'string') {
+                    if (semester.includes('الأول') || semester.includes('1')) return 'الفصل الأول';
+                    if (semester.includes('الثاني') || semester.includes('2')) return 'الفصل الثاني';
+                    return semester;
+                }
+                if (typeof semester === 'number') {
+                    return semester === 1 ? 'الفصل الأول' : semester === 2 ? 'الفصل الثاني' : `${semester}`;
+                }
+                return '—';
+            }
+            escapeHtml(text) {
+                if (!text) return '';
+                return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#x27;');
+            }
+            validatePassword(password) {
+                if (!password || password.length < 6) {
+                    return { valid: false, message: 'كلمة المرور يجب أن تكون 6 أحرف على الأقل', strength: 'weak' };
+                }
+                let score = 0;
+                if (password.length >= 8) score++;
+                if (/[A-Z]/.test(password)) score++;
+                if (/[0-9]/.test(password)) score++;
+                if (/[^A-Za-z0-9]/.test(password)) score++;
+                let strength = score >= 3 ? 'strong' : score >= 2 ? 'medium' : 'weak';
+                let msg = strength === 'strong' ? 'كلمة مرور قوية' : strength === 'medium' ? 'كلمة مرور متوسطة' :
+                    'كلمة مرور ضعيفة';
+                return { valid: true, message: msg, strength };
+            }
+            validatePasswordMatch(password, confirmPassword) {
+                if (password !== confirmPassword) return { valid: false, message: '❌ كلمات المرور غير متطابقة' };
+                return { valid: true, message: '✅ كلمات المرور متطابقة' };
+            }
+        }
+
+        const validator = new ValidationService();
+
+        // ============================================================
+        // 4. RealAPI
+        // ============================================================
+        class RealAPI {
+            constructor() {
+                this.baseURL = CONFIG.API_BASE_URL;
+                this.authManager = null;
+            }
+            setAuthManager(authManager) { this.authManager = authManager; }
+            getHeaders() {
+                const headers = { 'Content-Type': 'application/json' };
+                let token = null;
+                if (this.authManager && typeof this.authManager.getToken === 'function') {
+                    token = this.authManager.getToken();
+                }
+                if (!token) {
+                    token = localStorage.getItem(CONFIG.TOKEN_KEY) || sessionStorage.getItem(CONFIG.TOKEN_KEY) ||
+                        localStorage.getItem('token') || sessionStorage.getItem('token');
+                }
+                if (token && token !== "null" && token !== "undefined" && token.trim() !== "") {
+                    let cleanToken = token.trim();
+                    if (cleanToken.startsWith("Bearer ")) cleanToken = cleanToken.substring(7).trim();
+                    headers['Authorization'] = `Bearer ${cleanToken}`;
+                }
+                return headers;
+            }
+            async request(endpoint, method = 'GET', data = null, options = {}) {
+                try {
+                    let cleanEndpoint = endpoint.trim();
+                    if (cleanEndpoint.toLowerCase().startsWith('/api/')) cleanEndpoint = cleanEndpoint.substring(4);
+                    else if (cleanEndpoint.toLowerCase().startsWith('api/')) cleanEndpoint = cleanEndpoint.substring(3);
+                    const base = this.baseURL.replace(/\/$/, '');
+                    const path = cleanEndpoint.startsWith('/') ? cleanEndpoint : `/${cleanEndpoint}`;
+                    const finalURL = `${base}${path}`;
+                    const mergedHeaders = { ...this.getHeaders(), ...(options.headers || {}) };
+                    const fetchOptions = { method, headers: mergedHeaders };
+                    if (data && (method === 'POST' || method === 'PUT')) {
+                        fetchOptions.body = JSON.stringify(data);
+                    }
+                    const response = await fetch(finalURL, fetchOptions);
+                    if (response.status === 401) {
+                        console.warn('⚠️ 401 Unauthorized');
+                        return '401';
+                    }
+                    if (!response.ok) return null;
+                    return await response.json();
+                } catch (e) {
+                    console.error(`Request error ${endpoint}:`, e);
+                    return null;
+                }
+            }
+            async get(endpoint, options = {}) { return this.request(endpoint, 'GET', null, options); }
+            async post(endpoint, data, options = {}) { return this.request(endpoint, 'POST', data, options); }
+            async put(endpoint, data, options = {}) { return this.request(endpoint, 'PUT', data, options); }
+            async delete(endpoint, options = {}) { return this.request(endpoint, 'DELETE', null, options); }
+
+            // ===== المصادقة =====
+            async login(username, password) {
+                const result = await this.post('/auth/login', { username, password });
+                if (result && result !== '401' && result.success) {
+                    const token = result.token || result.Token;
+                    if (token) {
+                        localStorage.setItem(CONFIG.TOKEN_KEY, token);
+                        sessionStorage.setItem(CONFIG.TOKEN_KEY, token);
+                        localStorage.setItem('token', token);
+                    }
+                    return result;
+                }
+                return result;
+            }
+            async changePassword(userId, oldPassword, newPassword) {
+                return await this.post('/auth/change-password', { userId, oldPassword, newPassword });
+            }
+
+            // ===== المستخدمين والطلاب =====
+            async getUserById(id) { return await this.get(`/users/${id}`); }
+            async getUserByStudentId(studentId) { return await this.get(`/users/student/${studentId}`); }
+            async getStudentById(id) { return await this.get(`/students/${id}`); }
+            async getStudentDocuments(studentId) { return await this.get(`/students/${studentId}/documents`); }
+            async getStudentQualifications(studentId) { return await this.get(`/students/${studentId}/qualifications`); }
+
+            // ===== المسار الأكاديمي =====
+            async getAcademicPath(studentId) { return await this.get(`/academicpaths/student/${studentId}`); }
+
+            // ===== الدرجات =====
+            async getStudentGrades(studentId) { return await this.get(`/grades/student/${studentId}`); }
+            async getStudentGradesBySemester(studentId, semester) {
+                return await this.get(`/grades/student/${studentId}/semester/${semester}`);
+            }
+
+            // ===== الرسوم =====
+            async getFees(studentId) { return await this.get(`/fees/student/${studentId}/summary`); }
+            async getSemesterFees(studentId) { return await this.get(`/fees/student/${studentId}/semesters`); }
+
+            // ===== التخرج =====
+            async getGraduationData(studentId) { return await this.get(`/graduation/student/${studentId}`); }
+            async calculateGPA(studentId) { return await this.get(`/graduation/student/${studentId}/gpa`); }
+            async checkGraduationEligibility(studentId) { return await this.get(`/graduation/student/${studentId}/eligibility`); }
+
+            // ===== الأعمال الدراسية =====
+            async getStudentCoursework(studentId) { return await this.get(`/coursework/student/${studentId}`); }
+
+            // ===== الدكتور =====
+            async getDoctorByUserId(userId) { return await this.get(`/doctor/by-user/${userId}`); }
+            async getSubjectsByDoctor(doctorId, academicYear = null, semester = null) {
+                let url = `/doctor/${doctorId}/subjects`;
+                const params = new URLSearchParams();
+                if (academicYear) params.append('academicYear', academicYear);
+                if (semester) params.append('semester', semester);
+                if (params.toString()) url += `?${params.toString()}`;
+                return await this.get(url);
+            }
+            async getStudentsBySubject(subjectId) { return await this.get(`/doctor/subject/${subjectId}/students`); }
+            async getSubjectById(subjectId) { return await this.get(`/doctor/subject/${subjectId}`); }
+
+            // ===== إدارة الدرجات للدكتور =====
+            async getGradesBySubject(subjectId) { return await this.get(`/grades/subject/${subjectId}`); }
+            async saveGrade(studentId, subjectId, assessmentTypeId, grade) {
+                return await this.post('/grades/save', { studentId, subjectId, assessmentTypeId, grade });
+            }
+            async deleteGrade(studentId, subjectId, assessmentTypeId) {
+                return await this.post('/grades/delete', { studentId, subjectId, assessmentTypeId });
+            }
+            async finalizeGrades(subjectId) { return await this.post('/grades/finalize', { subjectId }); }
+
+            // ===== المكتبة =====
+            async getBooks(filters = {}) {
+                const params = new URLSearchParams();
+                if (filters.specializationId) params.append('specializationId', filters.specializationId);
+                if (filters.levelId) params.append('levelId', filters.levelId);
+                if (filters.semesterName) params.append('semesterName', filters.semesterName);
+                const url = `/library${params.toString() ? '?' + params.toString() : ''}`;
+                return await this.get(url);
+            }
+            async addBook(bookData) { return await this.post('/library', bookData); }
+            async deleteBook(bookId) { return await this.delete(`/library/${bookId}`); }
+
+            // ===== التخصصات والمستويات والسنوات =====
+            async getSpecializations() { return await this.get('/specializations'); }
+            async getLevels() { return await this.get('/levels'); }
+            async getAcademicYears() { return await this.get('/academicyears'); }
+            async getSpecializationById(id) { return await this.get(`/specializations/${id}`); }
+            async getLevelById(id) { return await this.get(`/levels/${id}`); }
+            async getAcademicYearById(id) { return await this.get(`/academicyears/${id}`); }
+
+            // ===== البيانات الكاملة =====
+            async getCompleteStudentDataWithGraduation(studentId) {
+                try {
+                    const [basicData, documents, qualifications, user] = await Promise.all([
+                        this.getStudentById(studentId).catch(() => ({})),
+                        this.getStudentDocuments(studentId).catch(() => ({})),
+                        this.getStudentQualifications(studentId).catch(() => ({})),
+                        this.getUserByStudentId(studentId).catch(() => ({}))
+                    ]);
+                    const academicPath = await this.getAcademicPath(studentId).catch(() => null);
+                    const feesSummary = await this.getFees(studentId).catch(() => ({
+                        totalDue: 0, totalPaid: 0,
+                        remainingBalance: 0, totalExemption: 0
+                    }));
+                    const semesterFees = await this.getSemesterFees(studentId).catch(() => []);
+                    const [grades, coursework] = await Promise.all([
+                        this.getStudentGrades(studentId).catch(() => []),
+                        this.getStudentCoursework(studentId).catch(() => [])
+                    ]);
+                    const gpa = this.calculateGPA(grades);
+                    return {
+                        ...basicData, documents, qualifications, user, academicPath, grades, coursework, feesSummary,
+                        semesterFees, gpa
+                    };
+                } catch (e) { return null; }
+            }
+            calculateGPA(grades) {
+                if (!grades || grades.length === 0) return 0;
+                let totalPoints = 0,
+                    totalCredits = 0;
+                grades.forEach(g => {
+                    const points = g.gradePoint || g.points || 0;
+                    const credits = g.creditHours || g.credits || 1;
+                    totalPoints += points * credits;
+                    totalCredits += credits;
+                });
+                return totalCredits > 0 ? parseFloat((totalPoints / totalCredits).toFixed(2)) : 0;
+            }
+        }
+
+        // ============================================================
+        // 5. AuthManager
+        // ============================================================
+        class AuthManager {
+            constructor() {
+                this.api = new RealAPI();
+                this.api.setAuthManager(this);
+                this.currentUser = null;
+                this.sessionKey = CONFIG.USER_KEY;
+                this.loadSession();
+            }
+            getToken() {
+                return localStorage.getItem(CONFIG.TOKEN_KEY) || sessionStorage.getItem(CONFIG.TOKEN_KEY) ||
+                    localStorage.getItem('token') || sessionStorage.getItem('token') || null;
+            }
+            loadSession() {
+                const saved = sessionStorage.getItem(this.sessionKey);
+                if (saved) {
+                    try {
+                        const parsed = JSON.parse(saved);
+                        this.currentUser = parsed.user;
+                    } catch (e) { }
+                }
+            }
+            saveSession() {
+                if (this.currentUser) {
+                    sessionStorage.setItem(this.sessionKey, JSON.stringify({ user: this.currentUser }));
+                }
+            }
+            clearSession() {
+                this.currentUser = null;
+                sessionStorage.removeItem(this.sessionKey);
+                localStorage.removeItem(CONFIG.TOKEN_KEY);
+                localStorage.removeItem('token');
+                sessionStorage.removeItem(CONFIG.TOKEN_KEY);
+                sessionStorage.removeItem('token');
+                localStorage.removeItem('studentId');
+                localStorage.removeItem('userId');
+                sessionStorage.removeItem('studentId');
+                sessionStorage.removeItem('userId');
+            }
+            async login(username, password) {
+                const result = await this.api.login(username, password);
+                if (result && result.success) {
+                    const user = result.user || result.User;
+                    this.currentUser = {
+                        UserId: user.UserId || user.userId || user.id,
+                        Username: user.Username || user.username,
+                        FullName: user.FullName || user.fullName || user.name,
+                        UserType: user.UserType || user.userType,
+                        StudentId: user.StudentId || user.studentId,
+                        IsActive: true
+                    };
+                    if (this.currentUser.StudentId) {
+                        localStorage.setItem('studentId', String(this.currentUser.StudentId));
+                        sessionStorage.setItem('studentId', String(this.currentUser.StudentId));
+                    }
+                    localStorage.setItem('userId', String(this.currentUser.UserId));
+                    sessionStorage.setItem('userId', String(this.currentUser.UserId));
+                    this.saveSession();
+                }
+                return result;
+            }
+            logout() {
+                this.clearSession();
+                window.location.href = 'home.html';
+            }
+            isAuthenticated() { return this.currentUser !== null; }
+            getCurrentUser() { return this.currentUser; }
+            getUserId() { return this.currentUser?.UserId || localStorage.getItem('userId') || null; }
+            getStudentId() { return this.currentUser?.StudentId || localStorage.getItem('studentId') || null; }
+            getUserType() { return this.currentUser?.UserType || null; }
+            getFullName() { return this.currentUser?.FullName || ''; }
+            isStudent() { const t = this.getUserType(); return t === 'طالب' || t === 'Student' || t === 'student'; }
+            isDoctor() { const t = this.getUserType(); return t === 'دكتور' || t === 'Doctor' || t === 'doctor'; }
+            isAdmin() { const t = this.getUserType(); return t === 'مدير' || t === 'Admin' || t === 'admin'; }
+            getRedirectPage() {
+                if (this.isStudent()) return 'student-dashboard.html';
+                if (this.isDoctor()) return 'doctor-dashboard.html';
+                if (this.isAdmin()) return 'admin-dashboard.html';
+                return 'home.html';
+            }
+            redirectToDashboard() {
+                const page = this.getRedirectPage();
+                if (page !== 'home.html') window.location.href = page;
+            }
+        }
+
+        // ============================================================
+        // 6. الكلاسات الأساسية للصفحات (BasePage واشتقاقاتها)
+        // ============================================================
+
+        // ---- القاعدة (BasePage) ----
+        class BasePage {
+            constructor() {
+                this.api = new RealAPI();
+                this.auth = new AuthManager();
+                this.validator = new ValidationService();
+                this.container = document.getElementById('dynamicContent');
+            }
+
+            showLoading() {
+                if (this.container) {
+                    this.container.innerHTML = `
+                                <div class="empty-msg">
+                                    <i class="fas fa-spinner fa-spin"></i>
+                                    <h3>جاري التحميل...</h3>
+                                    <p>يرجى الانتظار</p>
+                                </div>
+                            `;
+                }
+            }
+
+            showError(message) {
+                showErrorMessage(message, 'error');
+            }
+
+            showSuccess(message) {
+                showToast(message, 'success');
+            }
+
+            async render() {
+                this.showLoading();
+                await this.loadExternalClass();
+            }
+
+            async loadExternalClass() {
+                this.container.innerHTML = `
+                            <div class="empty-msg">
+                                <i class="fas fa-code"></i>
+                                <h3>جاري تحميل الكلاس الخارجي</h3>
+                                <p>سيتم عرض المحتوى من الكلاس الخارجي</p>
+                            </div>
+                        `;
+            }
+        }
+
+        // ---- لوحة التحكم (DashboardPage) ----
+        class DashboardPage extends BasePage {
+            async render() {
+                this.showLoading();
+                try {
+                    const userName = this.auth.getFullName() || 'المدير';
+                    this.container.innerHTML = `
+                                <div class="empty-msg">
+                                    <i class="fas fa-hand-pointer"></i>
+                                    <h3>مرحباً بك المدير ${userName}</h3>
+                                    <p>اختر أحد الخيارات من القائمة الجانبية</p>
+                                </div>
+                            `;
+                } catch (e) {
+                    this.showError('حدث خطأ في عرض لوحة التحكم');
+                }
+            }
+        }
+
+        // ---- إدارة المستخدمين (UserManagementPage) ----
+        class UserManagementPage extends BasePage {
+            async loadExternalClass() {
+                try {
+                    if (typeof UserManagement !== 'undefined') {
+                        const userManagement = new UserManagement();
+                        await userManagement.show();
+                    } else {
+                        this.container.innerHTML = `
+                                    <div class="empty-msg">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                        <h3>الكلاس الخارجي غير موجود</h3>
+                                        <p>يرجى التأكد من وجود ملف user-management.js</p>
+                                    </div>
+                                `;
+                    }
+                } catch (e) {
+                    this.showError('حدث خطأ في تحميل إدارة المستخدمين');
+                }
+            }
+        }
+
+        // ---- إضافة طالب (AddStudentPage) ----
+        class AddStudentPage extends BasePage {
+            async loadExternalClass() {
+                try {
+                    if (typeof AddStudent !== 'undefined') {
+                        const addStudent = new AddStudent();
+                        await addStudent.show();
+                    } else {
+                        this.container.innerHTML = `
+                                    <div class="empty-msg">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                        <h3>الكلاس غير موجود</h3>
+                                        <p>يرجى التأكد من وجود كلاس AddStudent</p>
+                                    </div>
+                                `;
+                    }
+                } catch (e) {
+                    this.showError('حدث خطأ في تحميل صفحة إضافة طالب');
+                }
+            }
+        }
+
+        // ---- إدارة الرسوم (ManageFeesPage) ----
+        class ManageFeesPage extends BasePage {
+            async loadExternalClass() {
+                try {
+                    if (typeof ManageFees !== 'undefined') {
+                        const manageFees = new ManageFees();
+                        await manageFees.show();
+                    } else {
+                        this.container.innerHTML = `
+                                    <div class="empty-msg">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                        <h3>الكلاس غير موجود</h3>
+                                        <p>يرجى التأكد من وجود كلاس ManageFees</p>
+                                    </div>
+                                `;
+                    }
+                } catch (e) {
+                    this.showError('حدث خطأ في تحميل صفحة إدارة الرسوم');
+                }
+            }
+        }
+
+        // ---- إدارة الدرجات (GradeManagementPage) ----
+        class GradeManagementPage extends BasePage {
+            async loadExternalClass() {
+                try {
+                    if (typeof GradeManagement !== 'undefined') {
+                        const gradeManagement = new GradeManagement();
+                        await gradeManagement.show();
+                    } else {
+                        this.container.innerHTML = `
+                                    <div class="empty-msg">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                        <h3>الكلاس غير موجود</h3>
+                                        <p>يرجى التأكد من وجود كلاس GradeManagement</p>
+                                    </div>
+                                `;
+                    }
+                } catch (e) {
+                    this.showError('حدث خطأ في تحميل إدارة الدرجات');
+                }
+            }
+        }
+
+        // ---- الإحصائيات والرسوم البيانية (DashboardStatsPage) ----
+        class DashboardStatsPage extends BasePage {
+            async loadExternalClass() {
+                try {
+                    if (typeof DashboardStatistics !== 'undefined') {
+                        const stats = new DashboardStatistics();
+                        await stats.show();
+                    } else {
+                        this.container.innerHTML = `
+                                    <div class="empty-msg">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                        <h3>الكلاس غير موجود</h3>
+                                        <p>يرجى التأكد من وجود كلاس DashboardStatistics</p>
+                                    </div>
+                                `;
+                    }
+                } catch (e) {
+                    this.showError('حدث خطأ في تحميل لوحة الإحصائيات');
+                }
+            }
+        }
+
+        // ---- إدارة المكتبة (LibraryPage) ----
+        class LibraryPage extends BasePage {
+            async loadExternalClass() {
+                try {
+                    if (typeof Library !== 'undefined') {
+                        const library = new Library();
+                        await library.show();
+                    } else {
+                        this.container.innerHTML = `
+                                    <div class="empty-msg">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                        <h3>الكلاس الخارجي غير موجود</h3>
+                                        <p>يرجى التأكد من وجود ملف library.js</p>
+                                    </div>
+                                `;
+                    }
+                } catch (e) {
+                    this.showError('حدث خطأ في تحميل المكتبة');
+                }
+            }
+        }
+
+        // ---- تغيير كلمة المرور (ChangePasswordPage) ----
+        class ChangePasswordPage extends BasePage {
+            async loadExternalClass() {
+                try {
+                    if (typeof ChangePassword !== 'undefined') {
+                        const password = new ChangePassword();
+                        await password.render();
+                    } else {
+                        this.container.innerHTML = `
+                                    <div class="empty-msg">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                        <h3>الكلاس الخارجي غير موجود</h3>
+                                        <p>يرجى التأكد من وجود ملف change-password.js</p>
+                                    </div>
+                                `;
+                    }
+                } catch (e) {
+                    this.showError('حدث خطأ في تحميل تغيير كلمة المرور');
+                }
+            }
+        }
+
+        // ============================================================
+        // 7. تشغيل التطبيق
+        // ============================================================
+        (async function () {
+            const auth = new AuthManager();
+
+            if (!auth.isAuthenticated()) {
+                window.location.href = 'home.html';
+                return;
+            }
+            if (!auth.isAdmin()) {
+                alert('هذه الصفحة مخصصة للمدير فقط');
+                auth.redirectToDashboard();
+                return;
+            }
+
+            const user = auth.getCurrentUser();
+            const userName = user?.FullName || 'المدير';
+            document.getElementById('userNameHeader').textContent = userName;
+
+            // تكبير الشاشة
+            let isFullscreen = false;
+            const container = document.getElementById('affairsContainer');
+            document.getElementById('globalFullscreenBtn').addEventListener('click', () => {
+                isFullscreen = !isFullscreen;
+                container.classList.toggle('fullscreen-mode');
+                document.getElementById('globalFullscreenBtn').innerHTML = isFullscreen ?
+                    '<i class="fas fa-compress"></i> تصغير' :
+                    '<i class="fas fa-expand"></i> تكبير';
+                showToast(isFullscreen ? '🖥️ وضع ملء الشاشة' : '🔽 تم الخروج من ملء الشاشة', 'info');
+            });
+
+            // القائمة الجانبية
+            const sidebarMenu = document.getElementById('sidebarMenu');
+            const menuToggle = document.getElementById('menuToggleBtn');
+            const menuOverlay = document.getElementById('menuOverlay');
+
+            function toggleMenu() {
+                sidebarMenu.classList.toggle('open');
+                menuOverlay.classList.toggle('active');
+            }
+
+            function closeMenu() {
+                sidebarMenu.classList.remove('open');
+                menuOverlay.classList.remove('active');
+            }
+
+            menuToggle.addEventListener('click', toggleMenu);
+            menuOverlay.addEventListener('click', closeMenu);
+
+            // تهيئة الكلاسات
+            const pageInstances = {
+                dashboard: new DashboardPage(),
+                'user-management': new UserManagementPage(),
+                'add-student': new AddStudentPage(),
+                'manage-fees': new ManageFeesPage(),
+                'grade-management': new GradeManagementPage(),
+                'dashboard-stats': new DashboardStatsPage(),
+                'library': new LibraryPage(),
+                'change-password': new ChangePasswordPage()
+            };
+
+            // معالج الصفحات
+            async function renderPage(pageName) {
+                const page = pageInstances[pageName];
+                if (page) {
+                    await page.render();
+                } else {
+                    const container = document.getElementById('dynamicContent');
+                    if (container) {
+                        container.innerHTML = `
+                                    <div class="empty-msg">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                        <h3>الصفحة غير موجودة</h3>
+                                        <p>الصفحة "${pageName}" غير متوفرة</p>
+                                    </div>
+                                `;
+                    }
+                }
+                closeMenu();
+            }
+
+            // روابط القائمة الرئيسية
+            document.querySelectorAll('[data-page]').forEach(link => {
+                link.addEventListener('click', async (e) => {
+                    e.preventDefault();
+                    const page = link.getAttribute('data-page');
+                    await renderPage(page);
+                });
+            });
+
+            // تسجيل الخروج
+            document.getElementById('logoutBtnHeader').addEventListener('click', () => {
+                if (confirm('تسجيل الخروج؟')) {
+                    auth.logout();
+                    window.location.href = 'home.html';
+                }
+            });
+
+            // تحميل الصفحة الافتراضية (لوحة التحكم)
+            await renderPage('dashboard');
+            showToast(`مرحباً المدير ${userName}`, 'success');
+        })();
+    </script>
+</body>
+</html>

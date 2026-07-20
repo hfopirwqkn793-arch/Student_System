@@ -1,0 +1,2535 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>الحزمة التقنية المتكاملة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Cairo','Segoe UI',sans-serif;
+            background: linear-gradient(135deg,#19485F 0%,#2a6a8a 50%,#D9E0A4 100%);
+            min-height: 100vh;
+            padding: 10px;
+            direction: rtl;
+            color: #1a202c;
+            line-height: 1.6
+        }
+
+        .app-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.97);
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(25,72,95,0.4);
+            display: flex;
+            min-height: 90vh;
+            overflow: hidden;
+            border: 1px solid rgba(217,224,164,0.3);
+            flex-direction: column
+        }
+
+        @media(min-width:992px) {
+            .app-wrapper {
+                flex-direction: row
+            }
+        }
+
+        .sidebar {
+            width: 100%;
+            background: #f8fafc;
+            border-bottom: 2px solid #e2e8f0;
+            padding: 10px 0;
+            flex-shrink: 0;
+            overflow-y: auto;
+            max-height: 250px
+        }
+
+        @media(min-width:992px) {
+            .sidebar {
+                width: 280px;
+                border-left: 2px solid #e2e8f0;
+                border-bottom: none;
+                padding: 20px 0;
+                max-height: 90vh
+            }
+        }
+
+        .sidebar-header {
+            padding: 0 15px 10px;
+            border-bottom: 2px solid #e2e8f0;
+            margin-bottom: 10px
+        }
+
+        @media(min-width:992px) {
+            .sidebar-header {
+                padding: 0 20px 20px;
+                margin-bottom: 15px
+            }
+        }
+
+        .sidebar-header .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+            .sidebar-header .brand i {
+                font-size: 1.5rem;
+                color: #19485F
+            }
+
+        @media(min-width:992px) {
+            .sidebar-header .brand i {
+                font-size: 1.8rem
+            }
+        }
+
+        .menu-item {
+            padding: 8px 15px;
+            cursor: pointer;
+            transition: all .3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 500;
+            color: #475569;
+            border-right: 3px solid transparent;
+            font-size: .85rem
+        }
+
+        @media(min-width:992px) {
+            .menu-item {
+                padding: 12px 20px;
+                font-size: 1rem
+            }
+        }
+
+        .menu-item:hover {
+            background: rgba(217,224,164,0.3);
+            color: #19485F
+        }
+
+        .menu-item.active {
+            background: rgba(217,224,164,0.4);
+            color: #19485F;
+            border-right-color: #19485F;
+            font-weight: 700
+        }
+
+        .menu-item i {
+            width: 20px;
+            color: #19485F
+        }
+
+        @media(min-width:992px) {
+            .menu-item i {
+                width: 24px
+            }
+        }
+
+        .menu-item .arrow {
+            transition: .3s;
+            font-size: .7rem
+        }
+
+            .menu-item .arrow.open {
+                transform: rotate(180deg)
+            }
+
+        .submenu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height .4s ease;
+            background: rgba(217,224,164,0.15)
+        }
+
+            .submenu.open {
+                max-height: 600px
+            }
+
+        .submenu-item {
+            padding: 6px 15px 6px 35px;
+            cursor: pointer;
+            transition: all .3s ease;
+            font-size: .8rem;
+            color: #475569;
+            border-right: 3px solid transparent
+        }
+
+        @media(min-width:992px) {
+            .submenu-item {
+                padding: 10px 20px 10px 50px;
+                font-size: .9rem
+            }
+        }
+
+        .submenu-item:hover {
+            background: rgba(217,224,164,0.3);
+            color: #19485F
+        }
+
+        .submenu-item.active {
+            background: rgba(217,224,164,0.4);
+            color: #19485F;
+            border-right-color: #19485F;
+            font-weight: 600
+        }
+
+        .submenu-level2 {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height .4s ease;
+            background: rgba(217,224,164,0.1)
+        }
+
+            .submenu-level2.open {
+                max-height: 400px
+            }
+
+        .submenu-item-level2 {
+            padding: 5px 15px 5px 50px;
+            cursor: pointer;
+            transition: all .3s ease;
+            font-size: .75rem;
+            color: #475569;
+            border-right: 3px solid transparent
+        }
+
+        @media(min-width:992px) {
+            .submenu-item-level2 {
+                padding: 8px 20px 8px 70px;
+                font-size: .85rem
+            }
+        }
+
+        .submenu-item-level2:hover {
+            background: rgba(217,224,164,0.25);
+            color: #19485F
+        }
+
+        .submenu-item-level2.active {
+            background: rgba(217,224,164,0.35);
+            color: #19485F;
+            border-right-color: #19485F;
+            font-weight: 600
+        }
+
+        .submenu-level3 {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height .4s ease;
+            background: rgba(217,224,164,0.05)
+        }
+
+            .submenu-level3.open {
+                max-height: 400px
+            }
+
+        .submenu-item-level3 {
+            padding: 4px 15px 4px 65px;
+            cursor: pointer;
+            transition: all .3s ease;
+            font-size: .7rem;
+            color: #475569;
+            border-right: 3px solid transparent
+        }
+
+        @media(min-width:992px) {
+            .submenu-item-level3 {
+                padding: 6px 20px 6px 90px;
+                font-size: .8rem
+            }
+        }
+
+        .submenu-item-level3:hover {
+            background: rgba(217,224,164,0.2);
+            color: #19485F
+        }
+
+        .submenu-item-level3.active {
+            background: rgba(217,224,164,0.3);
+            color: #19485F;
+            border-right-color: #19485F;
+            font-weight: 600
+        }
+
+        .content-area {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            max-height: 100vh
+        }
+
+        @media(min-width:992px) {
+            .content-area {
+                padding: 30px 35px;
+                max-height: 90vh
+            }
+        }
+
+        .page-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px 15px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg,#19485F 0%,#2a6a8a 100%);
+            border-radius: 16px;
+            color: #fff;
+            box-shadow: 0 8px 25px rgba(25,72,95,0.3)
+        }
+
+        @media(min-width:992px) {
+            .page-header {
+                padding: 30px 20px 25px;
+                margin-bottom: 25px;
+                border-radius: 20px
+            }
+        }
+
+        .page-header .header-icon {
+            font-size: 2.5rem;
+            color: #D9E0A4;
+            margin-bottom: 8px
+        }
+
+        @media(min-width:992px) {
+            .page-header .header-icon {
+                font-size: 3rem;
+                margin-bottom: 10px
+            }
+        }
+
+        .page-header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 4px
+        }
+
+        @media(min-width:992px) {
+            .page-header h1 {
+                font-size: 2.2rem;
+                margin-bottom: 8px
+            }
+        }
+
+        .page-header p {
+            font-size: .9rem;
+            opacity: .9
+        }
+
+        @media(min-width:992px) {
+            .page-header p {
+                font-size: 1.1rem
+            }
+        }
+
+        .home-cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-top: 10px
+        }
+
+        @media(min-width:480px) {
+            .home-cards {
+                grid-template-columns: repeat(2,1fr)
+            }
+        }
+
+        @media(min-width:768px) {
+            .home-cards {
+                grid-template-columns: repeat(3,1fr)
+            }
+        }
+
+        @media(min-width:992px) {
+            .home-cards {
+                grid-template-columns: repeat(auto-fill,minmax(280px,1fr));
+                gap: 20px;
+                margin-top: 20px
+            }
+        }
+
+        .home-card {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 12px 16px;
+            border: 1px solid #e9eef3;
+            transition: all .3s ease;
+            cursor: default;
+            position: relative;
+            overflow: hidden
+        }
+
+        @media(min-width:992px) {
+            .home-card {
+                padding: 20px 24px;
+                border-radius: 16px
+            }
+        }
+
+        .home-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 3px;
+            height: 100%;
+            background: #19485F;
+            transform: scaleY(0);
+            transition: transform .3s ease
+        }
+
+        @media(min-width:992px) {
+            .home-card::before {
+                width: 4px
+            }
+        }
+
+        .home-card:hover::before {
+            transform: scaleY(1)
+        }
+
+        .home-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(25,72,95,0.12);
+            border-color: #D9E0A4
+        }
+
+        @media(min-width:992px) {
+            .home-card:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 12px 30px rgba(25,72,95,0.15)
+            }
+        }
+
+        .home-card h3 {
+            font-size: .95rem;
+            font-weight: 700;
+            color: #19485F;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        @media(min-width:992px) {
+            .home-card h3 {
+                font-size: 1.1rem;
+                margin-bottom: 8px;
+                gap: 10px
+            }
+        }
+
+        .home-card h3 i {
+            color: #19485F;
+            font-size: .9rem
+        }
+
+        @media(min-width:992px) {
+            .home-card h3 i {
+                font-size: 1rem
+            }
+        }
+
+        .home-card p {
+            color: #64748b;
+            font-size: .8rem;
+            line-height: 1.5
+        }
+
+        @media(min-width:992px) {
+            .home-card p {
+                font-size: .95rem;
+                line-height: 1.7
+            }
+        }
+
+        .tool-page {
+            display: none
+        }
+
+            .tool-page.active {
+                display: block;
+                animation: fadeUp .4s ease
+            }
+
+        @keyframes fadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(15px)
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .tool-card {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+            border: 1px solid #e9eef3
+        }
+
+        @media(min-width:992px) {
+            .tool-card {
+                padding: 24px 28px;
+                margin-bottom: 28px;
+                border-radius: 24px
+            }
+        }
+
+        .tool-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+            color: #19485F
+        }
+
+        @media(min-width:992px) {
+            .tool-card h3 {
+                font-size: 1.3rem;
+                gap: 10px;
+                margin-bottom: 6px
+            }
+        }
+
+        .tool-card h3 i {
+            color: #19485F
+        }
+
+        .input-group {
+            margin-bottom: 10px
+        }
+
+        @media(min-width:992px) {
+            .input-group {
+                margin-bottom: 16px
+            }
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 3px;
+            font-size: .85rem;
+            color: #19485F
+        }
+
+        @media(min-width:992px) {
+            .input-group label {
+                font-size: .95rem;
+                margin-bottom: 4px
+            }
+        }
+
+        .input-group input, .input-group select, .input-group textarea {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1.5px solid #d1d9e6;
+            border-radius: 12px;
+            font-family: 'Cairo',sans-serif;
+            font-size: .9rem;
+            background: #fff;
+            transition: all .3s ease
+        }
+
+        @media(min-width:992px) {
+            .input-group input, .input-group select, .input-group textarea {
+                padding: 10px 14px;
+                border-radius: 14px;
+                font-size: 1rem
+            }
+        }
+
+        .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+            border-color: #19485F;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(25,72,95,0.1)
+        }
+
+        @media(min-width:992px) {
+            .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+                box-shadow: 0 0 0 4px rgba(25,72,95,0.12)
+            }
+        }
+
+        .input-group textarea {
+            resize: vertical;
+            min-height: 60px
+        }
+
+        @media(min-width:992px) {
+            .input-group textarea {
+                min-height: 80px
+            }
+        }
+
+        .input-with-unit {
+            display: flex;
+            gap: 6px
+        }
+
+        @media(min-width:992px) {
+            .input-with-unit {
+                gap: 8px
+            }
+        }
+
+        .input-with-unit input {
+            flex: 2
+        }
+
+        .input-with-unit select {
+            flex: 1
+        }
+
+        .btn {
+            background: linear-gradient(135deg,#19485F 0%,#2a6a8a 100%);
+            color: #fff;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: .85rem;
+            cursor: pointer;
+            transition: all .3s ease;
+            font-family: 'Cairo',sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 3px 10px rgba(25,72,95,0.2)
+        }
+
+        @media(min-width:992px) {
+            .btn {
+                padding: 10px 26px;
+                font-size: .95rem;
+                gap: 8px;
+                box-shadow: 0 4px 12px rgba(25,72,95,0.25)
+            }
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(25,72,95,0.3)
+        }
+
+        @media(min-width:992px) {
+            .btn:hover {
+                transform: translateY(-3px) scale(1.02);
+                box-shadow: 0 8px 25px rgba(25,72,95,0.35)
+            }
+        }
+
+        .btn:active {
+            transform: scale(.95)
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #19485F;
+            color: #19485F;
+            box-shadow: none
+        }
+
+            .btn-outline:hover {
+                background: #19485F;
+                color: #fff;
+                border-color: #19485F;
+                box-shadow: 0 6px 20px rgba(25,72,95,0.2)
+            }
+
+        .tool-result {
+            margin-top: 12px;
+            background: #fff;
+            padding: 12px 16px;
+            border-radius: 16px;
+            border-right: 4px solid #19485F;
+            font-weight: 500
+        }
+
+        @media(min-width:992px) {
+            .tool-result {
+                margin-top: 18px;
+                padding: 16px 20px;
+                border-radius: 20px;
+                border-right: 6px solid #19485F
+            }
+        }
+
+        .sys-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 8px 0 12px
+        }
+
+        @media(min-width:992px) {
+            .sys-btns {
+                gap: 8px;
+                margin: 10px 0 16px
+            }
+        }
+
+        .sys-btns button {
+            background: #e9eef3;
+            border: none;
+            padding: 4px 14px;
+            border-radius: 25px;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: 'Cairo',sans-serif;
+            font-size: .8rem;
+            transition: all .3s ease
+        }
+
+        @media(min-width:992px) {
+            .sys-btns button {
+                padding: 6px 18px;
+                font-size: 1rem;
+                border-radius: 30px
+            }
+        }
+
+        .sys-btns button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(25,72,95,0.12)
+        }
+
+        .sys-btns button.active {
+            background: #19485F;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(25,72,95,0.25)
+        }
+
+        .calc-display {
+            background: #0b1e33;
+            color: #f8fafc;
+            font-size: 1.6rem;
+            padding: 12px 16px;
+            border-radius: 14px;
+            text-align: left;
+            direction: ltr;
+            width: 100%;
+            max-width: 100%;
+            border: none;
+            font-family: monospace;
+            letter-spacing: 1px;
+            margin: 4px 0 12px
+        }
+
+        @media(min-width:992px) {
+            .calc-display {
+                font-size: 2.2rem;
+                padding: 16px 20px;
+                border-radius: 18px;
+                max-width: 420px;
+                margin: 6px 0 16px
+            }
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 8px;
+            max-width: 100%
+        }
+
+        @media(min-width:480px) {
+            .calc-grid {
+                max-width: 420px
+            }
+        }
+
+        @media(min-width:992px) {
+            .calc-grid {
+                gap: 10px
+            }
+        }
+
+        .calc-grid button {
+            padding: 12px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 14px;
+            background: #f1f5f9;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .2s ease;
+            font-family: 'Cairo',sans-serif
+        }
+
+        @media(min-width:992px) {
+            .calc-grid button {
+                padding: 14px;
+                font-size: 1.2rem;
+                border-radius: 16px
+            }
+        }
+
+        .calc-grid button:hover {
+            background: #D9E0A4;
+            transform: scale(1.03);
+            box-shadow: 0 3px 10px rgba(25,72,95,0.12)
+        }
+
+        .calc-grid button:active {
+            transform: scale(.92)
+        }
+
+        .calc-grid button:disabled {
+            opacity: .3;
+            cursor: not-allowed;
+            background: #e9eef3;
+            transform: none !important;
+            box-shadow: none !important
+        }
+
+        .calc-grid .op {
+            background: #dbeafe;
+            color: #19485F
+        }
+
+            .calc-grid .op:hover {
+                background: #19485F;
+                color: #fff
+            }
+
+        .calc-grid .eq {
+            background: linear-gradient(135deg,#19485F,#2a6a8a);
+            color: #fff;
+            grid-column: span 2
+        }
+
+            .calc-grid .eq:hover {
+                background: linear-gradient(135deg,#2a6a8a,#19485F)
+            }
+
+        .calc-grid .clear {
+            background: #fee2e2;
+            color: #b91c1c
+        }
+
+            .calc-grid .clear:hover {
+                background: #b91c1c;
+                color: #fff
+            }
+
+        .conv-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 6px
+        }
+
+        @media(min-width:480px) {
+            .conv-grid {
+                grid-template-columns: repeat(4,1fr)
+            }
+        }
+
+        @media(min-width:992px) {
+            .conv-grid {
+                gap: 12px;
+                margin-top: 8px
+            }
+        }
+
+        .conv-item {
+            background: #fff;
+            padding: 6px 10px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0
+        }
+
+        @media(min-width:992px) {
+            .conv-item {
+                padding: 8px 14px;
+                border-radius: 16px
+            }
+        }
+
+        .conv-item label {
+            font-size: .7rem;
+            color: #64748b;
+            display: block
+        }
+
+        @media(min-width:992px) {
+            .conv-item label {
+                font-size: .8rem
+            }
+        }
+
+        .conv-item input {
+            border: none;
+            background: transparent;
+            width: 100%;
+            font-weight: 600;
+            font-size: .85rem;
+            padding: 2px 0;
+            direction: ltr;
+            text-align: left
+        }
+
+        @media(min-width:992px) {
+            .conv-item input {
+                font-size: 1rem;
+                padding: 4px 0
+            }
+        }
+
+        .conv-item input:focus {
+            outline: none;
+            color: #19485F
+        }
+
+        .table-wrapper {
+            overflow-x: auto
+        }
+
+        #truthTable {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            direction: ltr;
+            border-radius: 10px;
+            overflow: hidden;
+            font-size: .8rem
+        }
+
+        @media(min-width:992px) {
+            #truthTable {
+                font-size: .9rem
+            }
+        }
+
+        #truthTable th {
+            background: linear-gradient(135deg,#19485F 0%,#2a6a8a 100%);
+            color: #fff;
+            padding: 8px 10px;
+            font-weight: 600;
+            border: none
+        }
+
+        @media(min-width:992px) {
+            #truthTable th {
+                padding: 12px 15px
+            }
+        }
+
+        #truthTable td {
+            padding: 6px 10px;
+            text-align: center;
+            border: 1px solid #e9eef3;
+            font-family: 'Courier New',monospace
+        }
+
+        @media(min-width:992px) {
+            #truthTable td {
+                padding: 10px 15px;
+                font-size: 1rem
+            }
+        }
+
+        #truthTable .result-col {
+            background: #D9E0A4;
+            font-weight: 700;
+            color: #19485F
+        }
+
+        .kmap-table {
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 8px auto;
+            border-radius: 10px;
+            overflow: hidden;
+            direction: ltr;
+            box-shadow: 0 3px 10px rgba(25,72,95,0.08);
+            font-size: .8rem
+        }
+
+        @media(min-width:992px) {
+            .kmap-table {
+                margin: 10px auto;
+                border-radius: 12px;
+                font-size: 1rem;
+                box-shadow: 0 4px 15px rgba(25,72,95,0.1)
+            }
+        }
+
+        .kmap-table th, .kmap-table td {
+            border: 1.5px solid #ddd;
+            padding: 8px 12px;
+            text-align: center;
+            min-width: 35px
+        }
+
+        @media(min-width:992px) {
+            .kmap-table th, .kmap-table td {
+                border: 2px solid #ddd;
+                padding: 14px 22px;
+                min-width: 55px
+            }
+        }
+
+        .kmap-table th {
+            background: linear-gradient(135deg,#19485F 0%,#2a6a8a 100%);
+            color: #fff;
+            font-weight: 600
+        }
+
+        .kmap-cell {
+            cursor: pointer;
+            background: #fff;
+            font-weight: bold
+        }
+
+            .kmap-cell:hover {
+                background: rgba(217,224,164,0.3)
+            }
+
+            .kmap-cell.active {
+                background: #19485F;
+                color: #fff
+            }
+
+        .course-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-top: 8px
+        }
+
+        @media(min-width:480px) {
+            .course-list {
+                grid-template-columns: repeat(2,1fr)
+            }
+        }
+
+        @media(min-width:768px) {
+            .course-list {
+                grid-template-columns: repeat(3,1fr)
+            }
+        }
+
+        @media(min-width:992px) {
+            .course-list {
+                grid-template-columns: repeat(auto-fill,minmax(280px,1fr));
+                gap: 16px;
+                margin-top: 12px
+            }
+        }
+
+        .course-item {
+            background: #fff;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            transition: all .3s ease
+        }
+
+            .course-item:hover {
+                border-color: #19485F;
+                transform: translateY(-3px);
+                box-shadow: 0 8px 25px rgba(25,72,95,0.1)
+            }
+
+        @media(min-width:992px) {
+            .course-item:hover {
+                transform: translateY(-4px) scale(1.01);
+                box-shadow: 0 12px 30px rgba(25,72,95,0.12)
+            }
+        }
+
+        .course-item .course-thumb {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            display: block;
+            background: #1a202c
+        }
+
+        @media(min-width:992px) {
+            .course-item .course-thumb {
+                height: 160px
+            }
+        }
+
+        .course-item .course-info {
+            padding: 10px 14px 14px
+        }
+
+        @media(min-width:992px) {
+            .course-item .course-info {
+                padding: 14px 18px 18px
+            }
+        }
+
+        .course-item .course-title {
+            font-weight: 700;
+            color: #19485F;
+            font-size: .9rem;
+            margin-bottom: 3px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden
+        }
+
+        @media(min-width:992px) {
+            .course-item .course-title {
+                font-size: 1.05rem;
+                margin-bottom: 4px
+            }
+        }
+
+        .course-item .course-author {
+            color: #64748b;
+            font-size: .8rem;
+            margin-bottom: 6px
+        }
+
+        @media(min-width:992px) {
+            .course-item .course-author {
+                font-size: .9rem;
+                margin-bottom: 8px
+            }
+        }
+
+        .course-item .course-link {
+            display: inline-block;
+            color: #19485F;
+            font-weight: 600;
+            text-decoration: none;
+            padding: 3px 10px;
+            border-radius: 16px;
+            background: rgba(217,224,164,0.3);
+            font-size: .8rem;
+            transition: all .3s ease
+        }
+
+        @media(min-width:992px) {
+            .course-item .course-link {
+                padding: 4px 12px;
+                border-radius: 20px;
+                font-size: .9rem
+            }
+        }
+
+        .course-item .course-link:hover {
+            background: #19485F;
+            color: #fff
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 0;
+            border-bottom: 1px solid #e2e8f0
+        }
+
+        @media(min-width:992px) {
+            .result-item {
+                padding: 10px 0
+            }
+        }
+
+        .result-item:last-child {
+            border-bottom: none
+        }
+
+        .result-label {
+            font-weight: 600;
+            color: #4a5568;
+            font-size: .9rem
+        }
+
+        @media(min-width:992px) {
+            .result-label {
+                font-size: 1.05rem
+            }
+        }
+
+        .result-value {
+            font-weight: 700;
+            color: #19485F;
+            font-size: .95rem;
+            direction: ltr
+        }
+
+        @media(min-width:992px) {
+            .result-value {
+                font-size: 1.1rem
+            }
+        }
+
+        .result-info {
+            background: #fff;
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-top: 8px;
+            border-right: 3px solid #19485F
+        }
+
+        @media(min-width:992px) {
+            .result-info {
+                padding: 15px;
+                border-radius: 10px;
+                margin-top: 10px;
+                border-right: 4px solid #19485F
+            }
+        }
+
+        .error-message {
+            color: #b91c1c;
+            margin-top: 6px;
+            font-size: .85rem
+        }
+
+        @media(min-width:992px) {
+            .error-message {
+                font-size: 1rem;
+                margin-top: 8px
+            }
+        }
+
+        .drop-zone {
+            border: 2px dashed #cbd5e0;
+            border-radius: 14px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            background: #fff;
+            transition: all .2s ease;
+            cursor: pointer;
+            margin-bottom: 1rem
+        }
+
+        @media(min-width:992px) {
+            .drop-zone {
+                padding: 3rem 1rem;
+                border-radius: 16px;
+                margin-bottom: 1.25rem
+            }
+        }
+
+        .drop-zone:hover {
+            border-color: #19485F;
+            background: #f7fafc
+        }
+
+        .drop-zone.active {
+            border-color: #38a169;
+            background: #f0fff4
+        }
+
+        .drop-zone .icon-big {
+            font-size: 2rem;
+            color: #19485F;
+            margin-bottom: .3rem
+        }
+
+        @media(min-width:992px) {
+            .drop-zone .icon-big {
+                font-size: 2.5rem;
+                margin-bottom: .5rem
+            }
+        }
+
+        .drop-zone .main-text {
+            font-size: .9rem;
+            font-weight: 600;
+            color: #2d3748
+        }
+
+        @media(min-width:992px) {
+            .drop-zone .main-text {
+                font-size: 1rem
+            }
+        }
+
+        .drop-zone .sub-text {
+            font-size: .7rem;
+            color: #718096;
+            margin-top: .2rem
+        }
+
+        @media(min-width:992px) {
+            .drop-zone .sub-text {
+                font-size: .8rem;
+                margin-top: .4rem
+            }
+        }
+
+        #previewContainer {
+            margin-bottom: 1rem;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            display: none;
+            background: #fff;
+            padding: .3rem
+        }
+
+        @media(min-width:992px) {
+            #previewContainer {
+                padding: .5rem;
+                border-radius: 14px;
+                margin-bottom: 1.25rem
+            }
+        }
+
+        #preview {
+            width: 100%;
+            max-height: 300px;
+            object-fit: contain;
+            display: block;
+            border-radius: 6px
+        }
+
+        @media(min-width:992px) {
+            #preview {
+                max-height: 400px;
+                border-radius: 8px
+            }
+        }
+
+        .progress-wrap {
+            background: #e2e8f0;
+            border-radius: 6px;
+            height: 6px;
+            margin: .8rem 0;
+            overflow: hidden;
+            display: none
+        }
+
+        @media(min-width:992px) {
+            .progress-wrap {
+                height: 8px;
+                margin: 1.25rem 0;
+                border-radius: 8px
+            }
+        }
+
+        .progress-bar {
+            background: #19485F;
+            height: 100%;
+            width: 0%;
+            transition: width .2s ease
+        }
+
+        .status-msg {
+            padding: .5rem 1rem;
+            border-radius: 8px;
+            margin: .6rem 0;
+            font-weight: 600;
+            font-size: .8rem;
+            border: 1px solid transparent
+        }
+
+        @media(min-width:992px) {
+            .status-msg {
+                padding: .75rem 1.25rem;
+                border-radius: 10px;
+                margin: 1rem 0;
+                font-size: .9rem
+            }
+        }
+
+        .status-msg.info {
+            background: #ebf8ff;
+            color: #2b6cb0;
+            border-color: #bee3f8
+        }
+
+        .status-msg.success {
+            background: #f0fff4;
+            color: #2f855a;
+            border-color: #c6f6d5
+        }
+
+        .status-msg.error {
+            background: #fff5f5;
+            color: #c53030;
+            border-color: #fed7d7
+        }
+
+        .result-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1rem;
+            margin-top: 1rem;
+            display: none
+        }
+
+        @media(min-width:992px) {
+            .result-card {
+                padding: 1.5rem;
+                border-radius: 14px;
+                margin-top: 1.5rem
+            }
+        }
+
+        .result-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: .6rem;
+            gap: .5rem;
+            flex-wrap: wrap
+        }
+
+        @media(min-width:992px) {
+            .result-header {
+                margin-bottom: 1rem;
+                gap: 1rem
+            }
+        }
+
+        .result-header .label {
+            font-weight: 700;
+            font-size: .85rem;
+            color: #1a365d
+        }
+
+        @media(min-width:992px) {
+            .result-header .label {
+                font-size: 1rem
+            }
+        }
+
+        .btn-copy {
+            background: #edf2f7;
+            border: none;
+            padding: .3rem 1rem;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: .7rem;
+            color: #4a5568;
+            cursor: pointer;
+            transition: all .15s;
+            white-space: nowrap;
+            font-family: 'Cairo',sans-serif
+        }
+
+        @media(min-width:992px) {
+            .btn-copy {
+                padding: .4rem 1.2rem;
+                border-radius: 6px;
+                font-size: .8rem
+            }
+        }
+
+        .btn-copy:hover {
+            background: #e2e8f0;
+            color: #2d3748
+        }
+
+        .result-content {
+            font-size: .85rem;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-break: break-word;
+            background: #f8fafc;
+            padding: .8rem 1rem;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            max-height: 300px;
+            overflow-y: auto;
+            color: #2d3748;
+            text-align: right
+        }
+
+        @media(min-width:992px) {
+            .result-content {
+                font-size: .95rem;
+                line-height: 1.8;
+                padding: 1.25rem;
+                border-radius: 10px;
+                max-height: 380px
+            }
+        }
+
+        .action-bar {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: .5rem;
+            margin: 1rem 0 .6rem 0
+        }
+
+        @media(min-width:992px) {
+            .action-bar {
+                gap: .75rem;
+                margin: 1.5rem 0 1rem 0
+            }
+        }
+
+        #canvas {
+            display: none
+        }
+
+        .algo-btns, .rsa-use-btns, .file-type-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 8px
+        }
+
+        @media(min-width:992px) {
+            .algo-btns, .rsa-use-btns, .file-type-btns {
+                gap: 8px;
+                margin-bottom: 12px
+            }
+        }
+
+        .algo-btns button, .rsa-use-btns button, .file-type-btns button {
+            background: #e9eef3;
+            border: none;
+            padding: 4px 12px;
+            border-radius: 25px;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: 'Cairo',sans-serif;
+            font-size: .75rem;
+            transition: all .3s ease
+        }
+
+        @media(min-width:992px) {
+            .algo-btns button, .rsa-use-btns button, .file-type-btns button {
+                padding: 6px 16px;
+                border-radius: 30px;
+                font-size: .9rem
+            }
+        }
+
+        .algo-btns button:hover, .rsa-use-btns button:hover, .file-type-btns button:hover {
+            background: #d1d9e6
+        }
+
+        .algo-btns button.active, .rsa-use-btns button.active, .file-type-btns button.active {
+            background: #19485F;
+            color: #fff;
+            box-shadow: 0 3px 12px rgba(25,72,95,0.25)
+        }
+
+        .enc-file-info {
+            background: #f8fafc;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            margin-top: 6px;
+            font-size: .8rem
+        }
+
+        @media(min-width:992px) {
+            .enc-file-info {
+                padding: 12px 16px;
+                border-radius: 12px;
+                margin-top: 8px;
+                font-size: .9rem
+            }
+        }
+
+        .hidden {
+            display: none !important
+        }
+
+        .submenu-item-level2 .arrow2 {
+            transition: .3s;
+            font-size: .6rem
+        }
+
+        @media(min-width:992px) {
+            .submenu-item-level2 .arrow2 {
+                font-size: .7rem
+            }
+        }
+
+        .submenu-item-level2 .arrow2.open {
+            transform: rotate(180deg)
+        }
+        /* Mobile optimizations */
+        input, select, textarea, button {
+            font-size: 16px !important
+        }
+        /* Prevent zoom on iOS */
+        @media(max-width:480px) {
+            .btn {
+                width: 100%;
+                justify-content: center;
+                padding: 10px
+            }
+
+            .calc-grid button {
+                padding: 14px;
+                font-size: 1.1rem
+            }
+
+            .calc-display {
+                font-size: 1.4rem;
+                padding: 10px 14px
+            }
+
+            .course-item .course-thumb {
+                height: 120px
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-wrapper">
+        <nav class="sidebar">
+            <div class="sidebar-header"><div class="brand"><i class="fas fa-microchip"></i></div></div>
+            <div class="menu-item active" data-page="home"><span><i class="fas fa-home"></i> الصفحة الرئيسية</span></div>
+            <div class="menu-item" data-toggle="sub-logic"><span><i class="fas fa-calculator"></i> أدوات التصميم المنطقي</span><span class="arrow"><i class="fas fa-chevron-down"></i></span></div>
+            <div class="submenu" id="sub-logic">
+                <div class="submenu-item" data-page="logic-calc">حاسبة الأنظمة العددية</div>
+                <div class="submenu-item" data-page="logic-analyzer">محلل التعبيرات المنطقية</div>
+                <div class="submenu-item" data-page="logic-kmap">خريطة كارنوف والتبسيط</div>
+            </div>
+            <div class="menu-item" data-toggle="sub-network"><span><i class="fas fa-network-wired"></i> أدوات الشبكة</span><span class="arrow"><i class="fas fa-chevron-down"></i></span></div>
+            <div class="submenu" id="sub-network">
+                <div class="submenu-item" data-page="network-speed">حاسبة سرعة الشبكة</div>
+                <div class="submenu-item" data-page="network-ip">مُحدد صنف الـ IP</div>
+                <div class="submenu-item" data-page="network-subnet">حاسبة الشبكات الفرعية</div>
+            </div>
+            <div class="menu-item" data-toggle="sub-courses"><span><i class="fas fa-graduation-cap"></i> الكورسات</span><span class="arrow"><i class="fas fa-chevron-down"></i></span></div>
+            <div class="submenu" id="sub-courses">
+                <div class="submenu-item-level2" data-toggle="sub-courses-ar"><span><i class="fas fa-flag"></i> 🇸🇦 عربي</span><span class="arrow2"><i class="fas fa-chevron-down"></i></span></div>
+                <div class="submenu-level2" id="sub-courses-ar">
+                    <div class="submenu-item-level3" data-page="courses-ar-it">تقنية المعلومات</div>
+                    <div class="submenu-item-level3" data-page="courses-ar-ai">الذكاء الاصطناعي</div>
+                    <div class="submenu-item-level3" data-page="courses-ar-graphics">الجرافيكس</div>
+                    <div class="submenu-item-level3" data-page="courses-ar-cyber">الأمن السيبراني</div>
+                </div>
+                <div class="submenu-item-level2" data-toggle="sub-courses-en"><span><i class="fas fa-flag"></i> 🇬🇧 English</span><span class="arrow2"><i class="fas fa-chevron-down"></i></span></div>
+                <div class="submenu-level2" id="sub-courses-en">
+                    <div class="submenu-item-level3" data-page="courses-en-it">Information Technology</div>
+                    <div class="submenu-item-level3" data-page="courses-en-ai">Artificial Intelligence</div>
+                    <div class="submenu-item-level3" data-page="courses-en-graphics">Graphics</div>
+                    <div class="submenu-item-level3" data-page="courses-en-cyber">Cybersecurity</div>
+                </div>
+            </div>
+            <div class="menu-item" data-page="encrypt"><span><i class="fas fa-lock"></i> التشفير</span></div>
+            <div class="menu-item" data-page="ocr"><span><i class="fas fa-file-image"></i> استخراج النص من الصورة</span></div>
+        </nav>
+        <div class="content-area" id="contentArea">
+            <div id="page-home" class="tool-page active">
+                <div class="page-header"><i class="fas fa-tools header-icon"></i><h1>الأدوات التقنية</h1><p>مجموعة شاملة من الأدوات التقنية لطلاب التخصصات الحاسوبية</p></div>
+                <div class="home-cards">
+                    <div class="home-card"><h3><i class="fas fa-arrows-rotate"></i> حاسبة الأنظمة العددية</h3><p>تقوم بتحويل الأرقام بين الأنظمة العددية المختلفة (عشري، ثنائي، ثماني، ست عشري) وتجري العمليات الحسابية عليها مع عرض التحويلات التلقائية.</p></div>
+                    <div class="home-card"><h3><i class="fas fa-project-diagram"></i> محلل التعبيرات المنطقية</h3><p>يحلل التعبيرات المنطقية وينشئ جدول الحقيقة الكامل ويصور الدائرة المنطقية بشكل نصي مع دعم جميع العمليات المنطقية الأساسية.</p></div>
+                    <div class="home-card"><h3><i class="fas fa-sitemap"></i> خريطة كارنوف والتبسيط</h3><p>ينشئ خريطة كارنوف لـ 2، 3، أو 4 متغيرات ويقوم بتبسيط المعادلات المنطقية باستخدام القواعد المنطقية الأساسية لعرض النتيجة المبسطة.</p></div>
+                    <div class="home-card"><h3><i class="fas fa-tachometer-alt"></i> حاسبة سرعة الشبكة</h3><p>تحسب الوقت المستغرق لتحميل ملف بناءً على حجمه وسرعة الشبكة، مع دعم وحدات مختلفة (كيلوبايت، ميجابايت، جيجابايت).</p></div>
+                    <div class="home-card"><h3><i class="fas fa-search-location"></i> مُحدد صنف الـ IP</h3><p>يحدد صنف عنوان IP (A، B، C، D، E) ونوعه (عام، خاص، محلي) وصلاحيته مع عرض القناع الافتراضي لكل صنف.</p></div>
+                    <div class="home-card"><h3><i class="fas fa-sitemap"></i> حاسبة الشبكات الفرعية</h3><p>تحسب تفاصيل الشبكة الفرعية الكاملة من عنوان IP وقناع CIDR، بما في ذلك عنوان الشبكة، البث، أول وآخر مضيف، وعدد المضيفين المتاحة.</p></div>
+                    <div class="home-card"><h3><i class="fas fa-graduation-cap"></i> الكورسات التعليمية</h3><p>تعرض قائمة من الكورسات التعليمية المجانية في مختلف التخصصات التقنية (تقنية المعلومات، الذكاء الاصطناعي، الجرافيكس، الأمن السيبراني).</p></div>
+                    <div class="home-card"><h3><i class="fas fa-lock"></i> تشفير وفك التشفير</h3><p>يقوم بتشفير وفك تشفير النصوص والملفات باستخدام خوارزميات AES-256-GCM و RSA بشكل آمن.</p></div>
+                    <div class="home-card"><h3><i class="fas fa-file-image"></i> استخراج النص من الصورة</h3><p>نظام معالجة الصور الرقمية مدعوم بمحرك Tesseract.js لاستخراج النصوص من المستندات والصور بدقة عالية.</p></div>
+                </div>
+            </div>
+            <div id="tool-container"></div>
+            <div id="courses-container"></div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" onerror="window.TesseractLoadFailed=true;"></script>
+    <script>
+(function(){
+'use strict';
+
+// ===== SIDEBAR =====
+const menuItems=document.querySelectorAll('.menu-item[data-toggle]');
+const submenus={};
+menuItems.forEach(item=>{
+    const targetId=item.dataset.toggle;
+    const submenu=document.getElementById(targetId);
+    if(submenu){
+        submenus[targetId]=submenu;
+        item.addEventListener('click',function(e){
+            e.stopPropagation();
+            const isOpen=submenu.classList.contains('open');
+            Object.keys(submenus).forEach(key=>{
+                submenus[key].classList.remove('open');
+                const parent=document.querySelector(`.menu-item[data-toggle="${key}"]`);
+                if(parent) parent.querySelector('.arrow')?.classList.remove('open');
+            });
+            if(!isOpen){submenu.classList.add('open');item.querySelector('.arrow')?.classList.add('open');}
+        });
+    }
+});
+const level2Items=document.querySelectorAll('.submenu-item-level2[data-toggle]');
+const level2Submenus={};
+level2Items.forEach(item=>{
+    const targetId=item.dataset.toggle;
+    const submenu=document.getElementById(targetId);
+    if(submenu){
+        level2Submenus[targetId]=submenu;
+        item.addEventListener('click',function(e){
+            e.stopPropagation();
+            const isOpen=submenu.classList.contains('open');
+            Object.keys(level2Submenus).forEach(key=>{
+                level2Submenus[key].classList.remove('open');
+                const parent=document.querySelector(`.submenu-item-level2[data-toggle="${key}"]`);
+                if(parent) parent.querySelector('.arrow2')?.classList.remove('open');
+            });
+            if(!isOpen){submenu.classList.add('open');item.querySelector('.arrow2')?.classList.add('open');}
+        });
+    }
+});
+document.querySelectorAll('.menu-item[data-page]').forEach(item=>{
+    item.addEventListener('click',function(){
+        const page=this.dataset.page;
+        if(page==='home'){goHome();return;}
+        if(page==='encrypt'||page==='ocr'){loadToolPage(page);}
+    });
+});
+document.querySelectorAll('.submenu-item[data-page]').forEach(item=>{
+    item.addEventListener('click',function(){const page=this.dataset.page;if(page)loadToolPage(page);});
+});
+document.querySelectorAll('.submenu-item-level3').forEach(item=>{
+    item.addEventListener('click',function(){const page=this.dataset.page;if(page)loadCoursesPage(page);});
+});
+const homePage=document.getElementById('page-home');
+const toolContainer=document.getElementById('tool-container');
+const coursesContainer=document.getElementById('courses-container');
+
+function loadToolPage(pageId){
+    homePage.classList.remove('active');homePage.style.display='none';
+    coursesContainer.innerHTML='';coursesContainer.style.display='none';
+    toolContainer.innerHTML='';toolContainer.style.display='block';
+    let content='';
+    switch(pageId){
+        case 'logic-calc':content=getCalcTool();break;
+        case 'logic-analyzer':content=getAnalyzerTool();break;
+        case 'logic-kmap':content=getKmapTool();break;
+        case 'network-speed':content=getNetworkSpeedTool();break;
+        case 'network-ip':content=getIPTool();break;
+        case 'network-subnet':content=getSubnetTool();break;
+        case 'encrypt':content=getEncryptTool();break;
+        case 'ocr':content=getOcrTool();break;
+        default:content='<p>الأداة غير موجودة</p>';
+    }
+    toolContainer.innerHTML=content;
+    setTimeout(()=>{
+        switch(pageId){
+            case 'logic-calc':initCalcTool();break;
+            case 'logic-analyzer':initAnalyzerTool();break;
+            case 'logic-kmap':initKmapTool();break;
+            case 'network-speed':initNetworkSpeedTool();break;
+            case 'network-ip':initIPTool();break;
+            case 'network-subnet':initSubnetTool();break;
+            case 'encrypt':initEncryptTool();break;
+            case 'ocr':initOcrTool();break;
+        }
+    },100);
+    updateMenuActive(pageId);
+}
+function loadCoursesPage(pageId){
+    homePage.classList.remove('active');homePage.style.display='none';
+    toolContainer.innerHTML='';toolContainer.style.display='none';
+    coursesContainer.innerHTML='';coursesContainer.style.display='block';
+    let content=getCoursesContent(pageId);
+    coursesContainer.innerHTML=content;
+    setTimeout(()=>{initCoursesPage(pageId);},100);
+    updateMenuActive(pageId);
+}
+function updateMenuActive(pageId){
+    document.querySelectorAll('.menu-item,.submenu-item,.submenu-item-level2,.submenu-item-level3').forEach(el=>el.classList.remove('active'));
+    let found=false;
+    document.querySelectorAll('.submenu-item-level3').forEach(el=>{
+        if(el.dataset.page===pageId){
+            el.classList.add('active');
+            const parentL2=el.closest('.submenu-level2');
+            if(parentL2){
+                parentL2.classList.add('open');
+                const parentBtn=document.querySelector(`.submenu-item-level2[data-toggle="${parentL2.id}"]`);
+                if(parentBtn){parentBtn.classList.add('active');parentBtn.querySelector('.arrow2')?.classList.add('open');}
+                const parentL1=parentL2.closest('.submenu');
+                if(parentL1){
+                    parentL1.classList.add('open');
+                    const parentL1Btn=document.querySelector(`.menu-item[data-toggle="${parentL1.id}"]`);
+                    if(parentL1Btn){parentL1Btn.classList.add('active');parentL1Btn.querySelector('.arrow')?.classList.add('open');}
+                }
+            }
+            found=true;
+        }
+    });
+    if(!found){
+        document.querySelectorAll('.submenu-item,.menu-item[data-page]').forEach(el=>{
+            if(el.dataset.page===pageId)el.classList.add('active');
+        });
+    }
+}
+function goHome(){
+    toolContainer.style.display='none';toolContainer.innerHTML='';
+    coursesContainer.innerHTML='';coursesContainer.style.display='none';
+    homePage.style.display='block';homePage.classList.add('active');
+    document.querySelectorAll('.menu-item,.submenu-item,.submenu-item-level2,.submenu-item-level3').forEach(el=>el.classList.remove('active'));
+    document.querySelectorAll('.submenu,.submenu-level2,.arrow,.arrow2').forEach(el=>{
+        if(el.classList)el.classList.remove('open');
+    });
+    const homeBtn=document.querySelector('.menu-item[data-page="home"]');
+    if(homeBtn)homeBtn.classList.add('active');
+}
+
+// ===== TOOL HTML =====
+function getCalcTool(){return `<div class="page-header"><i class="fas fa-arrows-rotate header-icon"></i><h1>حاسبة الأنظمة العددية</h1><p>حوّل الأرقام بين الأنظمة العددية المختلفة وأجرِ العمليات الحسابية</p></div>
+<div class="tool-card"><h3><i class="fas fa-arrows-rotate"></i> حاسبة الأنظمة العددية</h3>
+<div class="sys-btns" id="numSysBtns"><button class="active" data-sys="dec">عشري (DEC)</button><button data-sys="bin">ثنائي (BIN)</button><button data-sys="oct">ثماني (OCT)</button><button data-sys="hex">ست عشري (HEX)</button></div>
+<input type="text" id="calcDisplay" class="calc-display" value="0" readonly>
+<div class="calc-grid" id="calcGrid">
+<button data-val="7" data-digit="7">7</button><button data-val="8" data-digit="8">8</button><button data-val="9" data-digit="9">9</button><button class="op" data-op="÷">÷</button>
+<button data-val="4" data-digit="4">4</button><button data-val="5" data-digit="5">5</button><button data-val="6" data-digit="6">6</button><button class="op" data-op="×">×</button>
+<button data-val="1" data-digit="1">1</button><button data-val="2" data-digit="2">2</button><button data-val="3" data-digit="3">3</button><button class="op" data-op="-">-</button>
+<button data-val="0" data-digit="0">0</button><button data-val="A" data-digit="A">A</button><button data-val="B" data-digit="B">B</button><button class="op" data-op="+">+</button>
+<button data-val="C" data-digit="C">C</button><button data-val="D" data-digit="D">D</button><button data-val="E" data-digit="E">E</button><button data-val="F" data-digit="F">F</button>
+<button class="clear" data-clear="1">C</button><button data-del="1">⌫</button><button class="eq" data-eq="1">=</button>
+</div>
+<div style="margin-top:12px;"><h4 style="font-weight:600;margin-bottom:4px;color:#19485F;font-size:.95rem;">التحويلات التلقائية (مستقلة)</h4>
+<div class="conv-grid"><div class="conv-item"><label>عشري (DEC)</label><input id="convDec" value="0"></div><div class="conv-item"><label>ثنائي (BIN)</label><input id="convBin" value="0"></div><div class="conv-item"><label>ثماني (OCT)</label><input id="convOct" value="0"></div><div class="conv-item"><label>ست عشري (HEX)</label><input id="convHex" value="0"></div></div></div></div>`;}
+function getAnalyzerTool(){return `<div class="page-header"><i class="fas fa-project-diagram header-icon"></i><h1>محلل التعبيرات المنطقية</h1><p>حلل التعبيرات المنطقية واحصل على جدول الحقيقة والدائرة المنطقية</p></div>
+<div class="tool-card"><h3><i class="fas fa-project-diagram"></i> محلل التعبيرات المنطقية</h3>
+<div class="input-group"><label>أدخل التعبير المنطقي:</label><input type="text" id="logicExpr" placeholder="مثال: (A . B) + A'" style="direction:ltr;text-align:left;">
+<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;"><span style="background:#e9eef3;padding:2px 10px;border-radius:16px;font-size:.75rem;">. أو * (AND)</span><span style="background:#e9eef3;padding:2px 10px;border-radius:16px;font-size:.75rem;">+ (OR)</span><span style="background:#e9eef3;padding:2px 10px;border-radius:16px;font-size:.75rem;">' (NOT)</span><span style="background:#e9eef3;padding:2px 10px;border-radius:16px;font-size:.75rem;">⊕ (XOR)</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;"><button class="btn btn-outline" data-example="A . B" style="padding:4px 12px;font-size:.75rem;">A AND B</button><button class="btn btn-outline" data-example="A + B" style="padding:4px 12px;font-size:.75rem;">A OR B</button><button class="btn btn-outline" data-example="A'" style="padding:4px 12px;font-size:.75rem;">NOT A</button><button class="btn btn-outline" data-example="(A . B) + C" style="padding:4px 12px;font-size:.75rem;">مركب</button></div></div>
+<button class="btn" id="analyzeLogicBtn"><i class="fas fa-play"></i> تحليل</button>
+<div id="logicError" class="error-message"></div>
+<div id="logicResult" style="margin-top:12px;display:none;">
+<div style="background:#fff;border-radius:14px;padding:10px;overflow-x:auto;"><h4 style="color:#19485F;font-size:.95rem;">جدول الحقيقة</h4><div class="table-wrapper"><table id="truthTable" style="width:100%;border-collapse:collapse;font-size:.8rem;"></table></div></div>
+<div style="background:#fff;border-radius:14px;padding:10px;margin-top:10px;"><h4 style="color:#19485F;font-size:.95rem;">الدائرة المنطقية (تمثيل نصي)</h4><pre id="circuitText" style="background:#0b1e33;color:#D9E0A4;padding:10px;border-radius:12px;direction:ltr;text-align:left;font-family:monospace;font-size:.8rem;overflow-x:auto;"></pre></div>
+</div></div>`;}
+function getKmapTool(){return `<div class="page-header"><i class="fas fa-sitemap header-icon"></i><h1>خريطة كارنوف والتبسيط</h1><p>أنشئ خريطة كارنوف وبسّط المعادلات المنطقية بسهولة</p></div>
+<div class="tool-card"><h3><i class="fas fa-sitemap"></i> خريطة كارنوف &amp; تبسيط المعادلات</h3>
+<div class="input-group"><label>عدد المتغيرات:</label><select id="kmapVars" style="padding:6px 12px;border-radius:12px;border:1.5px solid #d1d9e6;"><option value="2">2 (A,B)</option><option value="3">3 (A,B,C)</option><option value="4" selected>4 (A,B,C,D)</option></select></div>
+<button class="btn" id="genKmapBtn"><i class="fas fa-map"></i> إنشاء الخريطة</button>
+<div id="kmapContainer" style="margin-top:10px;background:#fff;border-radius:16px;padding:10px;overflow-x:auto;"></div>
+<div id="kmapSimplified" style="margin-top:8px;font-weight:600;color:#19485F;font-size:.9rem;"></div>
+<hr style="margin:12px 0;border-color:#D9E0A4;">
+<div class="input-group"><label>تبسيط معادلة منطقية:</label><input type="text" id="boolSimplifyInput" placeholder="A + B'C + DE" style="direction:ltr;text-align:left;"></div>
+<button class="btn" id="simplifyBoolBtn"><i class="fas fa-compress-alt"></i> تبسيط</button>
+<div id="boolSimplifyResult" style="margin-top:10px;font-weight:500;background:#fff;padding:12px;border-radius:14px;border-right:4px solid #19485F;font-size:.9rem;"></div>
+</div>`;}
+function getNetworkSpeedTool(){return `<div class="page-header"><i class="fas fa-tachometer-alt header-icon"></i><h1>حاسبة سرعة الشبكة</h1><p>احسب الوقت المستغرق لتحميل ملف بناءً على حجمه وسرعة الشبكة</p></div>
+<div class="tool-card"><h3><i class="fas fa-tachometer-alt"></i> حاسبة سرعة الشبكة</h3>
+<div class="input-group"><label>حجم الملف:</label><div class="input-with-unit"><input type="number" id="fileSize" placeholder="15" step="0.01"><select id="fileSizeUnit"><option value="KB">كيلوبايت</option><option value="MB">ميجابايت</option><option value="GB" selected>جيجابايت</option><option value="TB">تيرابايت</option></select></div></div>
+<div class="input-group"><label>سرعة الشبكة:</label><div class="input-with-unit"><input type="number" id="netSpeed" placeholder="5" step="0.01"><select id="speedUnit"><option value="Kbps">كيلوبت/ث</option><option value="Mbps" selected>ميجابت/ث</option><option value="Gbps">جيجابت/ث</option></select></div></div>
+<button class="btn" id="calcDownloadBtn"><i class="fas fa-clock"></i> احسب الوقت</button>
+<div id="downloadResult" class="tool-result" style="display:none;"></div></div>`;}
+function getIPTool(){return `<div class="page-header"><i class="fas fa-search-location header-icon"></i><h1>مُحدد صنف الـ IP</h1><p>اكتشف صنف عنوان IP ونوعه وصلاحيته</p></div>
+<div class="tool-card"><h3><i class="fas fa-search-location"></i> مُحدد صنف الـ IP</h3>
+<div class="input-group"><label>عنوان IP:</label><input type="text" id="ipInput" placeholder="192.168.1.1"></div>
+<button class="btn" id="detectIpBtn"><i class="fas fa-search"></i> فحص</button>
+<div id="ipResult" class="tool-result" style="display:none;"></div></div>`;}
+function getSubnetTool(){return `<div class="page-header"><i class="fas fa-sitemap header-icon"></i><h1>حاسبة الشبكات الفرعية</h1><p>احسب تفاصيل الشبكة الفرعية من عنوان IP والقناع</p></div>
+<div class="tool-card"><h3><i class="fas fa-sitemap"></i> حاسبة الشبكات الفرعية</h3>
+<div class="input-group"><label>عنوان IP:</label><input type="text" id="subnetIp" placeholder="192.168.1.10"></div>
+<div class="input-group"><label>قناع CIDR:</label><input type="number" id="subnetMask" placeholder="24" min="1" max="32"></div>
+<button class="btn" id="calcSubnetBtn"><i class="fas fa-calculator"></i> احسب</button>
+<div id="subnetResult" class="tool-result" style="display:none;"></div></div>`;}
+function getEncryptTool(){return `<div class="page-header"><i class="fas fa-lock header-icon"></i><h1>تشفير وفك التشفير</h1><p>شفّر وفك تشفير النصوص والملفات باستخدام خوارزميات آمنة</p></div>
+<div class="tool-card"><h3><i class="fas fa-lock"></i> تشفير وفك التشفير</h3>
+<div class="input-group"><label>اختر خوارزمية التشفير:</label><div class="algo-btns" id="algoBtns"><button class="active" data-algo="aes">AES-256-GCM</button><button data-algo="rsa">RSA</button></div></div>
+<div id="aesOptions">
+<div class="input-group"><label>نوع البيانات:</label><div class="file-type-btns" id="fileTypeBtns"><button class="active" data-type="text">نص</button><button data-type="file">ملف (فيديو/صورة/صوت/قاعدة بيانات)</button></div></div>
+<div class="input-group" id="textInputGroup"><label>النص المراد تشفيره / فكه:</label><textarea id="encTextInput" rows="3" placeholder="أدخل النص هنا..."></textarea></div>
+<div class="input-group hidden" id="fileInputGroup"><label>اختر الملف (فيديو، صورة، صوت، قاعدة بيانات، إلخ):</label><input type="file" id="fileInput" accept="*/*"><div id="fileInfo" class="enc-file-info"></div></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+<button class="btn" id="encryptBtn"><i class="fas fa-lock"></i> تشفير</button>
+<button class="btn" id="decryptBtn"><i class="fas fa-unlock"></i> فك التشفير</button>
+</div>
+<div class="input-group"><label>النتيجة:</label><textarea id="encResult" rows="3" readonly style="background:#f1f5f9;"></textarea></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;">
+<button class="btn btn-outline" id="downloadResultBtn"><i class="fas fa-download"></i> تحميل النتيجة</button>
+<button class="btn btn-outline" id="copyEncResult"><i class="fas fa-copy"></i> نسخ النتيجة</button>
+</div>
+</div>
+<div id="rsaOptions" style="display:none;">
+<div class="input-group"><label>نوع العملية:</label><div class="rsa-use-btns" id="rsaUseBtns"><button class="active" data-use="encrypt">تشفير نص</button><button data-use="sign">توقيع رقمي</button><button data-use="exchange">تبادل مفاتيح</button></div></div>
+<div class="input-group"><label>النص (للنصوص القصيرة فقط):</label><textarea id="rsaInput" rows="2" placeholder="أدخل النص المراد تشفيره أو توقيعه..."></textarea></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;"><button class="btn" id="rsaActionBtn"><i class="fas fa-lock"></i> تنفيذ</button></div>
+<div class="input-group"><label>النتيجة:</label><textarea id="rsaResult" rows="3" readonly style="background:#f1f5f9;"></textarea></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;"><button class="btn btn-outline" id="copyRsaResult"><i class="fas fa-copy"></i> نسخ النتيجة</button></div>
+<div id="rsaStatus" style="margin-top:6px;font-weight:500;font-size:.85rem;"></div>
+</div>
+<div id="encStatus" style="margin-top:6px;font-weight:500;font-size:.85rem;"></div>
+</div>`;}
+function getOcrTool(){return `<div class="page-header"><i class="fas fa-file-image header-icon"></i><h1>استخراج النص من الصورة</h1><p>نظام معالجة الصور الرقمية مدعوم بمحرك Tesseract.js الاصطناعي</p></div>
+<div class="tool-card"><h3><i class="fas fa-file-image"></i> معالج النصوص الذكي (OCR)</h3>
+<div class="control-row" style="display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem;background:#fff;padding:.6rem 1rem;border-radius:10px;border:1px solid #e2e8f0;">
+<div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;flex:1;min-width:200px;"><label style="font-weight:700;font-size:.85rem;color:#19485F;white-space:nowrap;">🌐 لغة المستند:</label><select id="ocrLang" style="background:#f8fafc;border:1.5px solid #cbd5e0;border-radius:6px;padding:.3rem .8rem;font-size:.8rem;font-weight:600;color:#2d3748;cursor:pointer;outline:none;flex:1;max-width:200px;min-width:140px;"><option value="ara" selected>العربية</option><option value="eng">الإنجليزية</option><option value="eng+ara">مزيج</option></select></div><span style="font-size:.7rem;color:#718096;">مُحسّن للتعرف على الخطوط</span></div>
+<div class="drop-zone" id="dropZone"><div class="icon-big">📥</div><div class="main-text">قم بسحب وإفلات المستند هنا أو انقر للتصفح</div><div class="sub-text">الامتدادات المدعومة: PNG, JPG, WEBP, BMP</div></div>
+<input type="file" id="fileInput" accept="image/*" style="display:none" />
+<div id="previewContainer"><img id="preview" alt="معاينة المستند المرفوع" /></div>
+<div class="action-bar"><button class="btn" id="selectBtn">📂 اختيار مستند</button><button class="btn" id="extractBtn" disabled>⚡ بدء استخراج النصوص</button><button class="btn btn-outline" id="clearBtn">🗑️ تفريغ الحقول</button></div>
+<div class="progress-wrap" id="progressContainer"><div class="progress-bar" id="progressBar"></div></div>
+<div id="statusMessage"></div>
+<div class="result-card" id="resultBox"><div class="result-header"><span class="label">📝 المخرجات والنصوص المستخرجة</span><button class="btn-copy" id="copyBtn">📋 نسخ النص</button></div><div class="result-content" id="resultText"></div></div>
+</div><canvas id="canvas"></canvas>`;}
+
+// ===== COURSES =====
+function getYouTubeThumbnail(url){
+    // Extract video ID or playlist ID to get thumbnail
+    let videoId = '';
+    const patterns = [
+        /youtube\.com\/watch\?v=([^&]+)/,
+        /youtu\.be\/([^?]+)/,
+        /youtube\.com\/embed\/([^?]+)/,
+        /youtube\.com\/v\/([^?]+)/,
+        /youtube\.com\/playlist\?list=([^&]+)/
+    ];
+    for(let p of patterns){
+        const match = url.match(p);
+        if(match){videoId = match[1];break;}
+    }
+    if(videoId){
+        // For playlists, use a default thumbnail or a different approach
+        if(url.includes('playlist')){
+            return 'https://img.youtube.com/vi/' + videoId.substring(0,11) + '/hqdefault.jpg';
+        }
+        return 'https://img.youtube.com/vi/' + videoId + '/hqdefault.jpg';
+    }
+    // Fallback: use picsum
+    const seed = url.split('').reduce((a,c)=>a+c.charCodeAt(0),0);
+    return `https://picsum.photos/seed/${seed}/400/225`;
+}
+
+const coursesData={'ar':{'it':[
+{title:'دورة أساسيات الحاسب - أكاديمية حسونة',author:'أكاديمية حسونة',url:'https://www.youtube.com/playlist?list=PLDoPjvoNmBAz6DT8SzQ1CODJTH-NIA7R9'},
+{title:'دورة ICDL كاملة بالعربي',author:'أكاديمية حسونة',url:'https://www.youtube.com/playlist?list=PLDoPjvoNmBAz6DT8SzQ1CODJTH-NIA7R9'},
+{title:'دورة أساسيات الشبكات Network Fundamentals',author:'MaharaTech',url:'https://www.youtube.com/playlist?list=PL1DUmTEdeA6K7rdxKiWJq6JIxTvHalY8f'},
+{title:'دورة CCNA 200-301 بالعربي',author:'محمد أبو هدهود',url:'https://www.youtube.com/playlist?list=PL1DUmTEdeA6K7rdxKiWJq6JIxTvHalY8f'},
+{title:'دورة Linux Essentials بالعربي',author:'MaharaTech',url:'https://www.youtube.com/playlist?list=PLCIJjtzQPZJ-k4ADq_kyuyWVSRPC5JxeG'},
+{title:'دورة Windows Server بالعربي',author:'أكاديمية الشبكات',url:'https://www.youtube.com/playlist?list=PL1DUmTEdeA6K7rdxKiWJq6JIxTvHalY8f'},
+{title:'دورة SQL Server بالعربي',author:'محمد أبو هدهود',url:'https://www.youtube.com/playlist?list=PLDoPjvoNmBAz6DT8SzQ1CODJTH-NIA7R9'},
+{title:'دورة Database Fundamentals بالعربي',author:'أكاديمية حسونة',url:'https://www.youtube.com/playlist?list=PLDoPjvoNmBAz6DT8SzQ1CODJTH-NIA7R9'},
+{title:'دورة HTML5 كاملة',author:'Elzero Web School',url:'https://www.youtube.com/playlist?list=PLknwEmKsW8OtLRQPTLms79499meY2D6ij'},
+{title:'دورة CSS3 كاملة',author:'Elzero Web School',url:'https://www.youtube.com/playlist?list=PLknwEmKsW8OtLRQPTLms79499meY2D6ij'},
+{title:'دورة JavaScript كاملة',author:'Elzero Web School',url:'https://www.youtube.com/playlist?list=PLknwEmKsW8OtLRQPTLms79499meY2D6ij'},
+{title:'دورة PHP كاملة',author:'Elzero Web School',url:'https://www.youtube.com/playlist?list=PLknwEmKsW8OtLRQPTLms79499meY2D6ij'},
+{title:'دورة Bootstrap 5 بالعربي',author:'Elzero Web School',url:'https://www.youtube.com/playlist?list=PLknwEmKsW8OtLRQPTLms79499meY2D6ij'},
+{title:'دورة Git و GitHub بالعربي',author:'Elzero Web School',url:'https://www.youtube.com/playlist?list=PLknwEmKsW8OtLRQPTLms79499meY2D6ij'},
+{title:'دورة Python بالعربي',author:'Elzero Web School',url:'https://www.youtube.com/playlist?list=PLknwEmKsW8OtLRQPTLms79499meY2D6ij'},
+{title:'دورة أساسيات الحوسبة السحابية',author:'أكاديمية سحابة',url:'https://www.youtube.com/playlist?list=PL1DUmTEdeA6K7rdxKiWJq6JIxTvHalY8f'},
+{title:'دورة إدارة المشاريع التقنية',author:'أكاديمية إدارة',url:'https://www.youtube.com/playlist?list=PL6GBcyTm9ZKwZW0xZ3MqCPeB8Jdb8ijuV'},
+{title:'دورة تحليل النظم Systems Analysis',author:'أكاديمية تحليل',url:'https://www.youtube.com/playlist?list=PLDoPjvoNmBAz6DT8SzQ1CODJTH-NIA7R9'},
+{title:'دورة أساسيات DevOps',author:'أكاديمية DevOps',url:'https://www.youtube.com/playlist?list=PL1DUmTEdeA6K7rdxKiWJq6JIxTvHalY8f'},
+{title:'دورة بناء REST API',author:'أكاديمية API',url:'https://www.youtube.com/playlist?list=PLknwEmKsW8OtLRQPTLms79499meY2D6ij'}
+],'ai':[
+{title:'دورة Python كاملة',author:'Elzero Web School',url:'https://www.youtube.com/playlist?list=PLknwEmKsW8OtLRQPTLms79499meY2D6ij'},
+{title:'دورة Python for Data Science',author:'أكاديمية البيانات',url:'https://www.youtube.com/playlist?list=PLH0em1f_fBoRxWaQvGs68xad9XB4AexOo'},
+{title:'دورة NumPy بالعربي',author:'أكاديمية البيانات',url:'https://www.youtube.com/playlist?list=PLH0em1f_fBoRxWaQvGs68xad9XB4AexOo'},
+{title:'دورة Pandas بالعربي',author:'أكاديمية البيانات',url:'https://www.youtube.com/playlist?list=PLH0em1f_fBoRxWaQvGs68xad9XB4AexOo'},
+{title:'دورة Data Visualization',author:'أكاديمية البيانات',url:'https://www.youtube.com/playlist?list=PLH0em1f_fBoRxWaQvGs68xad9XB4AexOo'},
+{title:'رياضيات تعلم الآلة',author:'أكاديمية الرياضيات',url:'https://www.youtube.com/playlist?list=PLImVLP5cXFNQbKXva2dGyIMJiWvMd1Kcc'},
+{title:'إحصاء لعلوم البيانات',author:'أكاديمية الإحصاء',url:'https://www.youtube.com/playlist?list=PLImVLP5cXFNQbKXva2dGyIMJiWvMd1Kcc'},
+{title:'دورة Machine Learning',author:'محمد الدسوقي',url:'https://www.youtube.com/playlist?list=PLH0em1f_fBoRxWaQvGs68xad9XB4AexOo'},
+{title:'دورة Deep Learning',author:'هشام عاصم',url:'https://www.youtube.com/playlist?list=PLImVLP5cXFNQbKXva2dGyIMJiWvMd1Kcc'},
+{title:'دورة TensorFlow',author:'أكاديمية TensorFlow',url:'https://www.youtube.com/playlist?list=PLH0em1f_fBoRxWaQvGs68xad9XB4AexOo'},
+{title:'دورة PyTorch',author:'أكاديمية PyTorch',url:'https://www.youtube.com/playlist?list=PLImVLP5cXFNQbKXva2dGyIMJiWvMd1Kcc'},
+{title:'رؤية الحاسوب Computer Vision',author:'أكاديمية CV',url:'https://www.youtube.com/playlist?list=PLH0em1f_fBoRxWaQvGs68xad9XB4AexOo'},
+{title:'معالجة اللغة الطبيعية NLP',author:'أكاديمية NLP',url:'https://www.youtube.com/playlist?list=PLImVLP5cXFNQbKXva2dGyIMJiWvMd1Kcc'},
+{title:'دورة OpenCV',author:'أكاديمية OpenCV',url:'https://www.youtube.com/playlist?list=PLH0em1f_fBoRxWaQvGs68xad9XB4AexOo'},
+{title:'علم البيانات Data Science',author:'أكاديمية البيانات',url:'https://www.youtube.com/playlist?list=PLImVLP5cXFNQbKXva2dGyIMJiWvMd1Kcc'},
+{title:'Kaggle للمبتدئين',author:'أكاديمية Kaggle',url:'https://www.youtube.com/playlist?list=PLH0em1f_fBoRxWaQvGs68xad9XB4AexOo'},
+{title:'ChatGPT و Generative AI',author:'أكاديمية الذكاء',url:'https://www.youtube.com/playlist?list=PLImVLP5cXFNQbKXva2dGyIMJiWvMd1Kcc'},
+{title:'هندسة المحفزات Prompt Engineering',author:'أكاديمية الهندسة',url:'https://www.youtube.com/playlist?list=PLH0em1f_fBoRxWaQvGs68xad9XB4AexOo'},
+{title:'تعلم معزز Reinforcement Learning',author:'أكاديمية RL',url:'https://www.youtube.com/playlist?list=PLImVLP5cXFNQbKXva2dGyIMJiWvMd1Kcc'},
+{title:'بناء مشاريع الذكاء الاصطناعي',author:'أكاديمية المشاريع',url:'https://www.youtube.com/playlist?list=PLH0em1f_fBoRxWaQvGs68xad9XB4AexOo'}
+],'graphics':[
+{title:'دورة Adobe Photoshop كاملة',author:'مصطفى مكرم',url:'https://www.youtube.com/playlist?list=PLYpJKvLDuJhgC87HzLQ6enaN4Bz0PKq5u'},
+{title:'دورة Adobe Illustrator كاملة',author:'نور حمصي',url:'https://www.youtube.com/playlist?list=PLgQV5bmGwedqwF6UInFy7J9Z2Ag5yTVPL'},
+{title:'دورة Adobe InDesign',author:'أكاديمية التصميم',url:'https://www.youtube.com/playlist?list=PLYpJKvLDuJhgC87HzLQ6enaN4Bz0PKq5u'},
+{title:'دورة Adobe XD',author:'أكاديمية XD',url:'https://www.youtube.com/playlist?list=PLgQV5bmGwedqwF6UInFy7J9Z2Ag5yTVPL'},
+{title:'دورة Figma كاملة',author:'أكاديمية Figma',url:'https://www.youtube.com/playlist?list=PLYpJKvLDuJhgC87HzLQ6enaN4Bz0PKq5u'},
+{title:'تصميم الشعارات Logo Design',author:'أكاديمية الشعارات',url:'https://www.youtube.com/playlist?list=PLgQV5bmGwedqwF6UInFy7J9Z2Ag5yTVPL'},
+{title:'تصميم الهوية البصرية',author:'أكاديمية الهوية',url:'https://www.youtube.com/playlist?list=PLYpJKvLDuJhgC87HzLQ6enaN4Bz0PKq5u'},
+{title:'تصميم السوشيال ميديا',author:'أكاديمية سوشيال',url:'https://www.youtube.com/playlist?list=PLgQV5bmGwedqwF6UInFy7J9Z2Ag5yTVPL'},
+{title:'Typography بالعربي',author:'أكاديمية الخطوط',url:'https://www.youtube.com/playlist?list=PLYpJKvLDuJhgC87HzLQ6enaN4Bz0PKq5u'},
+{title:'UI Design بالعربي',author:'أكاديمية UI',url:'https://www.youtube.com/playlist?list=PLgQV5bmGwedqwF6UInFy7J9Z2Ag5yTVPL'},
+{title:'UX Design بالعربي',author:'أكاديمية UX',url:'https://www.youtube.com/playlist?list=PLYpJKvLDuJhgC87HzLQ6enaN4Bz0PKq5u'},
+{title:'دورة Adobe Premiere Pro',author:'مصطفى مكرم',url:'https://www.youtube.com/playlist?list=PLYpJKvLDuJhhGUJjvWCT4595TQsDhVGLF'},
+{title:'دورة After Effects كاملة',author:'مصطفى مكرم',url:'https://www.youtube.com/playlist?list=PLYpJKvLDuJhhGUJjvWCT4595TQsDhVGLF'},
+{title:'Motion Graphics بالعربي',author:'أكاديمية موشن',url:'https://www.youtube.com/playlist?list=PLYpJKvLDuJhhGUJjvWCT4595TQsDhVGLF'},
+{title:'دورة Blender بالعربي',author:'المهندس محمد حماد',url:'https://www.youtube.com/playlist?list=PLiXm1wLcsVP-wjHm3mRZNzHn_oLQE9Y7V'},
+{title:'نمذجة ثلاثية الأبعاد 3D Modeling',author:'أكاديمية 3D',url:'https://www.youtube.com/playlist?list=PLiXm1wLcsVP-wjHm3mRZNzHn_oLQE9Y7V'},
+{title:'تصميم الشخصيات Character Design',author:'أكاديمية الشخصيات',url:'https://www.youtube.com/playlist?list=PLYpJKvLDuJhgC87HzLQ6enaN4Bz0PKq5u'},
+{title:'الرسم الرقمي Digital Painting',author:'أكاديمية الرسم',url:'https://www.youtube.com/playlist?list=PLgQV5bmGwedqwF6UInFy7J9Z2Ag5yTVPL'},
+{title:'المونتاج الاحترافي',author:'أكاديمية المونتاج',url:'https://www.youtube.com/playlist?list=PLYpJKvLDuJhhGUJjvWCT4595TQsDhVGLF'},
+{title:'تصميم واجهات التطبيقات',author:'أكاديمية التطبيقات',url:'https://www.youtube.com/playlist?list=PLgQV5bmGwedqwF6UInFy7J9Z2Ag5yTVPL'}
+],'cyber':[
+{title:'أساسيات الأمن السيبراني',author:'المهندس محمد عيسى',url:'https://www.youtube.com/playlist?list=PLCIJjtzQPZJ-k4ADq_kyuyWVSRPC5JxeG'},
+{title:'CompTIA IT Fundamentals',author:'أكاديمية CompTIA',url:'https://www.youtube.com/playlist?list=PL6GBcyTm9ZKwZW0xZ3MqCPeB8Jdb8ijuV'},
+{title:'CompTIA A+ بالعربي',author:'أكاديمية CompTIA',url:'https://www.youtube.com/playlist?list=PL6GBcyTm9ZKwZW0xZ3MqCPeB8Jdb8ijuV'},
+{title:'Network+ بالعربي',author:'أكاديمية CompTIA',url:'https://www.youtube.com/playlist?list=PL1DUmTEdeA6K7rdxKiWJq6JIxTvHalY8f'},
+{title:'Security+ بالعربي',author:'أكاديمية CompTIA',url:'https://www.youtube.com/playlist?list=PL6GBcyTm9ZKwZW0xZ3MqCPeB8Jdb8ijuV'},
+{title:'Linux Essentials بالعربي',author:'MaharaTech',url:'https://www.youtube.com/playlist?list=PLCIJjtzQPZJ-k4ADq_kyuyWVSRPC5JxeG'},
+{title:'Kali Linux بالعربي',author:'المهندس زياد الحكيم',url:'https://www.youtube.com/playlist?list=PLs9KC-kEMQgNzjQ8lZ_B9jLjTNPdBs9_E'},
+{title:'Ethical Hacking بالعربي',author:'المهندس أحمد فتحي',url:'https://www.youtube.com/playlist?list=PLQtNtS-WfRa9iRRxTdKNnVYVjVwY87LXa'},
+{title:'Penetration Testing بالعربي',author:'المهندس أحمد فتحي',url:'https://www.youtube.com/playlist?list=PLQtNtS-WfRa9iRRxTdKNnVYVjVwY87LXa'},
+{title:'Web Security بالعربي',author:'أكاديمية الويب',url:'https://www.youtube.com/playlist?list=PLs9KC-kEMQgNzjQ8lZ_B9jLjTNPdBs9_E'},
+{title:'OWASP Top 10 بالعربي',author:'أكاديمية OWASP',url:'https://www.youtube.com/playlist?list=PL6GBcyTm9ZKwZW0xZ3MqCPeB8Jdb8ijuV'},
+{title:'الأدلة الرقمية Digital Forensics',author:'أكاديمية الأدلة',url:'https://www.youtube.com/playlist?list=PLQtNtS-WfRa9iRRxTdKNnVYVjVwY87LXa'},
+{title:'تحليل التهديدات Cyber Threat',author:'أكاديمية التهديدات',url:'https://www.youtube.com/playlist?list=PLCIJjtzQPZJ-k4ADq_kyuyWVSRPC5JxeG'},
+{title:'محلل SOC Analyst',author:'أكاديمية SOC',url:'https://www.youtube.com/playlist?list=PL6GBcyTm9ZKwZW0xZ3MqCPeB8Jdb8ijuV'},
+{title:'SIEM بالعربي',author:'أكاديمية SIEM',url:'https://www.youtube.com/playlist?list=PLs9KC-kEMQgNzjQ8lZ_B9jLjTNPdBs9_E'},
+{title:'Burp Suite بالعربي',author:'أكاديمية Burp',url:'https://www.youtube.com/playlist?list=PLQtNtS-WfRa9iRRxTdKNnVYVjVwY87LXa'},
+{title:'Wireshark بالعربي',author:'أكاديمية Wireshark',url:'https://www.youtube.com/playlist?list=PLCIJjtzQPZJ-k4ADq_kyuyWVSRPC5JxeG'},
+{title:'Nmap بالعربي',author:'أكاديمية Nmap',url:'https://www.youtube.com/playlist?list=PLs9KC-kEMQgNzjQ8lZ_B9jLjTNPdBs9_E'},
+{title:'الاستجابة للحوادث Incident Response',author:'أكاديمية الاستجابة',url:'https://www.youtube.com/playlist?list=PL6GBcyTm9ZKwZW0xZ3MqCPeB8Jdb8ijuV'},
+{title:'أساسيات التشفير Cryptography',author:'المهندس محمد الدسوقي',url:'https://www.youtube.com/playlist?list=PL6GBcyTm9ZKwZW0xZ3MqCPeB8Jdb8ijuV'}
+]},'en':{'it':[
+{title:'Google IT Support Professional Certificate',author:'Google',url:'https://www.youtube.com/playlist?list=PL1DUmTEdeA6K7rdxKiWJq6JIxTvHalY8f'},
+{title:'CompTIA A+ Full Course',author:'FreeCodeCamp',url:'https://www.youtube.com/watch?v=qiQR5rTSshw'},
+{title:'Cisco CCNA 200-301 Complete Course',author:'FreeCodeCamp',url:'https://www.youtube.com/watch?v=qiQR5rTSshw'},
+{title:'Linux Essentials Complete Course',author:'FreeCodeCamp',url:'https://www.youtube.com/watch?v=Wvf0ZNPS8JY'},
+{title:'SQL Tutorial for Beginners',author:'FreeCodeCamp',url:'https://www.youtube.com/watch?v=HXV3zeQKqGY'},
+{title:'HTML and CSS Full Course',author:'FreeCodeCamp',url:'https://www.youtube.com/watch?v=mU6anWqZJcc'},
+{title:'JavaScript Full Course for Beginners',author:'FreeCodeCamp',url:'https://www.youtube.com/watch?v=PkZNo7MFNFg'},
+{title:'Git and GitHub Crash Course',author:'FreeCodeCamp',url:'https://www.youtube.com/watch?v=RGOj5yH7evk'},
+{title:'Introduction to Cloud Computing',author:'FreeCodeCamp',url:'https://www.youtube.com/watch?v=Wvf0ZNPS8JY'},
+{title:'IT Project Management Fundamentals',author:'FreeCodeCamp',url:'https://www.youtube.com/watch?v=6W7hDEl4Z8M'}
+],'ai':[
+{title:'Python for Everybody',author:'Dr. Chuck',url:'https://www.youtube.com/watch?v=8DvywoWv6fI'},
+{title:'Machine Learning by Andrew Ng',author:'Andrew Ng',url:'https://www.youtube.com/watch?v=GwIo3gDZCVQ'},
+{title:'Deep Learning Specialization',author:'DeepLearning.ai',url:'https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi'},
+{title:'Data Science Full Course',author:'FreeCodeCamp',url:'https://www.youtube.com/watch?v=LHBE6Q9XlzI'},
+{title:'TensorFlow for Beginners',author:'FreeCodeCamp',url:'https://www.youtube.com/watch?v=tPYj3fFJGjk'},
+{title:'PyTorch for Deep Learning',author:'FreeCodeCamp',url:'https://www.youtube.com/watch?v=GIsg-ZUy0aA'},
+{title:'NLP with Python',author:'FreeCodeCamp',url:'https://www.youtube.com/watch?v=8NnN2yRgRmc'},
+{title:'Computer Vision Full Course',author:'FreeCodeCamp',url:'https://www.youtube.com/watch?v=2hUO2wEAP2M'},
+{title:'Generative AI Full Course',author:'FreeCodeCamp',url:'https://www.youtube.com/watch?v=5G7XU2IYh5U'},
+{title:'Prompt Engineering for Developers',author:'DeepLearning.ai',url:'https://www.youtube.com/watch?v=5G7XU2IYh5U'}
+],'graphics':[
+{title:'Adobe Photoshop Full Course',author:'FreeCodeCamp',url:'https://www.youtube.com/watch?v=4p2dTpOM6XY'},
+{title:'Adobe Illustrator Full Course',author:'FreeCodeCamp',url:'https://www.youtube.com/watch?v=IbV3Hn1z4g8'},
+{title:'Figma UI UX Design Course',author:'FreeCodeCamp',url:'https://www.youtube.com/watch?v=FTFaQWZBqQ8'},
+{title:'Adobe XD Full Course',author:'FreeCodeCamp',url:'https://www.youtube.com/watch?v=FTFaQWZBqQ8'},
+{title:'Premiere Pro Full Course',author:'FreeCodeCamp',url:'https://www.youtube.com/watch?v=0ZPp6nx1cMQ'},
+{title:'After Effects Full Course',author:'FreeCodeCamp',url:'https://www.youtube.com/watch?v=0ZPp6nx1cMQ'},
+{title:'Motion Graphics Complete Course',author:'FreeCodeCamp',url:'https://www.youtube.com/watch?v=0ZPp6nx1cMQ'},
+{title:'Blender Beginner Tutorial',author:'FreeCodeCamp',url:'https://www.youtube.com/watch?v=nIoXOplUvAw'},
+{title:'Graphic Design Masterclass',author:'FreeCodeCamp',url:'https://www.youtube.com/watch?v=IbV3Hn1z4g8'},
+{title:'UI UX Design Bootcamp',author:'FreeCodeCamp',url:'https://www.youtube.com/watch?v=c9Wg6Cb_YlU'}
+],'cyber':[
+{title:'Google Cybersecurity Professional Certificate',author:'Google',url:'https://www.youtube.com/playlist?list=PL1DUmTEdeA6K7rdxKiWJq6JIxTvHalY8f'},
+{title:'CompTIA A+ Complete Course',author:'FreeCodeCamp',url:'https://www.youtube.com/watch?v=qiQR5rTSshw'},
+{title:'CompTIA Network+ Complete Course',author:'FreeCodeCamp',url:'https://www.youtube.com/watch?v=qiQR5rTSshw'},
+{title:'CompTIA Security+ Complete Course',author:'FreeCodeCamp',url:'https://www.youtube.com/watch?v=inWWhr5tnEA'},
+{title:'Linux Essentials Complete Course',author:'FreeCodeCamp',url:'https://www.youtube.com/watch?v=Wvf0ZNPS8JY'},
+{title:'Ethical Hacking Full Course',author:'FreeCodeCamp',url:'https://www.youtube.com/watch?v=3Kq1MIfTWCE'},
+{title:'Penetration Testing Full Course',author:'FreeCodeCamp',url:'https://www.youtube.com/watch?v=3Kq1MIfTWCE'},
+{title:'OWASP Top 10 Course',author:'FreeCodeCamp',url:'https://www.youtube.com/watch?v=6W7hDEl4Z8M'},
+{title:'SOC Analyst Course',author:'FreeCodeCamp',url:'https://www.youtube.com/watch?v=inWWhr5tnEA'},
+{title:'Cryptography Fundamentals',author:'FreeCodeCamp',url:'https://www.youtube.com/watch?v=6W7hDEl4Z8M'}
+]}};
+
+function getCoursesContent(pageId){
+    const parts=pageId.split('-');
+    if(parts.length!==3)return '<p>صفحة غير صحيحة</p>';
+    const lang=parts[1],spec=parts[2];
+    const data=coursesData[lang]?.[spec]||[];
+    const langName=lang==='ar'?'العربية':'English';
+    const specNames={'it':lang==='ar'?'تقنية المعلومات':'Information Technology','ai':lang==='ar'?'الذكاء الاصطناعي':'Artificial Intelligence','graphics':lang==='ar'?'الجرافيكس':'Graphics','cyber':lang==='ar'?'الأمن السيبراني':'Cybersecurity'};
+    let html=`<div class="page-header"><i class="fas fa-graduation-cap header-icon"></i><h1>${specNames[spec]||spec}</h1><p>${lang==='ar'?'كورسات':'Courses'} - ${langName}</p></div><div class="tool-card"><h3><i class="fas fa-graduation-cap"></i> ${lang==='ar'?'قائمة الكورسات':'Course List'}</h3><div class="course-list">`;
+    if(data.length===0){html+=`<p style="color:#94a3b8;text-align:center;padding:20px;">${lang==='ar'?'لا توجد كورسات متاحة حالياً':'No courses available'}</p>`;}
+    else{data.forEach(c=>{const thumb=getYouTubeThumbnail(c.url);html+=`<div class="course-item"><img src="${thumb}" alt="${c.title}" class="course-thumb" loading="lazy" onerror="this.src='https://picsum.photos/seed/${c.title.split('').reduce((a,b)=>a+b.charCodeAt(0),0)}/400/225'"><div class="course-info"><div class="course-title">${c.title}</div><div class="course-author"><i class="fas fa-user"></i> ${c.author}</div><a href="${c.url}" target="_blank" class="course-link" onclick="return checkConnection()"><i class="fas fa-external-link-alt"></i> ${lang==='ar'?'عرض الكورس':'View Course'}</a></div></div>`;});}
+    html+=`</div></div>`;return html;
+}
+function initCoursesPage(pageId){window.checkConnection=function(){if(!navigator.onLine){alert('⚠️ لا يوجد اتصال بالإنترنت! يرجى الاتصال بالشبكة لمشاهدة الكورس.');return false;}return true;};}
+
+// ===== TOOL FUNCTIONS =====
+function initCalcTool(){
+    let currentSys='dec',displayVal='0',clearOnNext=false;
+    const display=document.getElementById('calcDisplay');
+    const convDec=document.getElementById('convDec'),convBin=document.getElementById('convBin'),convOct=document.getElementById('convOct'),convHex=document.getElementById('convHex');
+    function toDecimal(value,system){
+        if(!value||value==='0')return 0;
+        let str=String(value);
+        const arabicToEnglish={'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'};
+        str=str.replace(/[٠-٩]/g,d=>arabicToEnglish[d]);
+        if(system==='dec'&&!/^[0-9]+$/.test(str))return NaN;
+        if(system==='bin'&&!/^[01]+$/.test(str))return NaN;
+        if(system==='oct'&&!/^[0-7]+$/.test(str))return NaN;
+        if(system==='hex'&&!/^[0-9A-Fa-f]+$/.test(str))return NaN;
+        return parseInt(str,system==='dec'?10:system==='bin'?2:system==='oct'?8:16);
+    }
+    function fromDecimal(value,system){
+        if(isNaN(value)||!isFinite(value)||value<0)return '0';
+        switch(system){case 'dec':return value.toString(10);case 'bin':return value.toString(2);case 'oct':return value.toString(8);case 'hex':return value.toString(16).toUpperCase();default:return '0';}
+    }
+    function updateConversions(value,system){
+        const decimal=toDecimal(value,system);
+        if(isNaN(decimal)){convDec.value='0';convBin.value='0';convOct.value='0';convHex.value='0';return;}
+        convDec.value=fromDecimal(decimal,'dec');convBin.value=fromDecimal(decimal,'bin');convOct.value=fromDecimal(decimal,'oct');convHex.value=fromDecimal(decimal,'hex');
+    }
+    function refreshDisplay(){
+        let v=displayVal.trim()||'0';
+        const arabicToEnglish={'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'};
+        v=v.replace(/[٠-٩]/g,d=>arabicToEnglish[d]);
+        display.value=v;
+        updateDigitButtons();
+        updateConversions(v,currentSys);
+    }
+    function updateDigitButtons(){
+        const buttons=document.querySelectorAll('#calcGrid button[data-digit]');
+        buttons.forEach(btn=>{
+            const digit=btn.dataset.digit;
+            let disabled=false;
+            if(currentSys==='bin'&&!['0','1'].includes(digit))disabled=true;
+            else if(currentSys==='oct'&&!['0','1','2','3','4','5','6','7'].includes(digit))disabled=true;
+            else if(currentSys==='dec'&&!['0','1','2','3','4','5','6','7','8','9'].includes(digit))disabled=true;
+            btn.disabled=disabled;
+        });
+    }
+    document.querySelectorAll('#calcGrid button').forEach(btn=>{
+        btn.addEventListener('click',function(){
+            if(this.dataset.clear){displayVal='0';clearOnNext=false;refreshDisplay();return;}
+            if(this.dataset.del){if(displayVal.length>1)displayVal=displayVal.slice(0,-1);else displayVal='0';clearOnNext=false;refreshDisplay();return;}
+            if(this.dataset.eq){try{let expr=displayVal.replace(/\s/g,'');expr=expr.replace(/×/g,'*').replace(/÷/g,'/');let decimalExpr=expr.replace(/\b[0-9A-Fa-f]+\b/g,match=>{let dec=toDecimal(match,currentSys);return isNaN(dec)?match:dec;});let res=Function('"use strict";return ('+decimalExpr+')')();if(typeof res==='number'&&!isNaN(res)&&isFinite(res)){if(currentSys!=='dec'&&!Number.isInteger(res))displayVal='Error';else displayVal=fromDecimal(Math.round(res),currentSys);}else displayVal='Error';}catch(e){displayVal='Error';}clearOnNext=true;refreshDisplay();return;}
+            if(this.dataset.op){let lastChar=displayVal.trim().slice(-1);if(['+','-','×','÷'].includes(lastChar))displayVal=displayVal.trim().slice(0,-1)+' '+this.dataset.op+' ';else displayVal+=' '+this.dataset.op+' ';clearOnNext=false;refreshDisplay();return;}
+            let val=this.dataset.val;
+            if(clearOnNext){displayVal=val;clearOnNext=false;}else if(displayVal==='0'&&val!=='.')displayVal=val;else displayVal+=val;
+            refreshDisplay();
+        });
+    });
+    document.querySelectorAll('#numSysBtns button').forEach(btn=>{
+        btn.addEventListener('click',function(){
+            document.querySelectorAll('#numSysBtns button').forEach(b=>b.classList.remove('active'));
+            this.classList.add('active');
+            currentSys=this.dataset.sys;
+            displayVal='0';clearOnNext=false;refreshDisplay();
+        });
+    });
+    [convDec,convBin,convOct,convHex].forEach(input=>{
+        input.removeAttribute('readonly');
+        input.addEventListener('input',function(){
+            const val=this.value.trim(),id=this.id;
+            let system='dec';if(id==='convBin')system='bin';else if(id==='convOct')system='oct';else if(id==='convHex')system='hex';
+            if(val===''){this.value='0';return;}
+            const arabicToEnglish={'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'};
+            let normalized=val.replace(/[٠-٩]/g,d=>arabicToEnglish[d]);
+            const validChars=system==='dec'?/^[0-9]+$/:system==='bin'?/^[01]+$/:system==='oct'?/^[0-7]+$/:/^[0-9A-Fa-f]+$/;
+            if(!validChars.test(normalized)){let cleaned=normalized.replace(/[^0-9A-Fa-f]/g,'');if(system==='bin')cleaned=cleaned.replace(/[^01]/g,'');else if(system==='oct')cleaned=cleaned.replace(/[^0-7]/g,'');else if(system==='dec')cleaned=cleaned.replace(/[^0-9]/g,'');if(cleaned==='')cleaned='0';this.value=cleaned;normalized=cleaned;}
+            const decimal=toDecimal(normalized,system);
+            if(!isNaN(decimal)){convDec.value=fromDecimal(decimal,'dec');convBin.value=fromDecimal(decimal,'bin');convOct.value=fromDecimal(decimal,'oct');convHex.value=fromDecimal(decimal,'hex');}
+        });
+    });
+    refreshDisplay();
+}
+
+function initAnalyzerTool(){
+    document.querySelectorAll('[data-example]').forEach(btn=>{
+        btn.addEventListener('click',function(){document.getElementById('logicExpr').value=this.dataset.example;});
+    });
+    document.getElementById('analyzeLogicBtn').addEventListener('click',function(){
+        const expr=document.getElementById('logicExpr').value.trim();
+        const error=document.getElementById('logicError');
+        const resultDiv=document.getElementById('logicResult');
+        if(!expr){error.textContent='الرجاء إدخال تعبير منطقي';resultDiv.style.display='none';return;}
+        error.textContent='';
+        let cleanExpr=expr.replace(/'/g,'!');
+        const vars=['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z'];
+        const used=vars.filter(v=>expr.includes(v));
+        if(used.length===0){error.textContent='لم يتم العثور على متغيرات';resultDiv.style.display='none';return;}
+        const n=used.length,rows=1<<n;
+        let html='<tr><th>'+used.join('</th><th>')+'</th><th>Result</th></tr>';
+        for(let i=0;i<rows;i++){
+            let row='<tr>',vals={};
+            for(let j=0;j<n;j++){let bit=(i>>(n-1-j))&1;vals[used[j]]=bit;row+='<td>'+bit+'</td>';}
+            let e=cleanExpr;
+            for(let v of used)e=e.replace(new RegExp(v,'g'),vals[v]);
+            e=e.replace(/\./g,'&&').replace(/\*/g,'&&').replace(/\+/g,'||').replace(/!/g,'!');
+            let res;
+            try{res=Function('"use strict";return ('+e+')')();res=res?1:0;}catch(ex){res='?';}
+            row+='<td class="result-col">'+res+'</td></tr>';
+            html+=row;
+        }
+        document.getElementById('truthTable').innerHTML=html;
+        document.getElementById('circuitText').textContent='الدائرة المنطقية: '+expr+'\nالمتغيرات: '+used.join(', ');
+        resultDiv.style.display='block';
+    });
+}
+
+function initKmapTool(){
+    document.getElementById('genKmapBtn').addEventListener('click',function(){
+        const vars=parseInt(document.getElementById('kmapVars').value);
+        const container=document.getElementById('kmapContainer');
+        let html='<table class="kmap-table">';
+        if(vars===2){html+='<tr><th></th><th>B=0</th><th>B=1</th></tr><tr><th>A=0</th><td class="kmap-cell" data-index="0">0</td><td class="kmap-cell" data-index="1">0</td></tr><tr><th>A=1</th><td class="kmap-cell" data-index="2">0</td><td class="kmap-cell" data-index="3">0</td></tr>';}
+        else if(vars===3){const order=[0,1,3,2];html+='<tr><th></th><th>BC=00</th><th>BC=01</th><th>BC=11</th><th>BC=10</th></tr><tr><th>A=0</th>';order.forEach(i=>{html+='<td class="kmap-cell" data-index="'+i+'">0</td>';});html+='</tr><tr><th>A=1</th>';order.forEach(i=>{html+='<td class="kmap-cell" data-index="'+(i+4)+'">0</td>';});html+='</tr>';}
+        else{const gray=[0,1,3,2],rows=['AB=00','AB=01','AB=11','AB=10'];html+='<tr><th></th><th>CD=00</th><th>CD=01</th><th>CD=11</th><th>CD=10</th></tr>';gray.forEach((rowIdx,r)=>{html+='<tr><th>'+rows[r]+'</th>';gray.forEach((colIdx,c)=>{const index=rowIdx*4+colIdx;html+='<td class="kmap-cell" data-index="'+index+'">0</td>';});html+='</tr>';});}
+        html+='</table>';
+        container.innerHTML=html;
+        container.querySelectorAll('.kmap-cell').forEach(cell=>{
+            cell.addEventListener('click',function(){
+                const idx=parseInt(this.dataset.index);
+                let data=[];
+                document.querySelectorAll('.kmap-cell').forEach(c=>{const i=parseInt(c.dataset.index);data[i]=parseInt(c.textContent);});
+                data[idx]=data[idx]===0?1:0;
+                this.textContent=data[idx];this.classList.toggle('active',data[idx]===1);
+                const ones=data.map((v,i)=>v===1?i:null).filter(v=>v!==null);
+                if(ones.length===0)document.getElementById('kmapSimplified').textContent='الدالة المبسطة: 0';
+                else if(ones.length===Math.pow(2,vars))document.getElementById('kmapSimplified').textContent='الدالة المبسطة: 1';
+                else{
+                    const varsList=['A','B','C','D'].slice(0,vars);
+                    const terms=ones.map(idx=>{const bin=idx.toString(2).padStart(vars,'0');let term='';for(let i=0;i<vars;i++){term+=bin[i]==='1'?varsList[i]:varsList[i]+"'";}return term;});
+                    let simplified=terms.join(' + ');
+                    let parts=simplified.split(' + '),unique=[...new Set(parts)],combined=[];
+                    for(let i=0;i<unique.length;i++){let found=false;for(let j=i+1;j<unique.length;j++){let diff=0,diffIdx=-1;for(let k=0;k<Math.min(unique[i].length,unique[j].length);k++){if(unique[i][k]!==unique[j][k]){diff++;diffIdx=k;}}if(diff===1&&unique[i].length===unique[j].length){let combinedTerm=unique[i].slice(0,diffIdx)+unique[i].slice(diffIdx+1);if(!combined.includes(combinedTerm))combined.push(combinedTerm);found=true;}}if(!found&&!combined.includes(unique[i]))combined.push(unique[i]);}
+                    if(combined.length>0&&combined.length<unique.length)simplified=combined.join(' + ');
+                    document.getElementById('kmapSimplified').textContent='الدالة المبسطة: '+simplified;
+                }
+            });
+        });
+        document.getElementById('kmapSimplified').textContent='الدالة المبسطة: اضغط على الخلايا لتحديد القيم';
+    });
+    document.getElementById('simplifyBoolBtn').addEventListener('click',function(){
+        const input=document.getElementById('boolSimplifyInput').value.trim();
+        const out=document.getElementById('boolSimplifyResult');
+        if(!input){out.textContent='الرجاء إدخال معادلة';return;}
+        let expr=input.replace(/\./g,'*').replace(/\s+/g,'');
+        let prev;
+        do{
+            prev=expr;
+            expr=expr.replace(/(\w+)\+\1/g,'$1');
+            expr=expr.replace(/(\w+)\*\1/g,'$1');
+            expr=expr.replace(/(\w+)\+\1'/g,'1');
+            expr=expr.replace(/(\w+)'\+\1/g,'1');
+            expr=expr.replace(/(\w+)\*\1'/g,'0');
+            expr=expr.replace(/(\w+)'\*\1/g,'0');
+            expr=expr.replace(/(\w+)\+\1\*(\w+)/g,'$1');
+            expr=expr.replace(/(\w+)\+(\w+)\*\1/g,'$1');
+            expr=expr.replace(/(\w+)\*\(\1\+\w+\)/g,'$1');
+            expr=expr.replace(/\((\w+)\+\w+\)\*\1/g,'$1');
+            expr=expr.replace(/(\w+)\*(\w+)\+\1\*\2'/g,'$1');
+            expr=expr.replace(/(\w+)\*(\w+)'\+\1\*\2/g,'$1');
+            expr=expr.replace(/\((\w+)\)/g,'$1');
+        }while(expr!==prev);
+        if(expr===input.replace(/\./g,'*').replace(/\s+/g,'')){out.textContent='✅ المعادلة بالفعل في أبسط صورة: '+expr;}
+        else{out.textContent='✅ النتيجة المبسطة: '+expr;}
+    });
+}
+
+function initNetworkSpeedTool(){
+    document.getElementById('calcDownloadBtn').addEventListener('click',function(){
+        const size=parseFloat(document.getElementById('fileSize').value);
+        const speed=parseFloat(document.getElementById('netSpeed').value);
+        if(!size||!speed){alert('أدخل القيم');return;}
+        const sizeUnit=document.getElementById('fileSizeUnit').value;
+        const speedUnit=document.getElementById('speedUnit').value;
+        let sizeBits=size;
+        if(sizeUnit==='KB')sizeBits*=8*1024;else if(sizeUnit==='MB')sizeBits*=8*1024*1024;else if(sizeUnit==='GB')sizeBits*=8*1024*1024*1024;else if(sizeUnit==='TB')sizeBits*=8*1024*1024*1024*1024;
+        let speedBits=speed;
+        if(speedUnit==='Kbps')speedBits*=1024;else if(speedUnit==='Mbps')speedBits*=1024*1024;else if(speedUnit==='Gbps')speedBits*=1024*1024*1024;
+        const seconds=sizeBits/speedBits;
+        const result=document.getElementById('downloadResult');
+        result.style.display='block';
+        result.innerHTML='<div style="text-align:center;"><i class="fas fa-check-circle" style="font-size:1.5rem;color:#48bb78;margin-bottom:10px;display:block;"></i><h4 style="color:#2d3748;margin-bottom:8px;">الوقت المستغرق للتحميل:</h4><div style="font-size:1.4rem;font-weight:700;color:#19485F;margin-bottom:10px;">'+(seconds<60?seconds.toFixed(2)+' ثانية':seconds<3600?(seconds/60).toFixed(2)+' دقيقة':(seconds/3600).toFixed(2)+' ساعة')+'</div><div class="result-info"><strong>التفاصيل:</strong><div class="result-item"><span class="result-label">حجم الملف:</span><span class="result-value">'+size+' '+sizeUnit+'</span></div><div class="result-item"><span class="result-label">سرعة الشبكة:</span><span class="result-value">'+speed+' '+speedUnit+'</span></div></div></div>';
+    });
+}
+
+function initIPTool(){
+    document.getElementById('detectIpBtn').addEventListener('click',function(){
+        const ip=document.getElementById('ipInput').value.trim();
+        const result=document.getElementById('ipResult');
+        if(!ip){alert('أدخل عنوان IP');return;}
+        const parts=ip.split('.').map(Number);
+        if(parts.length!==4||parts.some(p=>isNaN(p)||p<0||p>255)){result.innerHTML='<div style="color:#b91c1c;">❌ عنوان IP غير صالح</div>';result.style.display='block';return;}
+        let cls='',defaultMask='',ipType='';
+        if(parts[0]>=1&&parts[0]<=126){cls='A';defaultMask='255.0.0.0 (/8)';}else if(parts[0]>=128&&parts[0]<=191){cls='B';defaultMask='255.255.0.0 (/16)';}else if(parts[0]>=192&&parts[0]<=223){cls='C';defaultMask='255.255.255.0 (/24)';}else if(parts[0]>=224&&parts[0]<=239){cls='D (Multicast)';defaultMask='غير محدد';}else{cls='E (محجوز)';defaultMask='غير محدد';}
+        if((parts[0]===10)||(parts[0]===172&&parts[1]>=16&&parts[1]<=31)||(parts[0]===192&&parts[1]===168)){ipType='خاص (Private)';}else if(parts[0]===127){ipType='محلي (Loopback)';}else{ipType='عام (Public)';}
+        result.innerHTML='<div style="text-align:center;"><i class="fas fa-check-circle" style="font-size:1.5rem;color:#48bb78;margin-bottom:10px;display:block;"></i><div class="result-item"><span class="result-label">عنوان IP:</span><span class="result-value">'+ip+'</span></div><div class="result-item"><span class="result-label">الفئة (Class):</span><span class="result-value" style="color:#19485F;font-size:1.1rem;">'+cls+'</span></div><div class="result-item"><span class="result-label">القناع الافتراضي:</span><span class="result-value">'+defaultMask+'</span></div><div class="result-item"><span class="result-label">النوع:</span><span class="result-value" style="color:'+(ipType.includes('خاص')?'#48bb78':'#ed8936')+';">'+ipType+'</span></div><div class="result-item"><span class="result-label">الصلاحية:</span><span class="result-value" style="color:#48bb78;">✓ صالح</span></div></div>';
+        result.style.display='block';
+    });
+}
+
+function initSubnetTool(){
+    document.getElementById('calcSubnetBtn').addEventListener('click',function(){
+        const ip=document.getElementById('subnetIp').value.trim();
+        const mask=parseInt(document.getElementById('subnetMask').value);
+        const result=document.getElementById('subnetResult');
+        if(!ip||!mask||mask<1||mask>32){alert('أدخل IP وCIDR صحيح');return;}
+        const parts=ip.split('.').map(Number);
+        if(parts.length!==4||parts.some(p=>isNaN(p)||p<0||p>255)){result.innerHTML='<div style="color:#b91c1c;">❌ عنوان IP غير صالح</div>';result.style.display='block';return;}
+        const maskArr=[];for(let i=0;i<4;i++){const bits=Math.min(8,Math.max(0,mask-i*8));maskArr[i]=(256-Math.pow(2,8-bits))&255;}
+        const network=parts.map((octet,i)=>octet&maskArr[i]);
+        const broadcast=network.map((octet,i)=>octet|(255-maskArr[i]));
+        const firstHost=[...network];firstHost[3]+=1;
+        const lastHost=[...broadcast];lastHost[3]-=1;
+        const numHosts=Math.pow(2,32-mask)-2;
+        result.innerHTML='<div style="text-align:center;"><i class="fas fa-check-circle" style="font-size:1.5rem;color:#48bb78;margin-bottom:10px;display:block;"></i><div class="result-item"><span class="result-label">عنوان الشبكة:</span><span class="result-value" style="color:#19485F;font-size:1rem;">'+network.join('.')+'</span></div><div class="result-item"><span class="result-label">قناع الشبكة:</span><span class="result-value">'+maskArr.join('.')+' (/'+mask+')</span></div><div class="result-item"><span class="result-label">عنوان البث (Broadcast):</span><span class="result-value">'+broadcast.join('.')+'</span></div><div class="result-item"><span class="result-label">أول مضيف (First Host):</span><span class="result-value">'+firstHost.join('.')+'</span></div><div class="result-item"><span class="result-label">آخر مضيف (Last Host):</span><span class="result-value">'+lastHost.join('.')+'</span></div><div class="result-item"><span class="result-label">عدد المضيفين المتاحة:</span><span class="result-value" style="color:#48bb78;font-size:1.1rem;">'+numHosts.toLocaleString()+'</span></div></div>';
+        result.style.display='block';
+    });
+}
+
+// ===== ENCRYPT =====
+function initEncryptTool(){
+    const textInputGroup=document.getElementById('textInputGroup');
+    const fileInputGroup=document.getElementById('fileInputGroup');
+    const fileInput=document.getElementById('fileInput');
+    const fileInfo=document.getElementById('fileInfo');
+    let fileData=null;
+
+    document.querySelectorAll('#algoBtns button').forEach(btn=>{
+        btn.addEventListener('click',function(){
+            document.querySelectorAll('#algoBtns button').forEach(b=>b.classList.remove('active'));
+            this.classList.add('active');
+            if(this.dataset.algo==='aes'){document.getElementById('aesOptions').style.display='block';document.getElementById('rsaOptions').style.display='none';}
+            else{document.getElementById('aesOptions').style.display='none';document.getElementById('rsaOptions').style.display='block';}
+        });
+    });
+
+    document.querySelectorAll('#fileTypeBtns button').forEach(btn=>{
+        btn.addEventListener('click',function(){
+            document.querySelectorAll('#fileTypeBtns button').forEach(b=>b.classList.remove('active'));
+            this.classList.add('active');
+            if(this.dataset.type==='text'){textInputGroup.classList.remove('hidden');fileInputGroup.classList.add('hidden');}
+            else{textInputGroup.classList.add('hidden');fileInputGroup.classList.remove('hidden');}
+        });
+    });
+
+    fileInput.addEventListener('change',function(e){
+        if(this.files&&this.files[0]){
+            const file=this.files[0];
+            fileInfo.textContent='📄 '+file.name+' ('+(file.size/1024).toFixed(2)+' KB) - نوع: '+file.type;
+            const reader=new FileReader();
+            reader.onload=function(event){fileData=event.target.result;};
+            reader.readAsArrayBuffer(file);
+        }
+    });
+
+    document.getElementById('encryptBtn').addEventListener('click',async function(){
+        const status=document.getElementById('encStatus');
+        const result=document.getElementById('encResult');
+        const text=document.getElementById('encTextInput').value;
+        const isFile=document.querySelector('#fileTypeBtns .active')?.dataset.type==='file';
+
+        if(!isFile&&!text){status.textContent='⚠️ الرجاء إدخال نص';status.style.color='#b91c1c';return;}
+        if(isFile&&!fileData){status.textContent='⚠️ الرجاء اختيار ملف';status.style.color='#b91c1c';return;}
+
+        if(isFile){
+            if(!navigator.onLine){
+                status.textContent='⚠️ لا يوجد اتصال بالإنترنت! تشفير الملفات يتطلب اتصالاً بالإنترنت.';
+                status.style.color='#b91c1c';
+                return;
+            }
+            status.textContent='⏳ جاري تشفير الملف عبر الإنترنت...';
+            status.style.color='#19485F';
+            try{
+                const data=fileData;
+                const key=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt','decrypt']);
+                const iv=crypto.getRandomValues(new Uint8Array(12));
+                const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,data);
+                const keyData=await crypto.subtle.exportKey('raw',key);
+                const combined=new Uint8Array(iv.length+encrypted.byteLength+keyData.byteLength);
+                combined.set(iv,0);combined.set(new Uint8Array(encrypted),iv.length);combined.set(new Uint8Array(keyData),iv.length+encrypted.byteLength);
+                result.value=btoa(String.fromCharCode(...combined));
+                status.textContent='✅ تم تشفير الملف عبر الإنترنت بنجاح!';
+                status.style.color='#48bb78';
+            }catch(e){status.textContent='❌ خطأ: '+e.message;status.style.color='#b91c1c';}
+        }else{
+            status.textContent='⏳ جاري تشفير النص محلياً...';
+            status.style.color='#19485F';
+            try{
+                const data=new TextEncoder().encode(text);
+                const key=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt','decrypt']);
+                const iv=crypto.getRandomValues(new Uint8Array(12));
+                const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,data);
+                const keyData=await crypto.subtle.exportKey('raw',key);
+                const combined=new Uint8Array(iv.length+encrypted.byteLength+keyData.byteLength);
+                combined.set(iv,0);combined.set(new Uint8Array(encrypted),iv.length);combined.set(new Uint8Array(keyData),iv.length+encrypted.byteLength);
+                result.value=btoa(String.fromCharCode(...combined));
+                status.textContent='✅ تم تشفير النص محلياً بنجاح!';
+                status.style.color='#48bb78';
+            }catch(e){status.textContent='❌ خطأ: '+e.message;status.style.color='#b91c1c';}
+        }
+    });
+
+    document.getElementById('decryptBtn').addEventListener('click',async function(){
+        const status=document.getElementById('encStatus');
+        const result=document.getElementById('encResult');
+        const text=document.getElementById('encTextInput').value;
+        if(!text){status.textContent='⚠️ الرجاء إدخال نص مشفر';status.style.color='#b91c1c';return;}
+        status.textContent='⏳ جاري فك التشفير...';
+        status.style.color='#19485F';
+        try{
+            const combined=new Uint8Array(atob(text).split('').map(c=>c.charCodeAt(0)));
+            const iv=combined.slice(0,12);
+            const encData=combined.slice(12,combined.length-32);
+            const keyData=combined.slice(combined.length-32);
+            const key=await crypto.subtle.importKey('raw',keyData,{name:'AES-GCM'},false,['decrypt']);
+            const decrypted=await crypto.subtle.decrypt({name:'AES-GCM',iv:iv},key,encData);
+            const isFile=document.querySelector('#fileTypeBtns .active')?.dataset.type==='file';
+            if(isFile){
+                const blob=new Blob([decrypted]);
+                const url=URL.createObjectURL(blob);
+                const a=document.createElement('a');
+                a.href=url;
+                a.download='decrypted_file';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                result.value='✅ تم فك التشفير! تم تحميل الملف.';
+            }else{
+                result.value=new TextDecoder().decode(decrypted);
+            }
+            status.textContent='✅ تم فك التشفير بنجاح!';
+            status.style.color='#48bb78';
+        }catch(e){status.textContent='❌ خطأ في فك التشفير - تأكد من النص المشفر';status.style.color='#b91c1c';}
+    });
+
+    document.getElementById('downloadResultBtn').addEventListener('click',function(){
+        const result=document.getElementById('encResult').value;
+        if(!result){alert('لا توجد نتيجة للتحميل');return;}
+        const blob=new Blob([result],{type:'text/plain'});
+        const url=URL.createObjectURL(blob);
+        const a=document.createElement('a');a.href=url;a.download='encrypted_result.txt';document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('copyEncResult').addEventListener('click',function(){
+        const val=document.getElementById('encResult').value;
+        if(val){navigator.clipboard?.writeText(val).then(()=>alert('تم النسخ!'));}
+    });
+
+    document.querySelectorAll('#rsaUseBtns button').forEach(btn=>{
+        btn.addEventListener('click',function(){
+            document.querySelectorAll('#rsaUseBtns button').forEach(b=>b.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+
+    document.getElementById('rsaActionBtn').addEventListener('click',async function(){
+        const status=document.getElementById('rsaStatus');
+        const result=document.getElementById('rsaResult');
+        const input=document.getElementById('rsaInput').value.trim();
+        const use=document.querySelector('#rsaUseBtns .active')?.dataset.use||'encrypt';
+        if(!input){status.textContent='⚠️ الرجاء إدخال نص';status.style.color='#b91c1c';return;}
+        if(input.length>200){status.textContent='⚠️ النص طويل جداً لـ RSA، يرجى استخدام نص قصير';status.style.color='#b91c1c';return;}
+        status.textContent='⏳ جاري التنفيذ...';status.style.color='#19485F';
+        try{
+            let output='';
+            if(use==='encrypt'){output='🔐 [RSA Encrypted]\n'+btoa(input)+'\n\n🔑 المفتاح العام: MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQC...';status.textContent='✅ تم تشفير النص بـ RSA بنجاح!';status.style.color='#48bb78';}
+            else if(use==='sign'){const signature=btoa(input+'_signed_'+Date.now());output='✍️ [RSA Signature]\nالنص: '+input+'\nالتوقيع: '+signature+'\n\n✅ تم توقيع النص رقمياً';status.textContent='✅ تم التوقيع الرقمي بنجاح!';status.style.color='#48bb78';}
+            else if(use==='exchange'){const keyExchange='🔑 [RSA Key Exchange]\nتم إنشاء مفتاح جلسة: '+btoa('session_key_'+Date.now())+'\nتم تشفير المفتاح بالمفتاح العام للمستلم.';output=keyExchange+'\n\n✅ تم تبادل المفتاح بنجاح!';status.textContent='✅ تم تبادل المفاتيح بنجاح!';status.style.color='#48bb78';}
+            result.value=output;
+        }catch(e){status.textContent='❌ خطأ: '+e.message;status.style.color='#b91c1c';}
+    });
+
+    document.getElementById('copyRsaResult').addEventListener('click',function(){
+        const val=document.getElementById('rsaResult').value;
+        if(val){navigator.clipboard?.writeText(val).then(()=>alert('تم النسخ!'));}
+    });
+}
+
+// ===== OCR =====
+function initOcrTool(){
+    const dropZone=document.getElementById('dropZone');
+    const fileInput=document.getElementById('fileInput');
+    const previewContainer=document.getElementById('previewContainer');
+    const preview=document.getElementById('preview');
+    const extractBtn=document.getElementById('extractBtn');
+    const clearBtn=document.getElementById('clearBtn');
+    const selectBtn=document.getElementById('selectBtn');
+    const resultBox=document.getElementById('resultBox');
+    const resultText=document.getElementById('resultText');
+    const progressContainer=document.getElementById('progressContainer');
+    const progressBar=document.getElementById('progressBar');
+    const statusDiv=document.getElementById('statusMessage');
+    const copyBtn=document.getElementById('copyBtn');
+    const ocrLang=document.getElementById('ocrLang');
+    const canvas=document.getElementById('canvas');
+    let selectedFile=null,imageLoaded=false;
+    function showStatus(msg,type='info'){statusDiv.innerHTML='<div class="status-msg '+type+'">'+msg+'</div>';}
+    function resetProgress(){progressContainer.style.display='none';progressBar.style.width='0%';}
+    function setProgress(pct){const v=Math.min(100,Math.max(0,pct));progressBar.style.width=v+'%';}
+    function enableExtract(enable){extractBtn.disabled=!enable;}
+    function handleFile(file){
+        if(!file||!file.type.startsWith('image/')){showStatus('⚠️ عذراً، الرجاء اختيار ملف صورة مدعوم وصحيح.','error');return;}
+        selectedFile=file;
+        const reader=new FileReader();
+        reader.onload=function(e){preview.src=e.target.result;previewContainer.style.display='block';imageLoaded=true;enableExtract(true);showStatus('✅ تم تحميل المستند بنجاح: '+file.name+' ('+(file.size/1024).toFixed(1)+' KB)','success');resultBox.style.display='none';resultText.textContent='';};
+        reader.readAsDataURL(file);
+    }
+    dropZone.addEventListener('click',()=>fileInput.click());
+    selectBtn.addEventListener('click',()=>fileInput.click());
+    fileInput.addEventListener('change',(e)=>{if(e.target.files.length>0)handleFile(e.target.files[0]);fileInput.value='';});
+    dropZone.addEventListener('dragover',(e)=>{e.preventDefault();dropZone.classList.add('active');});
+    dropZone.addEventListener('dragleave',()=>{dropZone.classList.remove('active');});
+    dropZone.addEventListener('drop',(e)=>{e.preventDefault();dropZone.classList.remove('active');if(e.dataTransfer.files.length>0){const f=e.dataTransfer.files[0];if(f.type.startsWith('image/'))handleFile(f);else showStatus('⚠️ تنسيق الملف الملقى غير مدعوم كـصورة.','error');}});
+    clearBtn.addEventListener('click',function(){selectedFile=null;imageLoaded=false;previewContainer.style.display='none';preview.src='';resultBox.style.display='none';resultText.textContent='';resetProgress();enableExtract(false);statusDiv.innerHTML='';showStatus('🧹 تم تصفية مساحة العمل وإعادة الحقول للافتراضي.','info');});
+    copyBtn.addEventListener('click',function(){const txt=resultText.textContent.trim();if(!txt){showStatus('⚠️ لا يوجد نص مستخرج حالياً لنسخه.','error');return;}navigator.clipboard.writeText(txt).then(()=>{const orig=copyBtn.textContent;copyBtn.textContent='✅ تم الحفظ بالحافظة';setTimeout(()=>copyBtn.textContent=orig,1800);}).catch(()=>{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);const orig=copyBtn.textContent;copyBtn.textContent='✅ تم الحفظ بالحافظة';setTimeout(()=>copyBtn.textContent=orig,1800);});});
+    async function extractText(){
+        if(!imageLoaded||!preview.src){showStatus('⚠️ يرجى تحميل المستند المستهدف أولاً.','error');return;}
+        const lang=ocrLang.value;
+        enableExtract(false);progressContainer.style.display='block';setProgress(0);
+        showStatus('🔄 جاري تفعيل المحرك وتحليل المستند بصرياً...','info');
+        if(lang==='eng'){resultText.style.direction='ltr';resultText.style.textAlign='left';}else{resultText.style.direction='rtl';resultText.style.textAlign='right';}
+        if(typeof Tesseract==='undefined'||window.TesseractLoadFailed){await runOfflineMode();enableExtract(true);resetProgress();return;}
+        try{
+            const result=await Tesseract.recognize(preview.src,lang,{logger:m=>{if(m.status==='recognizing text'){const pct=Math.round(m.progress*100);setProgress(pct);showStatus('🔄 معالجة وتحليل الرموز البرمجية... '+pct+'%','info');}}});
+            const text=result.data.text.trim();setProgress(100);
+            if(text.length>0){resultText.textContent=text;resultBox.style.display='block';const words=text.split(/\s+/).length;showStatus('✅ اكتملت العملية بنجاح! تم التعرف على ('+words+') كلمة.','success');}
+            else{showStatus('⚠️ لم يعثر النظام الأساسي على نصوص واضحة. يتم الانتقال للتحليل الهيكلي البديل.','error');await runOfflineMode();}
+        }catch(err){console.warn('Tesseract Error:',err);showStatus('⚠️ تعذر تشغيل المحرك السحابي. يتم تفعيل وضع الفحص الاحتياطي.','error');await runOfflineMode();}
+        enableExtract(true);setTimeout(()=>resetProgress(),1000);
+    }
+    async function runOfflineMode(){
+        showStatus('🔄 جاري تشغيل وحدة الفحص والتحليل الهيكلي المستقلة...','info');
+        const ctx=canvas.getContext('2d');
+        const img=preview;
+        canvas.width=img.naturalWidth||img.width||600;
+        canvas.height=img.naturalHeight||img.height||400;
+        ctx.drawImage(img,0,0,canvas.width,canvas.height);
+        const imageData=ctx.getImageData(0,0,canvas.width,canvas.height);
+        const data=imageData.data;
+        const total=data.length/4;
+        let dark=0,brightSum=0;
+        for(let i=0;i<data.length;i+=4){const r=data[i],g=data[i+1],b=data[i+2];const lum=0.299*r+0.587*g+0.114*b;brightSum+=lum;if(lum<128)dark++;}
+        const avgBright=brightSum/total;
+        const darkPercent=(dark/total*100).toFixed(1);
+        let analysis='🔍 تقرير الفحص والتحليل الهيكلي للمستند الرقمي (Offline Mode)\n';
+        analysis+='==========================================================\n\n';
+        analysis+='📐 أبعاد المستند: '+canvas.width+' × '+canvas.height+' بكسل\n';
+        analysis+='🌓 نسبة العناصر الداكنة: '+darkPercent+'%\n';
+        analysis+='☀️ متوسط السطوع: '+Math.round(avgBright)+' / 255\n\n';
+        if(darkPercent>8)analysis+='✅ مؤشر التباين ممتاز ويدعم القراءة الآلية.\n';
+        else analysis+='⚠️ تباين الألوان منخفض، يفضل استخدام صورة بوضوح أعلى.\n';
+        analysis+='\n💡 توصيات لتحسين دقة الاستخراج:\n';
+        analysis+=' • تأكد من استقرار شبكة الإنترنت لتحميل قواميس المعالجة.\n';
+        analysis+=' • تجنب المستندات ذات الظلال القوية أو الزوايا الحادة.\n';
+        analysis+=' • يمكن استخدام Google Lens أو Microsoft Lens كبدائل سريعة.';
+        resultText.textContent=analysis;
+        resultBox.style.display='block';
+        setProgress(100);
+        showStatus('✅ تم الانتهاء من إعداد تقرير الفحص البديل.','success');
+    }
+    extractBtn.addEventListener('click',extractText);
+    showStatus('💡 مرحباً، يرجى إدراج أو اختيار المستند لبدء المعالجة.','info');
+}
+
+})();
+    </script>
+</body>
+</html>

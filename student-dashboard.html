@@ -1,0 +1,2498 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم الطالب - نظام إدارة شؤون الطلاب</title>
+
+    <!-- روابط التصميم -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/all.min.css">
+    <style>
+        /* ============================================
+           🎨 1. المتغيرات - ألوان فاتحة وناعمة
+           ============================================ */
+        :root {
+            /* الألوان الأساسية - فاتحة وناعمة */
+            --primary-light: #4A6FA5;
+            --primary-soft: #6B8FC4;
+            --primary-gold: #E8C84A;
+            --gold-soft: #F5E6A3;
+            --gold-light: #FAF0D8;
+            /* درجات الأزرق الفاتح */
+            --blue-50: #F0F4F8;
+            --blue-100: #E8EEF5;
+            --blue-200: #D5DEE7;
+            --blue-300: #B5C8D9;
+            /* درجات الرمادي */
+            --gray-50: #F8FAFC;
+            --gray-100: #F1F5F9;
+            --gray-200: #E2E8F0;
+            --gray-300: #CBD5E1;
+            --gray-400: #94A3B8;
+            --gray-500: #64748B;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            /* ألوان الحالات */
+            --success: #2D7D5A;
+            --success-light: #E3F5EC;
+            --danger: #B33A3A;
+            --danger-light: #FDE8E8;
+            --warning: #8A6D2B;
+            --warning-light: #FEF6E0;
+            /* خلفيات */
+            --bg-page: #F0F4F8;
+            --bg-white: #FFFFFF;
+            --bg-soft: #F7FAFD;
+            --bg-card: rgba(255, 255, 255, 0.95);
+            --border: #E2E8F0;
+            /* الظلال - خفيفة */
+            --shadow-sm: 0 2px 12px rgba(74, 111, 165, 0.06);
+            --shadow: 0 4px 20px rgba(74, 111, 165, 0.08);
+            --shadow-md: 0 8px 32px rgba(74, 111, 165, 0.10);
+            --shadow-lg: 0 12px 48px rgba(74, 111, 165, 0.12);
+            /* الزوايا المدورة */
+            --radius-sm: 8px;
+            --radius: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --radius-2xl: 24px;
+            --radius-full: 40px;
+            /* الانتقالات */
+            --transition: all 0.25s ease;
+            --transition-slow: all 0.4s ease;
+        }
+
+        /* ============================================
+           📦 2. إعادة تعيين واستايلات عامة
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #F0F4F8 0%, #E8EEF5 100%);
+            font-family: 'Segoe UI', 'Tahoma', 'Cairo', 'Poppins', sans-serif;
+            color: var(--gray-700);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+            /* خلفية مزخرفة ناعمة */
+            body::before {
+                content: '';
+                position: fixed;
+                top: -30%;
+                right: -20%;
+                width: 60%;
+                height: 80%;
+                background: radial-gradient(ellipse, rgba(232, 200, 74, 0.06) 0%, transparent 70%);
+                z-index: 0;
+                pointer-events: none;
+                border-radius: 50%;
+            }
+
+            body::after {
+                content: '';
+                position: fixed;
+                bottom: -30%;
+                left: -20%;
+                width: 60%;
+                height: 80%;
+                background: radial-gradient(ellipse, rgba(74, 111, 165, 0.04) 0%, transparent 70%);
+                z-index: 0;
+                pointer-events: none;
+                border-radius: 50%;
+            }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ========== الرأس الرئيسي ========== */
+        .main-header {
+            background: var(--bg-white);
+            padding: 12px 25px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(74, 111, 165, 0.06);
+            backdrop-filter: blur(10px);
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+            .logo-area img {
+                width: 48px;
+                height: 48px;
+                object-fit: cover;
+                border-radius: var(--radius);
+                background: var(--bg-soft);
+                padding: 6px;
+                border: 1px solid rgba(74, 111, 165, 0.06);
+            }
+
+        .logo-text h2 {
+            color: var(--gray-700);
+            font-size: 1.3rem;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .logo-text span {
+            color: var(--primary-gold);
+            font-weight: 800;
+        }
+
+        .logo-text .sub-text {
+            color: var(--gray-500);
+            font-size: 0.7rem;
+            font-weight: 500;
+            display: block;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .menu-toggle-btn {
+            background: rgba(232, 200, 74, 0.10);
+            border: 1px solid rgba(232, 200, 74, 0.15);
+            cursor: pointer;
+            padding: 10px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+            .menu-toggle-btn:hover {
+                background: var(--primary-gold);
+                border-color: var(--primary-gold);
+            }
+
+                .menu-toggle-btn:hover span {
+                    background: var(--gray-700);
+                }
+
+            .menu-toggle-btn span {
+                width: 22px;
+                height: 2px;
+                background: var(--primary-gold);
+                border-radius: 2px;
+                transition: var(--transition);
+            }
+
+        /* زر تسجيل الخروج */
+        .logout-btn {
+            background: rgba(232, 200, 74, 0.10);
+            border: 1px solid rgba(232, 200, 74, 0.15);
+            color: var(--primary-gold);
+            cursor: pointer;
+            padding: 10px 18px;
+            border-radius: var(--radius);
+            font-size: 14px;
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+            .logout-btn:hover {
+                background: var(--primary-gold);
+                color: var(--gray-700);
+                transform: translateY(-1px);
+            }
+
+            .logout-btn i {
+                font-size: 14px;
+            }
+
+        /* ========== بطاقة معلومات الطالب ========== */
+        .student-info-card {
+            background: var(--bg-white);
+            padding: 20px 25px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(74, 111, 165, 0.04);
+            transition: var(--transition);
+            flex-wrap: wrap;
+        }
+
+            .student-info-card:hover {
+                box-shadow: var(--shadow);
+                transform: translateY(-2px);
+            }
+
+        .student-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary-soft));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--primary-gold);
+            flex-shrink: 0;
+        }
+
+            .student-avatar i {
+                font-size: 3rem;
+                color: white;
+            }
+
+        .student-details h3 {
+            color: var(--gray-700);
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .student-details p {
+            color: var(--gray-500);
+            font-size: 0.9rem;
+        }
+
+        .loading-text {
+            color: var(--gray-400);
+        }
+
+        /* ========== المسار الأكاديمي ========== */
+        .academic-path {
+            background: transparent;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+
+        .academic-path-container {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            padding: 12px 20px;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(74, 111, 165, 0.04);
+            transition: var(--transition);
+        }
+
+            .academic-path-container:hover {
+                box-shadow: var(--shadow);
+                transform: translateY(-1px);
+            }
+
+        .academic-path-item {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 8px 12px;
+            background: transparent;
+            border-radius: var(--radius-full);
+            transition: var(--transition);
+            border-right: 1px solid var(--border);
+            min-width: 120px;
+        }
+
+            .academic-path-item:last-child {
+                border-right: none;
+            }
+
+            .academic-path-item:hover {
+                background: rgba(232, 200, 74, 0.06);
+            }
+
+        .academic-path-icon {
+            font-size: 18px;
+            color: var(--primary-gold);
+            margin-bottom: 0;
+            display: inline-block;
+        }
+
+        .academic-path-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--gray-500);
+            margin-bottom: 0;
+            display: inline-block;
+        }
+
+        .academic-path-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray-700);
+            display: inline-block;
+        }
+
+        .academic-path-loading {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            text-align: center;
+            color: var(--primary-gold);
+            box-shadow: var(--shadow-sm);
+            font-size: 13px;
+            border: 1px solid rgba(74, 111, 165, 0.04);
+        }
+
+        @media (max-width: 768px) {
+            .academic-path-container {
+                flex-direction: column;
+                padding: 12px;
+                gap: 8px;
+            }
+
+            .academic-path-item {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+                justify-content: flex-start;
+                padding: 8px 0;
+            }
+
+                .academic-path-item:last-child {
+                    border-bottom: none;
+                }
+        }
+
+        /* ========== منطقة المحتوى الرئيسية ========== */
+        .main-content-area {
+            min-height: 400px;
+        }
+
+        .welcome-message {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 20px;
+            background: var(--bg-white);
+            border-radius: var(--radius-xl);
+            border: 1px solid rgba(74, 111, 165, 0.04);
+            box-shadow: var(--shadow-sm);
+        }
+
+            .welcome-message i {
+                font-size: 80px;
+                color: var(--primary-gold);
+                margin-bottom: 20px;
+            }
+
+            .welcome-message h3 {
+                color: var(--gray-700);
+                margin-bottom: 10px;
+                font-size: 1.5rem;
+            }
+
+            .welcome-message p {
+                color: var(--gray-500);
+            }
+
+        .dynamic-content {
+            display: none;
+        }
+
+        /* ========== كروت البيانات ========== */
+        .data-card {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            margin-bottom: 20px;
+            transition: var(--transition);
+            border: 1px solid rgba(74, 111, 165, 0.04);
+        }
+
+            .data-card:hover {
+                box-shadow: var(--shadow);
+                transform: translateY(-2px);
+            }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--primary-light), var(--primary-soft));
+            padding: 12px 20px;
+            border-bottom: 2px solid var(--primary-gold);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+            .card-header h3 {
+                color: white;
+                margin: 0;
+                font-size: 0.95rem;
+                font-weight: 600;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+                .card-header h3 i {
+                    color: var(--primary-gold);
+                    font-size: 1.1rem;
+                }
+
+        .card-body {
+            padding: 15px;
+        }
+
+        /* ========== الجداول ========== */
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .two-col-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+            .two-col-table td {
+                padding: 10px 15px;
+                border-bottom: 1px solid var(--border);
+                vertical-align: middle;
+            }
+
+                .two-col-table td:first-child {
+                    width: 30%;
+                    font-weight: 600;
+                    color: var(--gray-600);
+                    background: var(--gray-50);
+                    border-left: 2px solid var(--primary-gold);
+                }
+
+                .two-col-table td:last-child {
+                    width: 70%;
+                    color: var(--gray-700);
+                    background: var(--bg-white);
+                }
+
+            .two-col-table tr:last-child td {
+                border-bottom: none;
+            }
+
+            .two-col-table tr:hover td {
+                background: var(--gray-50);
+            }
+
+                .two-col-table tr:hover td:last-child {
+                    background: var(--gray-50);
+                }
+
+        /* جدول الدرجات */
+        .grades-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+            .grades-table thead tr {
+                background: linear-gradient(135deg, var(--primary-light), var(--primary-soft)) !important;
+                color: white;
+            }
+
+            .grades-table thead th {
+                padding: 12px;
+                text-align: center;
+                font-weight: 600;
+                font-size: 0.85rem;
+                color: white;
+                border-left: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+                .grades-table thead th:last-child {
+                    border-left: none;
+                }
+
+            .grades-table tbody td {
+                padding: 10px 12px;
+                text-align: center;
+                font-size: 0.85rem;
+                border-bottom: 1px solid var(--border);
+                color: var(--gray-600);
+            }
+
+            .grades-table tbody tr:hover td {
+                background: var(--gray-50);
+            }
+
+            .grades-table tbody tr:last-child td {
+                border-bottom: none;
+            }
+
+        @media (max-width: 768px) {
+            .grades-table thead th,
+            .grades-table tbody td {
+                padding: 8px;
+                font-size: 0.75rem;
+            }
+        }
+
+        /* ========== حالات النجاح والرسوب ========== */
+        .status-pass {
+            background: var(--success-light);
+            color: var(--success);
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-align: center;
+            min-width: 70px;
+        }
+
+        .status-fail {
+            background: var(--danger-light);
+            color: var(--danger);
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-align: center;
+            min-width: 70px;
+        }
+
+        /* ========== رسائل فارغة ========== */
+        .empty-msg {
+            text-align: center;
+            padding: 40px;
+            color: var(--gray-500);
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            font-size: 0.85rem;
+            border: 1px solid rgba(74, 111, 165, 0.04);
+        }
+
+            .empty-msg i {
+                font-size: 40px;
+                color: var(--gray-300);
+                margin-bottom: 12px;
+            }
+
+        /* ========== القائمة الجانبية ========== */
+        .sidebar-menu {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: auto;
+            min-width: 280px;
+            max-width: 350px;
+            height: 100vh;
+            background: var(--bg-white);
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-y: auto;
+            direction: rtl;
+            border-left: 1px solid rgba(74, 111, 165, 0.04);
+        }
+
+            .sidebar-menu.open {
+                right: 0;
+            }
+
+        .sidebar-header {
+            background: linear-gradient(135deg, var(--primary-light), var(--primary-soft));
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+            border-bottom: 3px solid var(--primary-gold);
+        }
+
+            .sidebar-header h3 {
+                color: white;
+                margin: 0;
+                font-size: 1.2rem;
+                font-weight: 600;
+            }
+
+            .sidebar-header p {
+                color: var(--gold-light);
+                font-size: 0.75rem;
+                margin-top: 6px;
+            }
+
+        .close-sidebar {
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+            .close-sidebar:hover {
+                background: var(--primary-gold);
+                color: var(--gray-700);
+                transform: rotate(90deg);
+            }
+
+        .main-menu-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .menu-main-item {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .menu-main-title {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 22px;
+            color: var(--gray-700);
+            font-weight: 600;
+            font-size: 0.95rem;
+            background: var(--gray-50);
+            cursor: default;
+        }
+
+            .menu-main-title i {
+                width: 26px;
+                color: var(--primary-gold);
+                font-size: 1.1rem;
+            }
+
+        .menu-sub-items {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            background: var(--bg-white);
+        }
+
+            .menu-sub-items li a {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                padding: 12px 22px 12px 50px;
+                color: var(--gray-600);
+                text-decoration: none;
+                font-size: 0.85rem;
+                transition: var(--transition);
+                cursor: pointer;
+                border-right: 3px solid transparent;
+            }
+
+                .menu-sub-items li a i {
+                    width: 24px;
+                    font-size: 0.85rem;
+                    color: var(--primary-gold);
+                }
+
+                .menu-sub-items li a:hover {
+                    background: var(--gray-50);
+                    border-right-color: var(--primary-gold);
+                    color: var(--gray-700);
+                    padding-right: 26px;
+                }
+
+        /* ========== قائمة الفصول ========== */
+        .semester-sidebar {
+            position: fixed;
+            top: 50%;
+            right: -380px;
+            width: 280px;
+            height: auto;
+            max-height: 480px;
+            background: var(--bg-white);
+            box-shadow: var(--shadow-lg);
+            z-index: 1100;
+            transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            direction: rtl;
+            border-radius: var(--radius-xl) 0 0 var(--radius-xl);
+            transform: translateY(-50%);
+            overflow: hidden;
+            border: 1px solid rgba(74, 111, 165, 0.04);
+            border-left: none;
+        }
+
+            .semester-sidebar.open {
+                right: 320px;
+            }
+
+        .semester-header {
+            background: linear-gradient(135deg, var(--primary-light), var(--primary-soft));
+            padding: 18px 20px;
+            text-align: center;
+            position: relative;
+            border-bottom: 3px solid var(--primary-gold);
+        }
+
+            .semester-header h3 {
+                color: white;
+                margin: 0;
+                font-size: 0.95rem;
+                font-weight: 600;
+            }
+
+                .semester-header h3 i {
+                    color: var(--primary-gold);
+                    margin-left: 6px;
+                }
+
+        .close-semester {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: white;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            font-size: 13px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+            .close-semester:hover {
+                background: var(--primary-gold);
+                color: var(--gray-700);
+                transform: rotate(90deg);
+            }
+
+        .semester-list {
+            list-style: none;
+            padding: 10px;
+            margin: 0;
+            background: var(--bg-white);
+            max-height: 380px;
+            overflow-y: auto;
+        }
+
+            .semester-list li {
+                margin-bottom: 6px;
+            }
+
+                .semester-list li:last-child {
+                    margin-bottom: 0;
+                }
+
+                .semester-list li a {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    padding: 10px 14px;
+                    color: var(--gray-700);
+                    text-decoration: none;
+                    font-weight: 500;
+                    font-size: 0.85rem;
+                    transition: var(--transition);
+                    cursor: pointer;
+                    border-radius: var(--radius);
+                    background: var(--gray-50);
+                    border-right: 2px solid var(--gray-300);
+                }
+
+                    .semester-list li a i {
+                        width: 24px;
+                        font-size: 0.9rem;
+                        color: var(--primary-gold);
+                    }
+
+                    .semester-list li a:hover {
+                        background: var(--primary-light);
+                        color: white;
+                        transform: translateX(-3px);
+                        border-right-color: var(--primary-gold);
+                    }
+
+                        .semester-list li a:hover i {
+                            color: var(--primary-gold);
+                        }
+
+        /* ========== طبقات التغطية ========== */
+        .menu-overlay,
+        .semester-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(4px);
+            z-index: 999;
+            display: none;
+        }
+
+            .menu-overlay.active,
+            .semester-overlay.active {
+                display: block;
+            }
+
+        /* ========== نافذة تغيير كلمة المرور ========== */
+        .change-password-container {
+            max-width: 550px;
+            margin: 30px auto;
+            background: var(--bg-white);
+            padding: 25px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(74, 111, 165, 0.04);
+        }
+
+            .change-password-container h3 {
+                margin: 0 0 20px 0;
+                color: var(--gray-700);
+                font-size: 1.3rem;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+        .form-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+            .form-row label {
+                width: 130px;
+                font-weight: 500;
+                color: var(--gray-600);
+                font-size: 0.85rem;
+            }
+
+            .form-row input {
+                flex: 1;
+                padding: 8px 12px;
+                font-size: 0.85rem;
+                border: 2px solid var(--border);
+                border-radius: var(--radius);
+                transition: var(--transition);
+                background: var(--bg-soft);
+                min-width: 150px;
+            }
+
+                .form-row input:focus {
+                    outline: none;
+                    border-color: var(--primary-gold);
+                    box-shadow: 0 0 0 3px rgba(232, 200, 74, 0.10);
+                    background: var(--bg-white);
+                }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .btn-cancel {
+            flex: 1;
+            padding: 10px;
+            background: var(--gray-200);
+            color: var(--gray-600);
+            border: none;
+            border-radius: var(--radius-full);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+            .btn-cancel:hover {
+                background: var(--gray-300);
+                transform: translateY(-1px);
+            }
+
+        .btn-change {
+            flex: 1;
+            padding: 10px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary-soft));
+            color: white;
+            border: none;
+            border-radius: var(--radius-full);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+            .btn-change:hover:not(:disabled) {
+                background: var(--primary-gold);
+                color: var(--gray-700);
+                transform: translateY(-1px);
+                box-shadow: var(--shadow);
+            }
+
+            .btn-change:disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+            }
+
+        #passwordMessage {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: var(--radius);
+            text-align: center;
+            font-weight: 500;
+            background: var(--success-light);
+            color: var(--success);
+        }
+
+        /* ========== بطاقة المؤشر الدراسي ========== */
+        .study-progress-card {
+            background: linear-gradient(135deg, var(--primary-light), var(--primary-soft));
+            border-radius: var(--radius-lg);
+            padding: 25px 30px;
+            color: white;
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+            .study-progress-card .progress-info {
+                display: flex;
+                align-items: center;
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+
+            .study-progress-card .progress-icon {
+                font-size: 2.5rem;
+                color: var(--primary-gold);
+            }
+
+            .study-progress-card .progress-text {
+                display: flex;
+                flex-direction: column;
+            }
+
+                .study-progress-card .progress-text .status-title {
+                    font-size: 1.1rem;
+                    font-weight: 700;
+                }
+
+                .study-progress-card .progress-text .status-desc {
+                    font-size: 0.85rem;
+                    color: rgba(255, 255, 255, 0.7);
+                }
+
+            .study-progress-card .progress-stats {
+                display: flex;
+                gap: 30px;
+                flex-wrap: wrap;
+            }
+
+                .study-progress-card .progress-stats .stat-item {
+                    text-align: center;
+                }
+
+                    .study-progress-card .progress-stats .stat-item .stat-number {
+                        font-size: 1.5rem;
+                        font-weight: 700;
+                        color: var(--primary-gold);
+                        display: block;
+                    }
+
+                    .study-progress-card .progress-stats .stat-item .stat-label {
+                        font-size: 0.7rem;
+                        color: rgba(255, 255, 255, 0.7);
+                    }
+
+        .progress-bar-container {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+            .progress-bar-container .progress-bar-track {
+                width: 100%;
+                height: 8px;
+                background: rgba(255, 255, 255, 0.15);
+                border-radius: 10px;
+                overflow: hidden;
+            }
+
+                .progress-bar-container .progress-bar-track .progress-bar-fill {
+                    height: 100%;
+                    background: var(--primary-gold);
+                    border-radius: 10px;
+                    transition: width 0.5s ease;
+                    width: 0%;
+                }
+
+            .progress-bar-container .progress-percent {
+                font-size: 0.75rem;
+                color: rgba(255, 255, 255, 0.7);
+                margin-top: 5px;
+                display: block;
+            }
+
+        /* ========== علامات الحالة للمواد ========== */
+        .status-badge {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 600;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .status-excellent {
+            background: #D1FAE5;
+            color: #059669;
+        }
+
+        .status-very-good {
+            background: #DBEAFE;
+            color: #2563EB;
+        }
+
+        .status-good {
+            background: #FEF3C7;
+            color: #D97706;
+        }
+
+        .status-pass {
+            background: #E0E7FF;
+            color: #4F46E5;
+        }
+
+        .status-fail {
+            background: #FEE2E2;
+            color: #DC2626;
+        }
+
+        /* ========== شريط التمرير ========== */
+        .sidebar-menu::-webkit-scrollbar,
+        .semester-list::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .sidebar-menu::-webkit-scrollbar-track,
+        .semester-list::-webkit-scrollbar-track {
+            background: var(--border);
+        }
+
+        .sidebar-menu::-webkit-scrollbar-thumb,
+        .semester-list::-webkit-scrollbar-thumb {
+            background: var(--primary-gold);
+            border-radius: 10px;
+        }
+
+        /* ========== استجابة للشاشات الصغيرة ========== */
+        @media (max-width: 992px) {
+            .container {
+                padding: 15px;
+            }
+
+            .main-header {
+                flex-direction: column;
+                gap: 12px;
+                padding: 15px 20px;
+            }
+
+            .user-info {
+                width: 100%;
+                justify-content: flex-start;
+            }
+
+            .logo-area {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .logout-btn {
+                margin-right: auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 12px;
+            }
+
+            .sidebar-menu {
+                min-width: 250px;
+                max-width: 300px;
+            }
+
+            .semester-sidebar {
+                width: 260px;
+                max-height: 420px;
+            }
+
+                .semester-sidebar.open {
+                    right: 250px;
+                }
+
+            .student-info-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .student-avatar {
+                width: 64px;
+                height: 64px;
+            }
+
+                .student-avatar i {
+                    font-size: 2.2rem;
+                }
+
+            .two-col-table td:first-child {
+                width: 40%;
+            }
+
+            .two-col-table td:last-child {
+                width: 60%;
+            }
+
+            .study-progress-card {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+
+                .study-progress-card .progress-info {
+                    justify-content: center;
+                }
+
+                .study-progress-card .progress-stats {
+                    justify-content: center;
+                }
+
+            .form-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+                .form-row label {
+                    width: 100%;
+                }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .welcome-message {
+                padding: 40px 20px;
+            }
+
+                .welcome-message i {
+                    font-size: 50px;
+                }
+
+                .welcome-message h3 {
+                    font-size: 1.2rem;
+                }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 8px;
+            }
+
+            .main-header {
+                padding: 10px 12px;
+            }
+
+            .logo-text h2 {
+                font-size: 1rem;
+            }
+
+            .logo-text .sub-text {
+                font-size: 0.6rem;
+            }
+
+            .logo-area img {
+                width: 36px;
+                height: 36px;
+            }
+
+            .student-details h3 {
+                font-size: 1.1rem;
+            }
+
+            .student-details p {
+                font-size: 0.8rem;
+            }
+
+            .card-header h3 {
+                font-size: 0.85rem;
+            }
+
+            .grades-table thead th,
+            .grades-table tbody td {
+                padding: 6px 4px;
+                font-size: 0.65rem;
+            }
+
+            .two-col-table td {
+                padding: 6px 8px;
+                font-size: 0.75rem;
+            }
+
+            .menu-toggle-btn {
+                padding: 8px 10px;
+            }
+
+                .menu-toggle-btn span {
+                    width: 18px;
+                    height: 2px;
+                }
+
+            .logout-btn {
+                padding: 8px 12px;
+                font-size: 12px;
+            }
+
+            .sidebar-menu {
+                min-width: 220px;
+            }
+
+            .semester-sidebar {
+                width: 220px;
+            }
+
+                .semester-sidebar.open {
+                    right: 220px;
+                }
+        }
+
+        /* ========== دعم الوضع المظلم ========== */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-page: #142026;
+                --bg-white: #1A2A32;
+                --bg-soft: #1E2A38;
+                --gray-50: #1E2A38;
+                --gray-100: #2D3B4A;
+                --gray-200: #3A4A5A;
+                --gray-300: #4A5A6A;
+                --gray-400: #6A7A8A;
+                --gray-500: #8A9AAA;
+                --gray-600: #A8BCCE;
+                --gray-700: #E8EEF5;
+                --border: #2D3B4A;
+                --primary-light: #6B8FC4;
+                --primary-soft: #8AACD4;
+                --primary-gold: #E8C84A;
+                --shadow-sm: 0 2px 12px rgba(0,0,0,0.2);
+                --shadow: 0 4px 20px rgba(0,0,0,0.25);
+                --shadow-md: 0 8px 32px rgba(0,0,0,0.3);
+                --shadow-lg: 0 12px 48px rgba(0,0,0,0.35);
+            }
+
+            body {
+                background: linear-gradient(145deg, #142026 0%, #1A2A32 100%);
+            }
+
+                body::before {
+                    background: radial-gradient(ellipse, rgba(232, 200, 74, 0.04) 0%, transparent 70%);
+                }
+
+                body::after {
+                    background: radial-gradient(ellipse, rgba(107, 143, 196, 0.03) 0%, transparent 70%);
+                }
+
+            .main-header {
+                background: #1A2A32;
+                border-color: rgba(255, 255, 255, 0.04);
+            }
+
+            .student-info-card {
+                background: #1A2A32;
+                border-color: rgba(255, 255, 255, 0.04);
+            }
+
+            .student-details h3 {
+                color: var(--gray-700);
+            }
+
+            .student-details p {
+                color: var(--gray-500);
+            }
+
+            .academic-path-container {
+                background: #1A2A32;
+                border-color: rgba(255, 255, 255, 0.04);
+            }
+
+            .academic-path-value {
+                color: var(--gray-700);
+            }
+
+            .academic-path-label {
+                color: var(--gray-500);
+            }
+
+            .academic-path-item {
+                border-right-color: rgba(255, 255, 255, 0.04);
+            }
+
+            .welcome-message {
+                background: #1A2A32;
+                border-color: rgba(255, 255, 255, 0.04);
+            }
+
+                .welcome-message h3 {
+                    color: var(--gray-700);
+                }
+
+                .welcome-message p {
+                    color: var(--gray-500);
+                }
+
+            .data-card {
+                background: #1A2A32;
+                border-color: rgba(255, 255, 255, 0.04);
+            }
+
+            .two-col-table td:first-child {
+                background: rgba(255, 255, 255, 0.02);
+                color: var(--gray-500);
+                border-left-color: var(--primary-gold);
+            }
+
+            .two-col-table td:last-child {
+                background: #1A2A32;
+                color: var(--gray-600);
+            }
+
+            .two-col-table tr:hover td {
+                background: rgba(255, 255, 255, 0.02);
+            }
+
+                .two-col-table tr:hover td:last-child {
+                    background: rgba(255, 255, 255, 0.02);
+                }
+
+            .grades-table tbody td {
+                color: var(--gray-500);
+            }
+
+            .grades-table tbody tr:hover td {
+                background: rgba(255, 255, 255, 0.02);
+            }
+
+            .sidebar-menu {
+                background: #1A2A32;
+                border-left-color: rgba(255, 255, 255, 0.04);
+            }
+
+            .menu-main-title {
+                background: rgba(255, 255, 255, 0.02);
+                color: var(--gray-700);
+            }
+
+            .menu-sub-items {
+                background: #1A2A32;
+            }
+
+                .menu-sub-items li a {
+                    color: var(--gray-500);
+                }
+
+                    .menu-sub-items li a:hover {
+                        background: rgba(255, 255, 255, 0.02);
+                        color: var(--gray-700);
+                    }
+
+            .semester-sidebar {
+                background: #1A2A32;
+                border-color: rgba(255, 255, 255, 0.04);
+            }
+
+            .semester-list {
+                background: #1A2A32;
+            }
+
+                .semester-list li a {
+                    background: rgba(255, 255, 255, 0.02);
+                    color: var(--gray-500);
+                    border-right-color: rgba(255, 255, 255, 0.04);
+                }
+
+                    .semester-list li a:hover {
+                        background: var(--primary-light);
+                        color: white;
+                    }
+
+            .change-password-container {
+                background: #1A2A32;
+                border-color: rgba(255, 255, 255, 0.04);
+            }
+
+                .change-password-container h3 {
+                    color: var(--gray-700);
+                }
+
+            .form-row input {
+                background: #142026;
+                border-color: #2D3B4A;
+                color: var(--gray-700);
+            }
+
+                .form-row input:focus {
+                    background: #1A2A32;
+                }
+
+            .form-row label {
+                color: var(--gray-500);
+            }
+
+            .empty-msg {
+                background: #1A2A32;
+                border-color: rgba(255, 255, 255, 0.04);
+                color: var(--gray-500);
+            }
+
+            .study-progress-card {
+                background: linear-gradient(135deg, #1A2A32, #2D3B4A);
+            }
+
+                .study-progress-card .progress-text .status-desc {
+                    color: rgba(255, 255, 255, 0.6);
+                }
+
+                .study-progress-card .progress-stats .stat-item .stat-label {
+                    color: rgba(255, 255, 255, 0.6);
+                }
+
+                .study-progress-card .progress-stats .stat-item .stat-number {
+                    color: var(--primary-gold);
+                }
+
+            .btn-cancel {
+                background: #2D3B4A;
+                color: var(--gray-500);
+            }
+
+                .btn-cancel:hover {
+                    background: #3A4A5A;
+                }
+
+            .btn-change {
+                background: linear-gradient(135deg, #4A6FA5, #6B8FC4);
+            }
+
+                .btn-change:hover:not(:disabled) {
+                    background: var(--primary-gold);
+                    color: var(--gray-700);
+                }
+
+            .logout-btn {
+                border-color: rgba(232, 200, 74, 0.15);
+                color: var(--primary-gold);
+            }
+
+                .logout-btn:hover {
+                    background: var(--primary-gold);
+                    color: var(--gray-700);
+                }
+
+            .menu-toggle-btn {
+                border-color: rgba(232, 200, 74, 0.15);
+            }
+
+                .menu-toggle-btn span {
+                    background: var(--primary-gold);
+                }
+
+                .menu-toggle-btn:hover {
+                    background: var(--primary-gold);
+                }
+
+                    .menu-toggle-btn:hover span {
+                        background: var(--gray-700);
+                    }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- ========== الهيدر الرئيسي ========== -->
+        <div class="main-header">
+            <div class="user-info">
+                <button id="menuToggleBtn" class="menu-toggle-btn">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+            <div class="logo-area">
+                <img src="assets/images/logo.png" alt="شعار الجامعة" onerror="this.src='https://via.placeholder.com/48?text=Logo'">
+                <div class="logo-text">
+                    <h2>جامعة تعز</h2>
+                    <span class="sub-text">نظام إدارة شؤون الطلاب</span>
+                </div>
+            </div>
+            <button id="logoutBtn" class="logout-btn" title="تسجيل الخروج">
+                <i class="fas fa-sign-out-alt"></i> خروج
+            </button>
+        </div>
+
+        <!-- ========== بطاقة معلومات الطالب ========== -->
+        <div class="student-info-card" id="studentInfoCard">
+            <div class="student-avatar">
+                <i class="fas fa-user-circle"></i>
+            </div>
+            <div class="student-details">
+                <h3 id="studentFullName">الأسم: <span class="loading-text">جاري التحميل...</span></h3>
+                <p id="studentAcademicNumber">الرقم الأكاديمي: <span class="loading-text">...</span></p>
+            </div>
+        </div>
+
+        <!-- ========== المسار الأكاديمي ========== -->
+        <div id="academic-path" class="academic-path" style="display: none;"></div>
+
+        <!-- ========== المحتوى الرئيسي ========== -->
+        <div id="mainContentArea" class="main-content-area">
+            <div id="welcomeMessage" class="welcome-message">
+                <i class="fas fa-graduation-cap"></i>
+                <h3>مرحباً بك في نظام إدارة شؤون الطلاب</h3>
+                <p>اختر أحد العناصر من القائمة لعرض البيانات</p>
+            </div>
+            <div id="dynamicContent" class="dynamic-content"></div>
+        </div>
+    </div>
+
+    <!-- ========== القائمة الجانبية الرئيسية ========== -->
+    <div id="sidebarMenu" class="sidebar-menu">
+        <div class="sidebar-header">
+            <button id="closeSidebarBtn" class="close-sidebar"><i class="fas fa-times"></i></button>
+            <h3><i class="fas fa-graduation-cap"></i> القائمة الرئيسية</h3>
+            <p>لوحة الطالب</p>
+        </div>
+        <ul class="main-menu-list">
+            <li class="menu-main-item">
+                <div class="menu-main-title"><i class="fas fa-user-circle"></i> البيانات الشخصية</div>
+                <ul class="menu-sub-items">
+                    <li><a data-action="personal"><i class="fas fa-user"></i> البيانات الشخصية</a></li>
+                    <li><a data-action="change-password"><i class="fas fa-key"></i> تغيير كلمة المرور</a></li>
+                </ul>
+            </li>
+            <li class="menu-main-item">
+                <div class="menu-main-title"><i class="fas fa-coins"></i> بيانات الرسوم</div>
+                <ul class="menu-sub-items">
+                    <li><a data-action="fees-total"><i class="fas fa-chart-line"></i> إجمالي الرسوم</a></li>
+                    <li><a data-action="fees-semester"><i class="fas fa-calendar-alt"></i> الرسوم الفصلية</a></li>
+                </ul>
+            </li>
+            <li class="menu-main-item">
+                <div class="menu-main-title"><i class="fas fa-chart-simple"></i> النتائج</div>
+                <ul class="menu-sub-items">
+                    <li><a data-action="final-results"><i class="fas fa-star"></i> النتائج النهائية</a></li>
+                    <li><a data-action="coursework"><i class="fas fa-tasks"></i> نتائج الأعمال الدراسية</a></li>
+                    <li><a data-action="graduation"><i class="fas fa-graduation-cap"></i> بيانات التخرج</a></li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <!-- ========== القائمة الجانبية للفصول الدراسية ========== -->
+    <div id="semesterSidebar" class="semester-sidebar">
+        <div class="semester-header">
+            <button id="closeSemesterBtn" class="close-semester"><i class="fas fa-times"></i></button>
+            <h3><i class="fas fa-calendar-alt"></i> اختيار الفصل</h3>
+        </div>
+        <ul class="semester-list" id="semesterList"></ul>
+    </div>
+
+    <!-- ========== الأغطية الخلفية ========== -->
+    <div id="menuOverlay" class="menu-overlay"></div>
+    <div id="semesterOverlay" class="semester-overlay"></div>
+
+    <script>
+        // ============================================================
+        //  الكود مع التعديلات المطلوبة
+        //  - الحفاظ على التصميم والكود بالكامل
+        // ============================================================
+
+        const config = {
+            API_BASE_URL: "https://localhost:7190/api",
+            TOKEN_KEY: "auth_token",
+            USER_KEY: "current_user"
+        };
+
+        function getSafe(obj, ...paths) {
+            for (let p of paths) {
+                const val = obj?.[p];
+                if (val !== undefined && val !== null) return val;
+            }
+            return '—';
+        }
+
+        // ---- RealAPI ----
+        class RealAPI {
+            constructor() { this.baseURL = config.API_BASE_URL; this.authManager = null; }
+            setAuthManager(authManager) { this.authManager = authManager; }
+            getHeaders() {
+                const headers = { 'Content-Type': 'application/json' };
+                let token = null;
+                if (this.authManager && this.authManager.getToken) token = this.authManager.getToken();
+                if (!token) token = localStorage.getItem(config.TOKEN_KEY) || sessionStorage.getItem(config.TOKEN_KEY) || localStorage.getItem('token') || sessionStorage.getItem('token');
+                if (token && token !== "null" && token !== "undefined" && token.trim()) {
+                    let clean = token.trim();
+                    if (clean.startsWith("Bearer ")) clean = clean.substring(7).trim();
+                    headers['Authorization'] = `Bearer ${clean}`;
+                }
+                return headers;
+            }
+            setToken(token) { if (token) { localStorage.setItem(config.TOKEN_KEY, token); sessionStorage.setItem(config.TOKEN_KEY, token); } }
+            clearToken() { localStorage.removeItem(config.TOKEN_KEY); sessionStorage.removeItem(config.TOKEN_KEY); localStorage.removeItem('token'); sessionStorage.removeItem('token'); }
+            async get(endpoint) {
+                try {
+                    let url = endpoint.trim();
+                    if (url.startsWith('/api/')) url = url.substring(4); else if (url.startsWith('api/')) url = url.substring(3);
+                    const full = `${this.baseURL.replace(/\/$/, '')}/${url.replace(/^\//, '')}`;
+                    const res = await fetch(full, { headers: this.getHeaders() });
+                    if (res.status === 401) { this._handleAuthError(); return null; }
+                    if (!res.ok) return null;
+                    return await res.json();
+                } catch (e) { return null; }
+            }
+            async post(endpoint, data) {
+                try {
+                    let url = endpoint.trim();
+                    if (url.startsWith('/api/')) url = url.substring(4); else if (url.startsWith('api/')) url = url.substring(3);
+                    const full = `${this.baseURL.replace(/\/$/, '')}/${url.replace(/^\//, '')}`;
+                    const res = await fetch(full, { method: 'POST', headers: this.getHeaders(), body: JSON.stringify(data) });
+                    if (res.status === 401) { this._handleAuthError(); return null; }
+                    if (!res.ok) return null;
+                    return await res.json();
+                } catch (e) { return null; }
+            }
+            _handleAuthError() { this.clearToken(); }
+            async login(username, password) { return await this.post('/auth/login', { username, password }); }
+            async changePassword(userId, oldPassword, newPassword) { return await this.post('/auth/change-password', { userId, oldPassword, newPassword }); }
+            async getStudentById(id) { return await this.get(`/students/${id}`) || {}; }
+            async getUserById(id) { return await this.get(`/users/${id}`) || await this.get(`/users/student/${id}`) || {}; }
+            async getAcademicPath(studentId) { return await this.get(`/academicpaths/student/${studentId}`); }
+            async getStudentGrades(studentId) { const r = await this.get(`/grades/student/${studentId}`); return Array.isArray(r) ? r : []; }
+            async getGraduationData(studentId) { return await this.get(`/graduation/student/${studentId}`); }
+            async getFees(studentId) { const r = await this.get(`/fees/student/${studentId}/summary`); return r || { totalDue: 0, totalPaid: 0, remainingBalance: 0 }; }
+            async getSemesterFees(studentId) { const r = await this.get(`/fees/student/${studentId}/semesters`); return Array.isArray(r) ? r : []; }
+            async getStudentCoursework(studentId) { const r = await this.get(`/coursework/student/${studentId}`); return Array.isArray(r) ? r : []; }
+            async getSubjectsByLevel(levelId) { const r = await this.get(`/subjects/level/${levelId}`); return Array.isArray(r) ? r : []; }
+        }
+
+        // ---- APIClient ----
+        class APIClient {
+            constructor() { this.api = new RealAPI(); this.authManager = null; }
+            setAuthManager(authManager) { this.authManager = authManager; this.api.setAuthManager(authManager); }
+            async get(endpoint) { return await this.api.get(endpoint); }
+            async post(endpoint, data) { return await this.api.post(endpoint, data); }
+            async login(username, password) { return await this.api.login(username, password); }
+            async changePassword(userId, oldPassword, newPassword) { return await this.api.changePassword(userId, oldPassword, newPassword); }
+            async getStudentById(id) { return await this.api.getStudentById(id); }
+            async getUserById(id) { return await this.api.getUserById(id); }
+            async getAcademicPath(studentId) { return await this.api.getAcademicPath(studentId); }
+            async getStudentGrades(studentId) { return await this.api.getStudentGrades(studentId); }
+            async getGraduationData(studentId) { return await this.api.getGraduationData(studentId); }
+            async getFees(studentId) { return await this.api.getFees(studentId); }
+            async getSemesterFees(studentId) { return await this.api.getSemesterFees(studentId); }
+            async getStudentCoursework(studentId) { return await this.api.getStudentCoursework(studentId); }
+            async getSubjectsByLevel(levelId) { return await this.api.getSubjectsByLevel(levelId); }
+        }
+
+        // ---- AuthManager ----
+        class AuthManager {
+            constructor() {
+                this.api = new RealAPI(); this.api.setAuthManager(this);
+                this.currentUser = null; this.sessionKey = config.USER_KEY || 'current_user';
+                this.loadSession();
+            }
+            getToken() { return localStorage.getItem(config.TOKEN_KEY) || sessionStorage.getItem(config.TOKEN_KEY) || localStorage.getItem('token') || sessionStorage.getItem('token'); }
+            loadSession() { const s = sessionStorage.getItem(this.sessionKey); if (s) { try { this.currentUser = JSON.parse(s).user; } catch (e) { } } }
+            saveSession() { if (this.currentUser) sessionStorage.setItem(this.sessionKey, JSON.stringify({ user: this.currentUser })); }
+            clearSession() {
+                this.currentUser = null; sessionStorage.removeItem(this.sessionKey);
+                sessionStorage.removeItem('studentId'); sessionStorage.removeItem('userId');
+                localStorage.removeItem(config.TOKEN_KEY); localStorage.removeItem('token');
+            }
+            async login(username, password) {
+                const r = await this.api.login(username, password);
+                if (r && r.success) {
+                    const u = r.user || r.User; const t = r.token || r.Token || r.accessToken;
+                    if (t) { localStorage.setItem(config.TOKEN_KEY, t); sessionStorage.setItem(config.TOKEN_KEY, t); this.api.setToken(t); }
+                    this.currentUser = { UserId: u.UserId || u.userId, Username: u.Username || u.username, FullName: u.FullName || u.fullName, UserType: u.UserType || u.userType, StudentId: u.StudentId || u.studentId };
+                    if (this.currentUser.StudentId) sessionStorage.setItem('studentId', String(this.currentUser.StudentId));
+                    sessionStorage.setItem('userId', String(this.currentUser.UserId));
+                    this.saveSession();
+                }
+                return r;
+            }
+            logout() { this.clearSession(); }
+            isAuthenticated() { return this.currentUser !== null; }
+            getCurrentUser() { return this.currentUser; }
+            getUserId() { return this.currentUser?.UserId || sessionStorage.getItem('userId'); }
+            getStudentId() { return this.currentUser?.StudentId || sessionStorage.getItem('studentId'); }
+            getUserType() { return this.currentUser?.UserType; }
+            isStudent() { const t = this.getUserType(); return t === 'طالب' || t === 'Student'; }
+        }
+
+        // ============================================================
+        // دوال العرض
+        // ============================================================
+
+        function row(label, value) {
+            return `<tr><td>${label}</td><td>${value}</td></tr>`;
+        }
+
+        function renderAcademicPath(data) {
+            const container = document.getElementById('academic-path');
+            if (!data) { container.style.display = 'none'; return; }
+            let path = Array.isArray(data) ? data[0] : data;
+            if (!path) { container.style.display = 'none'; return; }
+
+            const specialization = path.specialization?.specializationName || path.specializationName || '—';
+            const level = path.level?.levelName || path.levelName || '—';
+            const year = path.year?.academicYear || path.academicYear || '—';
+
+            let semester = '—';
+            if (path.semester !== undefined && path.semester !== null) {
+                semester = path.semester === 1 ? 'الفصل الأول' : (path.semester === 2 ? 'الفصل الثاني' : `الفصل ${path.semester}`);
+            } else if (path.semesterName !== undefined) {
+                semester = path.semesterName === true ? 'الفصل الأول' : 'الفصل الثاني';
+            }
+
+            container.innerHTML = `
+                    <div class="academic-path-container">
+                        <div class="academic-path-item">
+                            <i class="fas fa-graduation-cap academic-path-icon"></i>
+                            <span class="academic-path-label">التخصص</span>
+                            <span class="academic-path-value">${specialization}</span>
+                        </div>
+                        <div class="academic-path-item">
+                            <i class="fas fa-chart-line academic-path-icon"></i>
+                            <span class="academic-path-label">المستوى</span>
+                            <span class="academic-path-value">${level}</span>
+                        </div>
+                        <div class="academic-path-item">
+                            <i class="fas fa-calendar-alt academic-path-icon"></i>
+                            <span class="academic-path-label">العام الدراسي</span>
+                            <span class="academic-path-value">${year}</span>
+                        </div>
+                        <div class="academic-path-item">
+                            <i class="fas fa-snowflake academic-path-icon"></i>
+                            <span class="academic-path-label">الفصل الدراسي</span>
+                            <span class="academic-path-value">${semester}</span>
+                        </div>
+                    </div>
+                `;
+            container.style.display = 'block';
+        }
+
+        function renderPersonalTable(data) {
+            const doc = data.officialDocuments || {};
+            const qual = data.qualifications || {};
+
+            const rows = [
+                ['الرقم الأكاديمي', getSafe(data, 'academicNumber', 'AcademicNumber')],
+                ['اسم الطالب (بالعربية)', getSafe(data, 'studentNameAr', 'StudentNameAr')],
+                ['اسم الطالب (بالإنجليزية)', getSafe(data, 'studentNameEn', 'StudentNameEn')],
+                ['تاريخ التسجيل', data.createdDate ? new Date(data.createdDate).toLocaleDateString('ar-YE') : '—'],
+                ['الجنس', getSafe(data, 'gender', 'Gender')],
+                ['الجنسية', getSafe(data, 'nationality', 'Nationality')],
+                ['مكان الميلاد', getSafe(data, 'birthDistrict', 'BirthDistrict')],
+                ['تاريخ الميلاد', data.dateOfBirth ? new Date(data.dateOfBirth).toLocaleDateString('ar-YE') : '—'],
+                ['المديرية الحالية', getSafe(data, 'currentDistrict', 'CurrentDistrict')],
+                ['العنوان الحالي', getSafe(data, 'currentAddress', 'CurrentAddress')],
+                ['هاتف الطالب', getSafe(data, 'studentPhone', 'StudentPhone')],
+                ['هاتف ولي الأمر', getSafe(data, 'guardianPhone', 'GuardianPhone')],
+                ['الحالة', getSafe(data, 'studentStatus', 'StudentStatus')],
+                ['رقم الهوية', getSafe(doc, 'familyIdCardNumber', 'FamilyIdCardNumber')],
+                ['المؤهل السابق', getSafe(qual, 'qualificationType', 'QualificationType')],
+                ['معدل المؤهل', getSafe(qual, 'gpa', 'GPA')],
+                ['المدرسة/المعهد', getSafe(qual, 'schoolOrInstitute', 'SchoolOrInstitute')],
+                ['سنة المؤهل', getSafe(qual, 'obtainingYear', 'ObtainingYear')]
+            ];
+
+            return `<div class="data-card">
+                    <div class="card-header"><h3><i class="fas fa-user-graduate"></i> البيانات الشخصية</h3></div>
+                    <div class="table-wrapper">
+                        <table class="two-col-table">
+                            ${rows.map(([label, value]) => row(label, value)).join('')}
+                        </table>
+                    </div>
+                </div>`;
+        }
+
+        function renderFeesTotalTable(fees, specializationName) {
+            const totalDue = fees.totalDue || 0;
+            const totalPaid = fees.totalPaid || 0;
+            const remaining = fees.remainingBalance || (totalDue - totalPaid);
+
+            let status = '';
+            let color = '';
+            let icon = '';
+
+            if (totalDue <= 0) {
+                status = 'لا توجد رسوم';
+                color = '#94A3B8';
+                icon = 'fa-minus-circle';
+            } else if (remaining <= 0) {
+                status = 'مدفوع بالكامل';
+                color = '#10B981';
+                icon = 'fa-check-circle';
+            } else if (totalPaid > 0 && remaining > 0) {
+                status = 'مدفوع جزئياً';
+                color = '#F59E0B';
+                icon = 'fa-clock';
+            } else {
+                status = 'غير مدفوع';
+                color = '#EF4444';
+                icon = 'fa-times-circle';
+            }
+
+            const rows = [
+                ['التخصص', specializationName || '—'],
+                ['نوع الرسوم', 'رسوم دراسية'],
+                ['العملة', 'ريال يمني'],
+                ['المبلغ المستحق (جميع السنوات)', totalDue + ' ريال'],
+                ['المبلغ المدفوع', totalPaid + ' ريال'],
+                ['المبلغ المتبقي', `<span style="color:${color};font-weight:bold">${remaining} ريال</span>`],
+                ['الحالة', `<span style="color:${color};font-weight:bold"><i class="fas ${icon}"></i> ${status}</span>`]
+            ];
+            return `<div class="data-card">
+                    <div class="card-header"><h3><i class="fas fa-wallet"></i> إجمالي الرسوم (جميع السنوات)</h3></div>
+                    <div class="table-wrapper">
+                        <table class="two-col-table">
+                            ${rows.map(([label, value]) => row(label, value)).join('')}
+                        </table>
+                    </div>
+                </div>`;
+        }
+
+        function renderFeesSemesterTable(semFees, semester) {
+            const filtered = semFees.filter(f => f.semester === semester);
+            if (!filtered.length) return `<div class="empty-msg">لا توجد بيانات للفصل ${semester}</div>`;
+            let html = '';
+            filtered.forEach(f => {
+                const total = f.total || 0;
+                const paid = f.paid || 0;
+                const remaining = f.remaining || (total - paid);
+
+                let status = '';
+                let color = '';
+                let icon = '';
+
+                if (total <= 0) {
+                    status = 'لا توجد رسوم';
+                    color = '#94A3B8';
+                    icon = 'fa-minus-circle';
+                } else if (remaining <= 0) {
+                    status = 'مدفوع بالكامل';
+                    color = '#10B981';
+                    icon = 'fa-check-circle';
+                } else if (paid > 0 && remaining > 0) {
+                    status = 'مدفوع جزئياً';
+                    color = '#F59E0B';
+                    icon = 'fa-clock';
+                } else {
+                    status = 'غير مدفوع';
+                    color = '#EF4444';
+                    icon = 'fa-times-circle';
+                }
+
+                html += `<div class="data-card" style="margin-top:15px;">
+                        <div class="card-header" style="background:linear-gradient(135deg, var(--primary-light), var(--primary-soft));border-radius:12px 12px 0 0;padding:12px 18px;margin:-20px -20px 15px -20px;">
+                            <h3 style="color:white;font-size:1rem;">تفاصيل رسوم الفصل (${f.semester})</h3>
+                        </div>
+                        <div class="table-wrapper">
+                            <table class="two-col-table">
+                                ${row('المبلغ المستحق', total + ' ريال')}
+                                ${row('المبلغ المدفوع', paid + ' ريال')}
+                                ${row('المبلغ المتبقي', `<span style="color:${color};font-weight:bold">${remaining} ريال</span>`)}
+                                ${row('الحالة', `<span style="color:${color};font-weight:bold"><i class="fas ${icon}"></i> ${status}</span>`)}
+                            </table>
+                        </div>
+                    </div>`;
+            });
+            return html;
+        }
+
+        function renderGradesTable(grades, currentPathId) {
+            const filtered = currentPathId ? grades.filter(g => g.pathId === currentPathId) : grades;
+            if (!filtered.length) return '<div class="empty-msg">لا توجد نتائج للفصل الحالي</div>';
+
+            let totalGrades = 0, passed = 0, failed = 0;
+            let totalSubjects = filtered.length;
+
+            filtered.forEach(g => {
+                const total = g.total ?? 0;
+                totalGrades += total;
+                if (total >= 60) passed++;
+                else if (total > 0) failed++;
+            });
+
+            const average = totalSubjects > 0 ? (totalGrades / totalSubjects) : 0;
+
+            let overallRating = 'راسب';
+            if (average >= 90) overallRating = 'ممتاز';
+            else if (average >= 80) overallRating = 'جيد جداً';
+            else if (average >= 70) overallRating = 'جيد';
+            else if (average >= 60) overallRating = 'مقبول';
+
+            const remainingSubjects = failed;
+
+            const rowsHtml = filtered.map((g, i) => {
+                const total = g.total ?? 0;
+
+                let rating = 'راسب';
+                let ratingColor = '#EF4444';
+                if (total >= 90) { rating = 'ممتاز'; ratingColor = '#10B981'; }
+                else if (total >= 80) { rating = 'جيد جداً'; ratingColor = '#3B82F6'; }
+                else if (total >= 70) { rating = 'جيد'; ratingColor = '#8B5CF6'; }
+                else if (total >= 60) { rating = 'مقبول'; ratingColor = '#F59E0B'; }
+
+                const status = total >= 60 ? 'ناجح' : 'راسب';
+                const statusColor = status === 'ناجح' ? '#10B981' : '#EF4444';
+                const subName = g.subject?.subjectName || g.subjectName || 'مادة';
+                const semester = g.semesterName !== undefined ? (g.semesterName ? 'الفصل الثاني' : 'الفصل الأول') : '—';
+
+                return `
+                        <tr style="border-bottom: 1px solid var(--border);">
+                            <td style="padding: 10px; text-align: center;">${i + 1}</td>
+                            <td style="padding: 10px; text-align: center;">${semester}</td>
+                            <td style="padding: 10px; text-align: center;">${subName}</td>
+                            <td style="padding: 10px; text-align: center;"><strong>${total}</strong></td>
+                            <td style="padding: 10px; text-align: center; color: ${ratingColor}; font-weight: bold;">${rating}</td>
+                            <td style="padding: 10px; text-align: center; color: ${statusColor}; font-weight: bold;">${status}</td>
+                        </tr>
+                    `;
+            }).join('');
+
+            return `
+                    <div class="data-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-chart-simple"></i> النتائج النهائية</h3>
+                            <span style="font-size:0.8rem;color:rgba(255,255,255,0.7);">عدد المواد: ${totalSubjects}</span>
+                        </div>
+                        <div class="table-wrapper" style="overflow-x: auto;">
+                            <table class="grades-table" style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>الفصل الدراسي</th>
+                                        <th>المادة</th>
+                                        <th>الدرجة النهائية</th>
+                                        <th>التقدير</th>
+                                        <th>الحالة</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${rowsHtml}
+                                    <tr style="background: var(--gray-50); height: 5px;">
+                                        <td colspan="6" style="padding: 0; border-bottom: 1px solid var(--border);"></td>
+                                    </tr>
+                                    <tr style="background: var(--gray-50); border-bottom: 1px solid var(--border);">
+                                        <td colspan="1" style="padding: 12px 10px; text-align: center; color: var(--gray-600); font-weight: bold; font-size: 14px;">المجموع الكلي</td>
+                                        <td colspan="1" style="padding: 12px 10px; text-align: center; color: var(--gray-600); font-weight: bold; font-size: 14px;">المعدل العام</td>
+                                        <td colspan="1" style="padding: 12px 10px; text-align: center; color: var(--gray-600); font-weight: bold; font-size: 14px;">التقدير العام</td>
+                                        <td colspan="1" style="padding: 12px 10px; text-align: center; color: var(--gray-600); font-weight: bold; font-size: 14px;">المواد المتبقية</td>
+                                        <td colspan="1" style="padding: 12px 10px; text-align: center; color: var(--gray-600); font-weight: bold; font-size: 14px;">التخلفات</td>
+                                        <td colspan="1" style="padding: 12px 10px; text-align: center; color: var(--gray-600); font-weight: bold; font-size: 14px;">المواد الناجحة</td>
+                                    </tr>
+                                    <tr style="background: var(--gray-50);">
+                                        <td colspan="1" style="padding: 12px 10px; text-align: center;"><strong style="color: var(--gray-700); font-size: 14px;">${totalGrades.toFixed(2)}</strong></td>
+                                        <td colspan="1" style="padding: 12px 10px; text-align: center;"><strong style="color: ${average >= 60 ? '#10B981' : '#EF4444'}; font-size: 14px;">${average.toFixed(2)}</strong></td>
+                                        <td colspan="1" style="padding: 12px 10px; text-align: center;"><strong style="color: #8B5CF6; font-size: 14px;">${overallRating}</strong></td>
+                                        <td colspan="1" style="padding: 12px 10px; text-align: center;"><strong style="color: #F59E0B; font-size: 14px;">${remainingSubjects}</strong></td>
+                                        <td colspan="1" style="padding: 12px 10px; text-align: center;"><strong style="color: #EF4444; font-size: 14px;">${failed}</strong></td>
+                                        <td colspan="1" style="padding: 12px 10px; text-align: center;"><strong style="color: #10B981; font-size: 14px;">${passed} / ${totalSubjects}</strong></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+        }
+
+        function renderCourseworkTable(coursework) {
+            if (!coursework.length) return '<div class="empty-msg">لا توجد أعمال دراسية مسجلة</div>';
+
+            let html = '';
+            coursework.forEach(item => {
+                const attendance = item.attendance?.value ?? item.attendance ?? 0;
+                const attendanceMax = item.attendance?.max ?? 10;
+
+                const midterm = item.midterm?.value ?? item.midterm ?? 0;
+                const midtermMax = item.midterm?.max ?? 0;
+
+                const practical = item.practical?.value ?? item.practical ?? 0;
+                const practicalMax = item.practical?.max ?? 0;
+
+                const finalExam = item.final?.value ?? item.final ?? 0;
+                const finalMax = item.final?.max ?? 0;
+
+                const total = attendance + midterm + practical + finalExam;
+                const maxTotal = attendanceMax + midtermMax + practicalMax + finalMax;
+
+                const percentage = maxTotal > 0 ? (total / maxTotal) * 100 : 0;
+                const percentageColor = percentage >= 80 ? '#10B981' : percentage >= 60 ? '#F59E0B' : '#EF4444';
+
+                let status = 'غير مكتمل';
+                let statusColor = '#F59E0B';
+                if (percentage >= 80) { status = 'ممتاز'; statusColor = '#10B981'; }
+                else if (percentage >= 60) { status = 'جيد'; statusColor = '#3B82F6'; }
+                else if (percentage >= 40) { status = 'مقبول'; statusColor = '#F59E0B'; }
+
+                html += `
+                        <div class="data-card" style="margin-top:15px;">
+                            <div class="card-header" style="background:linear-gradient(135deg, var(--primary-light), var(--primary-soft));border-radius:12px 12px 0 0;padding:12px 18px;margin:-20px -20px 15px -20px;">
+                                <h3 style="color:white;font-size:1rem;"><i class="fas fa-book-open"></i> ${item.subjectName || '—'}</h3>
+                            </div>
+                            <div class="table-wrapper">
+                                <table class="two-col-table">
+                                    ${row('المواظبة', `${attendance} / ${attendanceMax}`)}
+                                    ${row('الاختبار النصفي', `${midterm} / ${midtermMax}`)}
+                                    ${row('الاختبار العملي', `${practical} / ${practicalMax}`)}
+                                    ${row('الاختبار النهائي', `${finalExam} / ${finalMax}`)}
+                                    ${row('إجمالي المحصلة', `<span style="color:var(--gray-700);">${total} / ${maxTotal}</span>`)}
+                                    ${row('النسبة المئوية', `<span style="color:${percentageColor};">${percentage.toFixed(1)}%</span>`)}
+                                    ${row('الحالة', `<span style="color:${statusColor};font-weight:bold;">${status}</span>`)}
+                                </table>
+                            </div>
+                        </div>
+                    `;
+            });
+
+            return `
+                    <div class="data-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-chart-line"></i> الأعمال الدراسية</h3>
+                            <span style="font-size:0.8rem;color:rgba(255,255,255,0.7);">عدد المواد: ${coursework.length}</span>
+                        </div>
+                        ${html}
+                    </div>
+                `;
+        }
+
+        function renderStudyProgress(grades, totalLevels = 4, totalSemesters = 8) {
+            const completedSemesters = new Set();
+            grades.forEach(g => {
+                if (g.semester !== undefined && g.semester !== null) {
+                    completedSemesters.add(g.semester);
+                } else if (g.semesterName !== undefined) {
+                    completedSemesters.add(g.semesterName ? 1 : 2);
+                }
+            });
+
+            const completedCount = completedSemesters.size;
+            const progressPercent = Math.min((completedCount / totalSemesters) * 100, 100);
+
+            let passedSubjects = 0;
+            let failedSubjects = 0;
+            grades.forEach(g => {
+                const total = g.total ?? 0;
+                if (total >= 60) passedSubjects++;
+                else if (total > 0) failedSubjects++;
+            });
+
+            let statusMessage = '';
+            let statusIcon = 'fa-book-reader';
+            let statusColor = '#FFB800';
+
+            if (completedCount === 0) {
+                statusMessage = 'بداية الرحلة الدراسية';
+                statusIcon = 'fa-rocket';
+            } else if (completedCount < totalSemesters / 2) {
+                statusMessage = `في المستوى ${Math.floor(completedCount / 2) + 1} - السنة الأولى`;
+                statusIcon = 'fa-book-open';
+            } else if (completedCount < totalSemesters * 0.75) {
+                statusMessage = `في المستوى ${Math.floor(completedCount / 2) + 1} - السنة الثانية`;
+                statusIcon = 'fa-graduation-cap';
+            } else if (completedCount < totalSemesters) {
+                statusMessage = `في المستوى ${Math.floor(completedCount / 2) + 1} - السنة النهائية`;
+                statusIcon = 'fa-star';
+                statusColor = '#FFD700';
+            } else {
+                statusMessage = 'اكتملت جميع الفصول الدراسية ✅';
+                statusIcon = 'fa-check-circle';
+                statusColor = '#10B981';
+            }
+
+            return `
+                    <div class="study-progress-card">
+                        <div class="progress-info">
+                            <div class="progress-icon" style="color: ${statusColor};">
+                                <i class="fas ${statusIcon}"></i>
+                            </div>
+                            <div class="progress-text">
+                                <span class="status-title">📚 المؤشر الدراسي</span>
+                                <span class="status-desc">${statusMessage}</span>
+                                <span class="status-desc" style="font-size: 0.75rem; color: rgba(255,255,255,0.6); margin-top: 2px;">
+                                    أكملت ${completedCount} من ${totalSemesters} فصول دراسية
+                                </span>
+                            </div>
+                        </div>
+                        <div class="progress-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">${passedSubjects}</span>
+                                <span class="stat-label">مواد ناجحة</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number" style="color: ${failedSubjects > 0 ? '#EF4444' : '#10B981'};">${failedSubjects}</span>
+                                <span class="stat-label">مواد راسبة</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">${grades.length}</span>
+                                <span class="stat-label">إجمالي المواد</span>
+                            </div>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-track">
+                                <div class="progress-bar-fill" style="width: ${progressPercent}%;"></div>
+                            </div>
+                            <span class="progress-percent">${progressPercent.toFixed(0)}% من البرنامج الدراسي</span>
+                        </div>
+                    </div>
+                `;
+        }
+
+        function renderGraduationTable(grad) {
+            if (!grad || Object.keys(grad).length === 0) {
+                return null;
+            }
+
+            const rating = grad.overallRating || '—';
+            let color = '#64748B';
+            if (rating === 'ممتاز') color = '#10B981';
+            else if (rating === 'جيد جداً') color = '#3B82F6';
+            else if (rating === 'جيد') color = '#F59E0B';
+            else if (rating === 'مقبول') color = '#FFB800';
+            else if (rating === 'راسب') color = '#EF4444';
+
+            let specialization = '—';
+            if (grad._relations?.specializationName) {
+                specialization = grad._relations.specializationName;
+            } else if (grad.specialization && grad.specialization !== '—' && !grad.specialization.includes('طالب')) {
+                specialization = grad.specialization;
+            } else if (grad._relations?.studentName) {
+                specialization = grad._relations.specializationName || grad._relations.specialization || '—';
+            }
+
+            let graduationMonth = '—';
+            if (grad.graduationSession && grad.graduationSession !== '—') {
+                if (grad.graduationSession.includes('الأول') || grad.graduationSession.includes('1')) {
+                    graduationMonth = 'يناير';
+                } else if (grad.graduationSession.includes('الثاني') || grad.graduationSession.includes('2')) {
+                    graduationMonth = 'يونيو';
+                } else if (grad.graduationSession.includes('الصيفي') || grad.graduationSession.includes('صيف')) {
+                    graduationMonth = 'سبتمبر';
+                } else {
+                    graduationMonth = grad.graduationSession;
+                }
+            } else if (grad.graduationMonth) {
+                graduationMonth = grad.graduationMonth;
+            }
+
+            const rows = [
+                ['التخصص', specialization],
+                ['سنة التخرج', getSafe(grad, 'graduationYear', 'GraduationYear')],
+                ['النسبة المئوية', getSafe(grad, 'totalMarks', 'TotalMarks')],
+                ['الساعات المنجزة', getSafe(grad, 'totalCreditHours', 'TotalCreditHours')],
+                ['المعدل GPA', getSafe(grad, 'overallGPA', 'OverallGPA')],
+                ['التقدير العام', `<span style="color:${color};font-weight:bold">${rating}</span>`],
+                ['دور التخرج', graduationMonth],
+                ['تاريخ إصدار الشهادة', getSafe(grad, 'certificateDate', 'CertificateDate')]
+            ];
+            return `<div class="data-card">
+                    <div class="card-header"><h3><i class="fas fa-graduation-cap"></i> بيانات التخرج</h3></div>
+                    <div class="table-wrapper">
+                        <table class="two-col-table">
+                            ${rows.map(([label, value]) => row(label, value)).join('')}
+                        </table>
+                    </div>
+                </div>`;
+        }
+
+        // ============================================================
+        // تهيئة الصفحة
+        // ============================================================
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const auth = new AuthManager();
+            const api = new APIClient(); api.setAuthManager(auth);
+            if (!auth.isAuthenticated()) { window.location.href = 'home.html'; return; }
+            if (!auth.isStudent()) { alert('هذه الصفحة للطلاب فقط'); window.location.href = 'home.html'; return; }
+
+            const cur = auth.getCurrentUser();
+            const sid = auth.getStudentId();
+
+            const studentData = await api.getStudentById(sid).catch(() => ({}));
+            const academicNumber = studentData?.academicNumber || studentData?.AcademicNumber || sid || 'غير معروف';
+
+            document.getElementById('studentFullName').innerHTML = `الأسم: <span>${cur?.FullName || 'طالب'}</span>`;
+            document.getElementById('studentAcademicNumber').innerHTML = `الرقم الأكاديمي: <span>${academicNumber}</span>`;
+
+            let academicPath = await api.getAcademicPath(sid).catch(() => null);
+            let pathObj = Array.isArray(academicPath) ? academicPath[0] : academicPath;
+
+            if (pathObj) {
+                const grades = await api.getStudentGrades(sid).catch(() => []);
+                if (grades && grades.length > 0) {
+                    const firstGrade = grades[0];
+                    if (firstGrade.semester !== undefined) {
+                        pathObj.semester = firstGrade.semester;
+                    } else if (firstGrade.Semester !== undefined) {
+                        pathObj.semester = firstGrade.Semester;
+                    } else if (firstGrade.semesterName !== undefined) {
+                        pathObj.semesterName = firstGrade.semesterName;
+                    }
+                }
+                if (pathObj.semester === undefined && pathObj.semesterName === undefined) {
+                    pathObj.semester = 1;
+                }
+            }
+
+            renderAcademicPath(pathObj);
+
+            let currentPathId = pathObj?.pathId || null;
+            let currentLevelId = pathObj?.levelId || pathObj?.level?.levelId || null;
+            let currentLevelName = pathObj?.level?.levelName || pathObj?.levelName || 'المستوى';
+
+            // ---- عناصر التحكم ----
+            const sidebar = document.getElementById('sidebarMenu'), overlay = document.getElementById('menuOverlay');
+            const menuToggle = document.getElementById('menuToggleBtn'), closeSidebar = document.getElementById('closeSidebarBtn');
+            const semesterSidebar = document.getElementById('semesterSidebar'), semesterOverlay = document.getElementById('semesterOverlay');
+            const closeSemester = document.getElementById('closeSemesterBtn');
+            const dyn = document.getElementById('dynamicContent'), welcome = document.getElementById('welcomeMessage');
+            const acadDiv = document.getElementById('academic-path');
+            const logoutBtn = document.getElementById('logoutBtn');
+
+            function openMenu() { sidebar.classList.add('open'); overlay.classList.add('active'); }
+            function closeMenu() { sidebar.classList.remove('open'); overlay.classList.remove('active'); }
+            function closeAll() { closeMenu(); semesterSidebar.classList.remove('open'); semesterOverlay.classList.remove('active'); }
+            menuToggle.addEventListener('click', openMenu);
+            closeSidebar.addEventListener('click', closeAll);
+            overlay.addEventListener('click', closeAll);
+            closeSemester.addEventListener('click', () => { semesterSidebar.classList.remove('open'); semesterOverlay.classList.remove('active'); });
+            semesterOverlay.addEventListener('click', () => { semesterSidebar.classList.remove('open'); semesterOverlay.classList.remove('active'); });
+            logoutBtn.addEventListener('click', () => { if (confirm('تسجيل الخروج؟')) { auth.logout(); window.location.href = 'home.html'; } });
+
+            function show(html, showPath = true) {
+                welcome.style.display = 'none';
+                dyn.style.display = 'block';
+                dyn.innerHTML = html;
+                acadDiv.style.display = showPath ? 'block' : 'none';
+            }
+            function showWelcome() { dyn.style.display = 'none'; welcome.style.display = 'flex'; acadDiv.style.display = 'block'; }
+
+            // ---- تغيير كلمة المرور ----
+            function attachPasswordEvents() {
+                const curP = document.getElementById('currentPassword'), newP = document.getElementById('newPassword');
+                const conf = document.getElementById('confirmPassword'), sub = document.getElementById('submitChangePassword');
+                const cancel = document.getElementById('cancelChangePassword');
+                function validate() { sub.disabled = newP.value.trim().length < 6 || newP.value.trim() !== conf.value.trim(); }
+                newP?.addEventListener('input', validate);
+                conf?.addEventListener('input', validate);
+                cancel?.addEventListener('click', showWelcome);
+                sub?.addEventListener('click', async () => {
+                    sub.disabled = true; sub.textContent = 'جاري التغيير...';
+                    const r = await api.changePassword(auth.getUserId(), curP.value.trim(), newP.value.trim());
+                    if (r && r.success) {
+                        document.getElementById('passwordMessage').style.display = 'block';
+                        document.getElementById('passwordMessage').innerHTML = '✓ تم تغيير كلمة المرور بنجاح.';
+                        setTimeout(() => { auth.logout(); window.location.href = 'home.html'; }, 2000);
+                    } else { alert(r?.message || 'فشل'); sub.disabled = false; sub.textContent = 'تغيير'; }
+                });
+            }
+
+            // ---- قائمة الفصول ----
+            function populateSemesterList(cb) {
+                const list = document.getElementById('semesterList');
+                list.innerHTML = '';
+                const totalSemesters = 2;
+                for (let i = 1; i <= totalSemesters; i++) {
+                    const li = document.createElement('li');
+                    const semesterText = i === 1 ? 'الفصل الأول' : 'الفصل الثاني';
+                    li.innerHTML = `<a href="#">${currentLevelName} - ${semesterText}</a>`;
+                    li.addEventListener('click', () => {
+                        semesterSidebar.classList.remove('open');
+                        semesterOverlay.classList.remove('active');
+                        cb(i);
+                    });
+                    list.appendChild(li);
+                }
+            }
+
+            // ---- معالج القائمة ----
+            document.querySelector('.main-menu-list').addEventListener('click', async (e) => {
+                const action = e.target.closest('a')?.getAttribute('data-action');
+                if (!action) return;
+                e.preventDefault();
+                closeMenu();
+
+                dyn.innerHTML = '<div style="text-align:center;padding:40px;"><i class="fas fa-spinner fa-pulse fa-2x" style="color:var(--primary-gold);"></i></div>';
+                dyn.style.display = 'block';
+                welcome.style.display = 'none';
+
+                try {
+                    const grades = await api.getStudentGrades(sid).catch(() => []);
+
+                    switch (action) {
+                        case 'personal': {
+                            const studentData = await api.getStudentById(sid).catch(() => ({}));
+                            show(renderPersonalTable(studentData), false);
+                            break;
+                        }
+                        case 'change-password': {
+                            show(`<div class="change-password-container"><h3><i class="fas fa-key"></i> تغيير كلمة المرور</h3>
+                                    <div class="form-row"><label>كلمة المرور الحالية</label><input type="password" id="currentPassword"></div>
+                                    <div class="form-row"><label>كلمة المرور الجديدة</label><input type="password" id="newPassword"></div>
+                                    <div class="form-row"><label>تأكيد كلمة المرور</label><input type="password" id="confirmPassword"></div>
+                                    <div class="button-group"><button id="cancelChangePassword" class="btn-cancel">رجوع</button><button id="submitChangePassword" class="btn-change" disabled>تغيير</button></div>
+                                    <div id="passwordMessage" style="display:none;"></div></div>`, false);
+                            attachPasswordEvents();
+                            break;
+                        }
+                        case 'fees-total': {
+                            const fees = await api.getFees(sid).catch(() => ({}));
+                            const specializationName = pathObj?.specialization?.specializationName || pathObj?.specializationName || '—';
+                            show(renderFeesTotalTable(fees, specializationName), false);
+                            break;
+                        }
+                        case 'fees-semester': {
+                            semesterSidebar.classList.add('open');
+                            semesterOverlay.classList.add('active');
+                            populateSemesterList(async (sem) => {
+                                const semFees = await api.getSemesterFees(sid).catch(() => []);
+                                show(renderFeesSemesterTable(semFees, sem), true);
+                            });
+                            break;
+                        }
+                        case 'final-results': {
+                            show(renderGradesTable(grades, currentPathId), true);
+                            break;
+                        }
+                        case 'coursework': {
+                            const coursework = await api.getStudentCoursework(sid).catch(() => []);
+                            show(renderCourseworkTable(coursework), true);
+                            break;
+                        }
+                        case 'graduation': {
+                            const grad = await api.getGraduationData(sid).catch(() => null);
+
+                            const totalSemesters = 8;
+                            const completedSemesters = new Set();
+                            grades.forEach(g => {
+                                if (g.semester !== undefined && g.semester !== null) {
+                                    completedSemesters.add(g.semester);
+                                } else if (g.semesterName !== undefined) {
+                                    completedSemesters.add(g.semesterName ? 1 : 2);
+                                }
+                            });
+                            const completedCount = completedSemesters.size;
+                            const allSemestersComplete = completedCount >= totalSemesters;
+
+                            const hasFailedSubjects = grades.some(g => (g.total ?? 0) < 60 && (g.total ?? 0) > 0);
+                            const allPassed = !hasFailedSubjects && grades.length > 0;
+
+                            const canGraduate = allSemestersComplete && allPassed && grad && Object.keys(grad).length > 0;
+
+                            if (canGraduate) {
+                                if (pathObj) {
+                                    grad._relations = {
+                                        specializationName: pathObj.specialization?.specializationName || pathObj.specializationName || '—',
+                                        specialization: pathObj.specialization?.specializationName || pathObj.specializationName || '—',
+                                        studentName: cur?.FullName || 'طالب'
+                                    };
+                                    if (grad.specialization && (grad.specialization.includes(cur?.FullName) || grad.specialization === 'طالب')) {
+                                        grad.specialization = grad._relations.specializationName;
+                                    }
+                                }
+                                const graduationHtml = renderGraduationTable(grad);
+                                show(graduationHtml, false);
+                            } else {
+                                const progressHtml = renderStudyProgress(grades, 4, totalSemesters);
+
+                                let reason = '';
+                                if (!allSemestersComplete) {
+                                    reason = `لم تكمل جميع الفصول الدراسية (أكملت ${completedCount} من ${totalSemesters})`;
+                                } else if (!allPassed) {
+                                    const failedCount = grades.filter(g => (g.total ?? 0) < 60 && (g.total ?? 0) > 0).length;
+                                    reason = `يوجد ${failedCount} مواد راسبة تحتاج إلى إعادة`;
+                                } else if (!grad || Object.keys(grad).length === 0) {
+                                    reason = 'لم يتم تسجيل بيانات التخرج بعد';
+                                }
+
+                                const html = `
+                                        ${progressHtml}
+                                        <div class="empty-msg" style="margin-top:10px; background: var(--gray-50); border-radius: var(--radius-lg); padding: 30px;">
+                                            <i class="fas fa-info-circle" style="color:var(--primary-gold);font-size:2rem; display: block; margin-bottom: 10px;"></i>
+                                            <p style="margin-top:10px; font-weight: 600; color: var(--gray-700);">لا توجد بيانات تخرج حتى الآن</p>
+                                            <p style="font-size:0.9rem;color:var(--gray-500);">${reason}</p>
+                                            <div style="margin-top: 15px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                                                <span style="background: ${allSemestersComplete ? 'var(--success-light)' : 'var(--warning-light)'}; color: ${allSemestersComplete ? 'var(--success)' : 'var(--warning)'}; padding: 4px 16px; border-radius: var(--radius-full); font-size: 0.75rem;">
+                                                    ${allSemestersComplete ? '✅' : '⏳'} الفصول: ${completedCount}/${totalSemesters}
+                                                </span>
+                                                <span style="background: ${allPassed ? 'var(--success-light)' : 'var(--danger-light)'}; color: ${allPassed ? 'var(--success)' : 'var(--danger)'}; padding: 4px 16px; border-radius: var(--radius-full); font-size: 0.75rem;">
+                                                    ${allPassed ? '✅' : '✗'} المواد: ${grades.filter(g => (g.total ?? 0) >= 60).length}/${grades.length || 0} ناجحة
+                                                </span>
+                                                <span style="background: ${grad && Object.keys(grad).length > 0 ? 'var(--success-light)' : 'var(--warning-light)'}; color: ${grad && Object.keys(grad).length > 0 ? 'var(--success)' : 'var(--warning)'}; padding: 4px 16px; border-radius: var(--radius-full); font-size: 0.75rem;">
+                                                    ${grad && Object.keys(grad).length > 0 ? '✅' : '⏳'} بيانات التخرج
+                                                </span>
+                                            </div>
+                                        </div>
+                                    `;
+                                show(html, false);
+                            }
+                            break;
+                        }
+                        default: {
+                            show('<div class="empty-msg">العنصر غير معروف</div>', false);
+                        }
+                    }
+                } catch (err) {
+                    dyn.innerHTML = '<div style="padding:20px;color:var(--danger);">حدث خطأ غير متوقع</div>';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

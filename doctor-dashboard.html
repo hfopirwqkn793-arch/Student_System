@@ -1,0 +1,3958 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <title>لوحة تحكم الدكتور - نظام إدارة شؤون الطلاب</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/doctor-styles.css">
+
+    <style>
+        /* ============================================
+           🎨 1. المتغيرات - ألوان فاتحة وناعمة
+           ============================================ */
+        :root {
+            /* الألوان الأساسية - فاتحة وناعمة */
+            --dr-primary-light: #4A6FA5;
+            --dr-primary-soft: #6B8FC4;
+            --dr-primary-gold: #E8C84A;
+            --dr-gold-soft: #F5E6A3;
+            --dr-gold-light: #FAF0D8;
+            /* درجات الأزرق الفاتح */
+            --dr-blue-50: #F0F4F8;
+            --dr-blue-100: #E8EEF5;
+            --dr-blue-200: #D5DEE7;
+            /* درجات الرمادي */
+            --dr-gray-50: #F8FAFC;
+            --dr-gray-100: #F1F5F9;
+            --dr-gray-200: #E2E8F0;
+            --dr-gray-300: #CBD5E1;
+            --dr-gray-400: #94A3B8;
+            --dr-gray-500: #64748B;
+            --dr-gray-600: #475569;
+            --dr-gray-700: #334155;
+            /* ألوان الحالات */
+            --dr-success: #2D7D5A;
+            --dr-success-light: #E3F5EC;
+            --dr-danger: #B33A3A;
+            --dr-danger-light: #FDE8E8;
+            --dr-warning: #8A6D2B;
+            --dr-warning-light: #FEF6E0;
+            /* خلفيات */
+            --dr-bg-page: #F0F4F8;
+            --dr-bg-white: #FFFFFF;
+            --dr-bg-soft: #F7FAFD;
+            --dr-bg-card: rgba(255, 255, 255, 0.95);
+            --dr-border: #E2E8F0;
+            /* الظلال - خفيفة */
+            --dr-shadow-sm: 0 2px 12px rgba(74, 111, 165, 0.06);
+            --dr-shadow: 0 4px 20px rgba(74, 111, 165, 0.08);
+            --dr-shadow-md: 0 8px 32px rgba(74, 111, 165, 0.10);
+            --dr-shadow-lg: 0 12px 48px rgba(74, 111, 165, 0.12);
+            /* الزوايا المدورة */
+            --dr-radius-sm: 8px;
+            --dr-radius: 12px;
+            --dr-radius-lg: 16px;
+            --dr-radius-xl: 20px;
+            --dr-radius-2xl: 24px;
+            --dr-radius-full: 40px;
+            /* الانتقالات */
+            --dr-transition: all 0.25s ease;
+            --dr-transition-slow: all 0.4s ease;
+        }
+
+        /* ============================================
+           📦 2. إعادة تعيين واستايلات عامة
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #F0F4F8 0%, #E8EEF5 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dr-gray-700);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+            /* خلفية مزخرفة ناعمة */
+            body::before {
+                content: '';
+                position: fixed;
+                top: -30%;
+                right: -20%;
+                width: 60%;
+                height: 80%;
+                background: radial-gradient(ellipse, rgba(232, 200, 74, 0.06) 0%, transparent 70%);
+                z-index: 0;
+                pointer-events: none;
+                border-radius: 50%;
+            }
+
+            body::after {
+                content: '';
+                position: fixed;
+                bottom: -30%;
+                left: -20%;
+                width: 60%;
+                height: 80%;
+                background: radial-gradient(ellipse, rgba(74, 111, 165, 0.04) 0%, transparent 70%);
+                z-index: 0;
+                pointer-events: none;
+                border-radius: 50%;
+            }
+
+        .container {
+            max-width: 100%;
+            padding: 15px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============================================
+           🧭 3. رأس الصفحة
+           ============================================ */
+        .main-header {
+            background: var(--dr-bg-white);
+            border-radius: var(--dr-radius-xl);
+            padding: 15px 25px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: var(--dr-shadow-sm);
+            border: 1px solid rgba(74, 111, 165, 0.06);
+            backdrop-filter: blur(10px);
+        }
+
+        .menu-toggle-btn {
+            background: rgba(232, 200, 74, 0.10);
+            border: 1px solid rgba(232, 200, 74, 0.15);
+            border-radius: var(--dr-radius);
+            padding: 10px 12px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            transition: var(--dr-transition);
+        }
+
+            .menu-toggle-btn:hover {
+                background: var(--dr-primary-gold);
+                border-color: var(--dr-primary-gold);
+            }
+
+                .menu-toggle-btn:hover span {
+                    background: var(--dr-gray-700);
+                }
+
+            .menu-toggle-btn span {
+                display: block;
+                width: 25px;
+                height: 3px;
+                background: var(--dr-primary-gold);
+                border-radius: 3px;
+                transition: var(--dr-transition);
+            }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .doctor-logo-img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+            background: var(--dr-bg-soft);
+            padding: 6px;
+            border-radius: var(--dr-radius);
+            border: 1px solid rgba(74, 111, 165, 0.06);
+        }
+
+        .logo-text h2 {
+            font-size: 1.2rem;
+            color: var(--dr-gray-700) !important;
+            margin: 0;
+            background: transparent;
+        }
+
+        .logo-text span {
+            font-size: 0.75rem;
+            color: var(--dr-gray-500);
+        }
+
+        .logout-btn {
+            background: rgba(232, 200, 74, 0.10);
+            color: var(--dr-primary-gold);
+            border: 1px solid rgba(232, 200, 74, 0.15);
+            padding: 8px 18px;
+            border-radius: var(--dr-radius-full);
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--dr-transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+            .logout-btn:hover {
+                background: var(--dr-primary-gold);
+                color: var(--dr-gray-700);
+                transform: translateY(-1px);
+            }
+
+        /* ============================================
+           🏠 4. رسالة الترحيب
+           ============================================ */
+        .welcome-message {
+            background: var(--dr-bg-white);
+            padding: 30px 24px;
+            border-radius: var(--dr-radius-lg);
+            text-align: center;
+            box-shadow: var(--dr-shadow-sm);
+            margin-bottom: 24px;
+            border: 1px solid rgba(74, 111, 165, 0.04);
+        }
+
+            .welcome-message i {
+                font-size: 2.5rem;
+                color: var(--dr-primary-gold);
+                margin-bottom: 8px;
+            }
+
+            .welcome-message h3 {
+                color: var(--dr-gray-700);
+                font-size: 1.3rem;
+            }
+
+            .welcome-message p {
+                color: var(--dr-gray-500);
+                margin-top: 6px;
+            }
+
+        /* ============================================
+           📋 5. القائمة الجانبية
+           ============================================ */
+        .sidebar-menu {
+            border-left: 3px solid var(--dr-primary-gold);
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 280px;
+            height: 100%;
+            background: var(--dr-bg-white);
+            box-shadow: var(--dr-shadow-lg);
+            z-index: 1050;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+            direction: rtl;
+        }
+
+            .sidebar-menu.open {
+                right: 0;
+            }
+
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(4px);
+            z-index: 1040;
+            display: none;
+        }
+
+            .menu-overlay.show {
+                display: block;
+            }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--dr-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, var(--dr-primary-light), var(--dr-primary-soft));
+            border-bottom: 3px solid var(--dr-primary-gold);
+        }
+
+            .sidebar-header h3 {
+                font-size: 1rem;
+                color: white;
+            }
+
+            .sidebar-header p {
+                font-size: 0.8rem;
+                color: var(--dr-gold-light);
+            }
+
+        .close-sidebar {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            transition: var(--dr-transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+            .close-sidebar:hover {
+                background: var(--dr-primary-gold);
+                color: var(--dr-gray-700);
+                transform: rotate(90deg);
+            }
+
+        .main-menu-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .menu-main-item {
+            border-bottom: 1px solid var(--dr-border);
+        }
+
+        .menu-main-title {
+            padding: 15px 20px;
+            cursor: pointer;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: var(--dr-gray-700);
+            background: var(--dr-gray-50);
+        }
+
+            .menu-main-title i {
+                color: var(--dr-primary-gold);
+                width: 24px;
+            }
+
+        .menu-sub-items {
+            list-style: none;
+            padding: 0 20px 10px 20px;
+            display: none;
+        }
+
+        .menu-main-item.open .menu-sub-items {
+            display: block;
+        }
+
+        .menu-sub-items button {
+            width: 100%;
+            text-align: right;
+            background: none;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-radius: var(--dr-radius-sm);
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--dr-gray-600);
+            transition: var(--dr-transition);
+        }
+
+            .menu-sub-items button i {
+                color: var(--dr-primary-gold);
+                width: 22px;
+            }
+
+            .menu-sub-items button:hover {
+                background: var(--dr-gray-50);
+                color: var(--dr-gray-700);
+                padding-right: 20px;
+            }
+
+        /* ============================================
+           💬 6. رسائل التوست
+           ============================================ */
+        .toast-msg {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: var(--dr-bg-white);
+            color: var(--dr-gray-700);
+            padding: 12px 24px;
+            border-radius: var(--dr-radius-full);
+            z-index: 9998;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            font-size: 0.9rem;
+            box-shadow: var(--dr-shadow-md);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-right: 3px solid var(--dr-primary-gold);
+        }
+
+            .toast-msg.show {
+                opacity: 1;
+            }
+
+            .toast-msg i {
+                color: var(--dr-primary-gold);
+            }
+
+        /* ============================================
+           🔧 7. شريط الاختيار
+           ============================================ */
+        .selection-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 10px 0;
+            background: var(--dr-bg-white);
+            padding: 10px 16px;
+            border-radius: var(--dr-radius);
+            box-shadow: var(--dr-shadow-sm);
+            border: 1px solid rgba(74, 111, 165, 0.04);
+        }
+
+            .selection-bar label {
+                font-weight: 600;
+                color: var(--dr-gray-700);
+                font-size: 0.9rem;
+            }
+
+                .selection-bar label i {
+                    color: var(--dr-primary-gold);
+                    margin-left: 4px;
+                }
+
+        .select-filter {
+            padding: 6px 12px;
+            font-size: 13px;
+            border-radius: var(--dr-radius-sm);
+            border: 2px solid var(--dr-border);
+            background: var(--dr-bg-soft);
+            cursor: pointer;
+            outline: none;
+            min-width: 150px;
+            color: var(--dr-gray-700);
+            transition: var(--dr-transition);
+        }
+
+            .select-filter:focus {
+                border-color: var(--dr-primary-gold);
+                box-shadow: 0 0 0 3px rgba(232, 200, 74, 0.10);
+            }
+
+        /* ============================================
+           📊 8. منطقة المحتوى الديناميكي
+           ============================================ */
+        .dynamic-content-area {
+            background: var(--dr-bg-white);
+            border-radius: var(--dr-radius-lg);
+            padding: 20px;
+            box-shadow: var(--dr-shadow-sm);
+            margin-top: 20px;
+            width: 100%;
+            border: 1px solid rgba(74, 111, 165, 0.04);
+        }
+
+        .empty-msg {
+            padding: 30px 20px;
+            text-align: center;
+            color: var(--dr-gray-500);
+        }
+
+            .empty-msg i {
+                font-size: 2rem;
+                display: block;
+                margin-bottom: 10px;
+                color: var(--dr-gray-300);
+            }
+
+        /* ============================================
+           📋 9. الجداول
+           ============================================ */
+        .table-wrapper {
+            overflow-x: auto;
+            background: var(--dr-bg-white);
+            border-radius: var(--dr-radius-lg);
+            box-shadow: var(--dr-shadow-sm);
+            padding: 4px;
+            margin-top: 15px;
+            width: 100%;
+            border: 1px solid rgba(74, 111, 165, 0.04);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            min-width: 800px;
+        }
+
+            .data-table thead {
+                background: linear-gradient(135deg, var(--dr-primary-light), var(--dr-primary-soft)) !important;
+            }
+
+            .data-table th {
+                padding: 10px 8px;
+                text-align: center;
+                font-weight: 700;
+                color: #ffffff !important;
+                border-bottom: 2px solid var(--dr-primary-gold);
+                white-space: nowrap;
+                background: transparent !important;
+                border-left: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+                .data-table th:last-child {
+                    border-left: none;
+                }
+
+            .data-table td {
+                padding: 8px 6px;
+                text-align: center;
+                border-bottom: 1px solid var(--dr-border);
+                vertical-align: middle;
+                color: var(--dr-gray-600);
+            }
+
+            .data-table tr:hover td {
+                background: var(--dr-gray-50);
+            }
+
+            .data-table tbody tr:last-child td {
+                border-bottom: none;
+            }
+
+        /* ============================================
+           📝 10. حقول الإدخال
+           ============================================ */
+        .grade-input {
+            text-align: center;
+            width: 65px;
+            padding: 6px 4px;
+            border: 2px solid var(--dr-border);
+            border-radius: var(--dr-radius-sm);
+            font-size: 12px;
+            background: var(--dr-bg-soft);
+            transition: var(--dr-transition);
+            color: var(--dr-gray-700);
+        }
+
+            .grade-input:focus {
+                border-color: var(--dr-primary-gold);
+                outline: none;
+                box-shadow: 0 0 0 3px rgba(232, 200, 74, 0.10);
+                background: var(--dr-bg-white);
+            }
+
+            .grade-input:disabled {
+                background: var(--dr-gray-100);
+                color: var(--dr-gray-500);
+                cursor: not-allowed;
+                opacity: 0.7;
+            }
+
+            .grade-input.error {
+                border-color: var(--dr-danger) !important;
+                background: var(--dr-danger-light) !important;
+            }
+
+            .grade-input.saved {
+                background: var(--dr-success-light) !important;
+                border-color: var(--dr-success) !important;
+            }
+
+            .grade-input.empty-error {
+                border-color: var(--dr-danger) !important;
+                background: var(--dr-danger-light) !important;
+                animation: shake 0.3s ease-in-out;
+            }
+
+        @keyframes shake {
+            0%, 100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-5px);
+            }
+
+            75% {
+                transform: translateX(5px);
+            }
+        }
+
+        /* ============================================
+           🏷️ 11. شارات الحالة
+           ============================================ */
+        .status-badge {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: var(--dr-radius-full);
+            font-size: 11px;
+            font-weight: 600;
+            min-width: 50px;
+        }
+
+        .status-pass {
+            background: var(--dr-success-light);
+            color: var(--dr-success);
+        }
+
+        .status-warning {
+            background: var(--dr-warning-light);
+            color: var(--dr-warning);
+        }
+
+        .status-fail {
+            background: var(--dr-danger-light);
+            color: var(--dr-danger);
+        }
+
+        .status-empty {
+            background: var(--dr-gray-100);
+            color: var(--dr-gray-500);
+        }
+
+        .status-carry {
+            background: var(--dr-warning-light);
+            color: var(--dr-warning);
+        }
+
+        .status-supp {
+            background: #FDE68A;
+            color: #92400E;
+        }
+
+        .status-monitor {
+            background: #E0E7FF;
+            color: #3730A3;
+        }
+
+        /* ============================================
+           ⚡ 12. أزرار الإجراءات
+           ============================================ */
+        .action-icons i {
+            font-size: 14px;
+            cursor: pointer;
+            margin: 0 3px;
+            transition: var(--dr-transition);
+            padding: 4px;
+            border-radius: var(--dr-radius-sm);
+        }
+
+            .action-icons i:hover {
+                transform: scale(1.15);
+            }
+
+        .action-icons .fa-save {
+            color: var(--dr-success);
+        }
+
+            .action-icons .fa-save:hover {
+                background: var(--dr-success);
+                color: white;
+            }
+
+        .action-icons .fa-undo-alt {
+            color: var(--dr-warning);
+        }
+
+            .action-icons .fa-undo-alt:hover {
+                background: var(--dr-warning);
+                color: white;
+            }
+
+        .action-icons .disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .action-icons .fa-check-circle {
+            color: var(--dr-success);
+        }
+
+        /* ============================================
+           📑 13. التبويبات
+           ============================================ */
+        .tabs-container {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 16px;
+            border-bottom: 2px solid var(--dr-border);
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px 20px;
+            border: none;
+            background: transparent;
+            font-weight: 600;
+            color: var(--dr-gray-500) !important;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: var(--dr-transition);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-width: 150px;
+        }
+
+            .tab-btn.active {
+                color: var(--dr-gray-700) !important;
+                border-bottom-color: var(--dr-primary-gold);
+            }
+
+            .tab-btn:hover:not(.active) {
+                color: var(--dr-gray-700) !important;
+                background: var(--dr-gray-50);
+            }
+
+        .tab-content {
+            display: none;
+            width: 100%;
+        }
+
+            .tab-content.active {
+                display: block;
+                animation: fadeIn 0.3s ease;
+            }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============================================
+           🛠️ 14. شريط الأدوات
+           ============================================ */
+        .input-toolbar,
+        .display-toolbar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--dr-bg-soft);
+            padding: 8px 15px;
+            border-radius: var(--dr-radius);
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            width: 100%;
+            border: 1px solid rgba(74, 111, 165, 0.04);
+        }
+
+            .input-toolbar .search-box,
+            .display-toolbar .search-box {
+                flex: 2 1 200px;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                background: var(--dr-bg-white);
+                border: 2px solid var(--dr-border);
+                border-radius: var(--dr-radius-sm);
+                padding: 4px 10px;
+                transition: var(--dr-transition);
+            }
+
+                .input-toolbar .search-box:focus-within,
+                .display-toolbar .search-box:focus-within {
+                    border-color: var(--dr-primary-gold);
+                    box-shadow: 0 0 0 3px rgba(232, 200, 74, 0.08);
+                }
+
+                .input-toolbar .search-box i,
+                .display-toolbar .search-box i {
+                    color: var(--dr-gray-400);
+                    font-size: 13px;
+                }
+
+                .input-toolbar .search-box input,
+                .display-toolbar .search-box input {
+                    flex: 1;
+                    border: none;
+                    padding: 6px 0;
+                    font-size: 12px;
+                    outline: none;
+                    background: transparent;
+                    color: var(--dr-gray-700);
+                }
+
+                    .input-toolbar .search-box input::placeholder,
+                    .display-toolbar .search-box input::placeholder {
+                        color: var(--dr-gray-400);
+                    }
+
+            .input-toolbar .sort-wrapper,
+            .display-toolbar .sort-wrapper {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+            }
+
+                .input-toolbar .sort-wrapper label,
+                .display-toolbar .sort-wrapper label {
+                    font-size: 12px;
+                    color: var(--dr-gray-500);
+                    font-weight: 600;
+                }
+
+            .input-toolbar select,
+            .display-toolbar select {
+                padding: 4px 10px;
+                font-size: 12px;
+                border-radius: var(--dr-radius-sm);
+                border: 2px solid var(--dr-border);
+                background: var(--dr-bg-white);
+                cursor: pointer;
+                outline: none;
+                color: var(--dr-gray-700);
+                transition: var(--dr-transition);
+            }
+
+                .input-toolbar select:focus,
+                .display-toolbar select:focus {
+                    border-color: var(--dr-primary-gold);
+                }
+
+            .input-toolbar .toolbar-buttons,
+            .display-toolbar .toolbar-buttons {
+                display: flex;
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+
+            .input-toolbar .toolbar-btn,
+            .display-toolbar .toolbar-btn {
+                padding: 6px 14px;
+                border: none;
+                border-radius: var(--dr-radius-sm);
+                font-size: 12px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: var(--dr-transition);
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                color: #fff;
+            }
+
+                .input-toolbar .toolbar-btn:hover,
+                .display-toolbar .toolbar-btn:hover {
+                    transform: translateY(-1px);
+                    box-shadow: var(--dr-shadow);
+                }
+
+        .btn-refresh {
+            background: var(--dr-primary-light);
+        }
+
+            .btn-refresh:hover {
+                background: var(--dr-primary-soft);
+            }
+
+        .btn-save-all {
+            background: var(--dr-success);
+        }
+
+            .btn-save-all:hover {
+                background: #236B4E;
+            }
+
+        .btn-reset-all {
+            background: var(--dr-warning);
+        }
+
+            .btn-reset-all:hover {
+                background: #6F5522;
+            }
+
+        .btn-stats {
+            background: #8B5CF6;
+        }
+
+            .btn-stats:hover {
+                background: #7C3AED;
+            }
+
+        /* ============================================
+           📊 15. نافذة الإحصائيات
+           ============================================ */
+        .stats-modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--dr-bg-white);
+            border-radius: var(--dr-radius-lg);
+            box-shadow: var(--dr-shadow-lg);
+            padding: 25px;
+            z-index: 1100;
+            min-width: 400px;
+            max-width: 90%;
+            direction: rtl;
+            border: 1px solid rgba(74, 111, 165, 0.04);
+        }
+
+            .stats-modal.show {
+                display: block;
+            }
+
+        .stats-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--dr-primary-gold);
+        }
+
+            .stats-modal-header h3 {
+                color: var(--dr-gray-700);
+                margin: 0;
+            }
+
+        .stats-close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dr-gray-500);
+            transition: var(--dr-transition);
+        }
+
+            .stats-close-btn:hover {
+                color: var(--dr-gray-700);
+                transform: rotate(90deg);
+            }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .stats-item {
+            background: var(--dr-bg-soft);
+            padding: 15px;
+            border-radius: var(--dr-radius);
+            text-align: center;
+            border: 1px solid rgba(74, 111, 165, 0.04);
+        }
+
+            .stats-item .stats-number {
+                font-size: 2rem;
+                font-weight: 700;
+            }
+
+            .stats-item .stats-label {
+                font-size: 0.85rem;
+                color: var(--dr-gray-500);
+                margin-top: 5px;
+            }
+
+            .stats-item.pass .stats-number {
+                color: var(--dr-success);
+            }
+
+            .stats-item.fail .stats-number {
+                color: var(--dr-danger);
+            }
+
+            .stats-item.excellent .stats-number {
+                color: var(--dr-warning);
+            }
+
+            .stats-item.average .stats-number {
+                color: var(--dr-primary-light);
+            }
+
+        /* ============================================
+           📄 16. نافذة التقارير
+           ============================================ */
+        .report-modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--dr-bg-white);
+            border-radius: var(--dr-radius-lg);
+            box-shadow: var(--dr-shadow-lg);
+            padding: 20px;
+            z-index: 1100;
+            min-width: 250px;
+            border: 1px solid rgba(74, 111, 165, 0.04);
+            direction: rtl;
+            max-width: 90%;
+        }
+
+        .report-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--dr-border);
+        }
+
+            .report-modal-header strong {
+                color: var(--dr-gray-700);
+                font-size: 0.9rem;
+            }
+
+                .report-modal-header strong i {
+                    color: var(--dr-primary-gold);
+                }
+
+            .report-modal-header button {
+                background: none;
+                border: none;
+                font-size: 1.2rem;
+                cursor: pointer;
+                color: var(--dr-gray-500);
+                transition: var(--dr-transition);
+            }
+
+                .report-modal-header button:hover {
+                    color: var(--dr-gray-700);
+                }
+
+        .report-option {
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: var(--dr-radius-sm);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: var(--dr-transition);
+            color: var(--dr-gray-600);
+        }
+
+            .report-option:hover {
+                background: var(--dr-gray-50);
+                color: var(--dr-gray-700);
+            }
+
+            .report-option i {
+                width: 20px;
+            }
+
+        /* ============================================
+           🔑 17. نافذة تغيير كلمة المرور
+           ============================================ */
+        .password-modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--dr-bg-white);
+            border-radius: var(--dr-radius-lg);
+            box-shadow: var(--dr-shadow-lg);
+            padding: 20px;
+            z-index: 1100;
+            min-width: 250px;
+            border: 1px solid rgba(74, 111, 165, 0.04);
+            direction: rtl;
+            max-width: 90%;
+        }
+
+            .password-modal h3 {
+                margin-bottom: 20px;
+                color: var(--dr-gray-700);
+                border-bottom: 2px solid var(--dr-primary-gold);
+                display: inline-block;
+                padding-bottom: 5px;
+            }
+
+                .password-modal h3 i {
+                    color: var(--dr-primary-gold);
+                }
+
+        .form-group {
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+            .form-group label {
+                display: block;
+                margin-bottom: 5px;
+                font-weight: 600;
+                color: var(--dr-gray-700);
+                font-size: 0.85rem;
+            }
+
+            .form-group input {
+                width: 100%;
+                padding: 10px;
+                border: 2px solid var(--dr-border);
+                border-radius: var(--dr-radius-sm);
+                font-size: 14px;
+                transition: var(--dr-transition);
+                background: var(--dr-bg-soft);
+                color: var(--dr-gray-700);
+            }
+
+                .form-group input:focus {
+                    outline: none;
+                    border-color: var(--dr-primary-gold);
+                    box-shadow: 0 0 0 3px rgba(232, 200, 74, 0.10);
+                    background: var(--dr-bg-white);
+                }
+
+        .show-pwd-toggle {
+            position: absolute;
+            left: 12px;
+            top: 36px;
+            background: none;
+            border: none;
+            color: var(--dr-gray-400);
+            cursor: pointer;
+            font-size: 14px;
+            transition: var(--dr-transition);
+        }
+
+            .show-pwd-toggle:hover {
+                color: var(--dr-gray-700);
+            }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+            .modal-buttons button {
+                flex: 1;
+                padding: 10px;
+                border: none;
+                border-radius: var(--dr-radius-sm);
+                cursor: pointer;
+                font-weight: 700;
+                transition: var(--dr-transition);
+            }
+
+        .btn-save-password {
+            background: var(--dr-primary-gold);
+            color: var(--dr-gray-700);
+        }
+
+            .btn-save-password:hover {
+                background: #D4B040;
+                transform: translateY(-1px);
+            }
+
+        .btn-cancel-password {
+            background: var(--dr-gray-200);
+            color: var(--dr-gray-700);
+        }
+
+            .btn-cancel-password:hover {
+                background: var(--dr-gray-300);
+                transform: translateY(-1px);
+            }
+
+        #password-strength {
+            margin-bottom: 15px;
+            font-size: 12px;
+            display: none;
+        }
+
+        #strength-text {
+            font-weight: bold;
+        }
+
+        /* ============================================
+           📱 18. استجابة للشاشات الصغيرة           ============================================ */
+        @media (max-width: 992px) {
+            .main-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .logo-area {
+                justify-content: center;
+            }
+
+            .logout-btn {
+                align-self: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-modal {
+                min-width: unset;
+                width: 95%;
+            }
+
+            .data-table {
+                min-width: 700px;
+            }
+
+            .grade-input {
+                width: 50px;
+                font-size: 10px;
+            }
+
+            .input-toolbar,
+            .display-toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+                .input-toolbar .search-box,
+                .display-toolbar .search-box {
+                    min-width: 100%;
+                }
+
+                .input-toolbar .toolbar-buttons,
+                .display-toolbar .toolbar-buttons {
+                    justify-content: center;
+                }
+
+            .tabs-container {
+                flex-direction: column;
+            }
+
+            .tab-btn {
+                min-width: unset;
+                padding: 8px 12px;
+            }
+
+            .selection-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+                .selection-bar .select-filter {
+                    width: 100%;
+                }
+
+            .sidebar-menu {
+                width: 260px;
+            }
+
+            .password-modal {
+                width: 90%;
+                padding: 16px;
+            }
+
+            .report-modal {
+                min-width: 200px;
+                padding: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-header {
+                padding: 10px 12px;
+            }
+
+            .menu-toggle-btn {
+                padding: 8px 10px;
+            }
+
+                .menu-toggle-btn span {
+                    width: 20px;
+                }
+
+            .logo-text h2 {
+                font-size: 1rem;
+            }
+
+            .doctor-logo-img {
+                width: 36px;
+                height: 36px;
+            }
+
+            .logout-btn {
+                padding: 6px 12px;
+                font-size: 0.75rem;
+            }
+
+            .welcome-message {
+                padding: 20px 15px;
+            }
+
+                .welcome-message h3 {
+                    font-size: 1.1rem;
+                }
+
+            .data-table th,
+            .data-table td {
+                padding: 4px 3px;
+                font-size: 0.6rem;
+            }
+
+            .grade-input {
+                width: 40px;
+                padding: 3px;
+                font-size: 0.6rem;
+            }
+
+            .input-toolbar .toolbar-btn,
+            .display-toolbar .toolbar-btn {
+                padding: 4px 10px;
+                font-size: 10px;
+            }
+
+            .stats-item .stats-number {
+                font-size: 1.5rem;
+            }
+
+            .sidebar-menu {
+                width: 220px;
+            }
+        }
+
+        /* ============================================
+           🖱️ 19. شريط التمرير
+           ============================================ */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dr-gray-200);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--dr-primary-gold);
+            border-radius: 10px;
+        }
+
+            ::-webkit-scrollbar-thumb:hover {
+                background: #D4B040;
+            }
+
+        /* ============================================
+           🌙 20. دعم الوضع المظلم
+           ============================================ */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --dr-bg-page: #142026;
+                --dr-bg-white: #1A2A32;
+                --dr-bg-soft: #1E2A38;
+                --dr-gray-50: #1E2A38;
+                --dr-gray-100: #2D3B4A;
+                --dr-gray-200: #3A4A5A;
+                --dr-gray-300: #4A5A6A;
+                --dr-gray-400: #6A7A8A;
+                --dr-gray-500: #8A9AAA;
+                --dr-gray-600: #A8BCCE;
+                --dr-gray-700: #E8EEF5;
+                --dr-border: #2D3B4A;
+                --dr-primary-light: #6B8FC4;
+                --dr-primary-soft: #8AACD4;
+                --dr-primary-gold: #E8C84A;
+                --dr-shadow-sm: 0 2px 12px rgba(0,0,0,0.2);
+                --dr-shadow: 0 4px 20px rgba(0,0,0,0.25);
+                --dr-shadow-md: 0 8px 32px rgba(0,0,0,0.3);
+                --dr-shadow-lg: 0 12px 48px rgba(0,0,0,0.35);
+            }
+
+            body {
+                background: linear-gradient(145deg, #142026 0%, #1A2A32 100%);
+            }
+
+                body::before {
+                    background: radial-gradient(ellipse, rgba(232, 200, 74, 0.04) 0%, transparent 70%);
+                }
+
+                body::after {
+                    background: radial-gradient(ellipse, rgba(107, 143, 196, 0.03) 0%, transparent 70%);
+                }
+
+            .main-header {
+                background: #1A2A32;
+                border-color: rgba(255, 255, 255, 0.04);
+            }
+
+            .welcome-message {
+                background: #1A2A32;
+                border-color: rgba(255, 255, 255, 0.04);
+            }
+
+                .welcome-message h3 {
+                    color: var(--dr-gray-700);
+                }
+
+                .welcome-message p {
+                    color: var(--dr-gray-500);
+                }
+
+            .sidebar-menu {
+                background: #1A2A32;
+                border-left-color: var(--dr-primary-gold);
+            }
+
+            .sidebar-header {
+                background: linear-gradient(135deg, #1A2A32, #2D3B4A);
+            }
+
+                .sidebar-header h3 {
+                    color: var(--dr-gray-700);
+                }
+
+            .menu-main-title {
+                background: rgba(255, 255, 255, 0.02);
+                color: var(--dr-gray-700);
+            }
+
+            .menu-sub-items button {
+                color: var(--dr-gray-500);
+            }
+
+                .menu-sub-items button:hover {
+                    background: rgba(255, 255, 255, 0.02);
+                    color: var(--dr-gray-700);
+                }
+
+            .selection-bar {
+                background: #1A2A32;
+                border-color: rgba(255, 255, 255, 0.04);
+            }
+
+                .selection-bar label {
+                    color: var(--dr-gray-600);
+                }
+
+            .select-filter {
+                background: #142026;
+                border-color: #2D3B4A;
+                color: var(--dr-gray-600);
+            }
+
+                .select-filter:focus {
+                    border-color: var(--dr-primary-gold);
+                }
+
+            .dynamic-content-area {
+                background: #1A2A32;
+                border-color: rgba(255, 255, 255, 0.04);
+            }
+
+            .data-table td {
+                border-color: rgba(255, 255, 255, 0.04);
+                color: var(--dr-gray-500);
+            }
+
+            .data-table tr:hover td {
+                background: rgba(255, 255, 255, 0.02);
+            }
+
+            .grade-input {
+                background: #142026;
+                border-color: #2D3B4A;
+                color: var(--dr-gray-600);
+            }
+
+                .grade-input:focus {
+                    background: #1A2A32;
+                    border-color: var(--dr-primary-gold);
+                }
+
+            .input-toolbar,
+            .display-toolbar {
+                background: rgba(255, 255, 255, 0.02);
+                border-color: rgba(255, 255, 255, 0.04);
+            }
+
+                .input-toolbar .search-box,
+                .display-toolbar .search-box {
+                    background: #142026;
+                    border-color: #2D3B4A;
+                }
+
+                    .input-toolbar .search-box input,
+                    .display-toolbar .search-box input {
+                        color: var(--dr-gray-600);
+                    }
+
+                .input-toolbar select,
+                .display-toolbar select {
+                    background: #142026;
+                    border-color: #2D3B4A;
+                    color: var(--dr-gray-600);
+                }
+
+            .stats-modal {
+                background: #1A2A32;
+                border-color: rgba(255, 255, 255, 0.04);
+            }
+
+            .stats-modal-header h3 {
+                color: var(--dr-gray-700);
+            }
+
+            .stats-item {
+                background: rgba(255, 255, 255, 0.02);
+                border-color: rgba(255, 255, 255, 0.04);
+            }
+
+            .report-modal {
+                background: #1A2A32;
+                border-color: rgba(255, 255, 255, 0.04);
+            }
+
+            .report-modal-header strong {
+                color: var(--dr-gray-700);
+            }
+
+            .report-option {
+                color: var(--dr-gray-500);
+            }
+
+                .report-option:hover {
+                    background: rgba(255, 255, 255, 0.02);
+                    color: var(--dr-gray-700);
+                }
+
+            .password-modal {
+                background: #1A2A32;
+                border-color: rgba(255, 255, 255, 0.04);
+            }
+
+                .password-modal h3 {
+                    color: var(--dr-gray-700);
+                }
+
+            .form-group input {
+                background: #142026;
+                border-color: #2D3B4A;
+                color: var(--dr-gray-600);
+            }
+
+                .form-group input:focus {
+                    background: #1A2A32;
+                }
+
+            .form-group label {
+                color: var(--dr-gray-500);
+            }
+
+            .toast-msg {
+                background: #1A2A32;
+                color: var(--dr-gray-700);
+                border-color: rgba(255, 255, 255, 0.04);
+            }
+
+            .logout-btn {
+                border-color: rgba(232, 200, 74, 0.15);
+                color: var(--dr-primary-gold);
+            }
+
+                .logout-btn:hover {
+                    background: var(--dr-primary-gold);
+                    color: var(--dr-gray-700);
+                }
+
+            .menu-toggle-btn {
+                border-color: rgba(232, 200, 74, 0.15);
+            }
+
+                .menu-toggle-btn span {
+                    background: var(--dr-primary-gold);
+                }
+
+                .menu-toggle-btn:hover {
+                    background: var(--dr-primary-gold);
+                }
+
+                    .menu-toggle-btn:hover span {
+                        background: var(--dr-gray-700);
+                    }
+
+            .btn-refresh {
+                background: #4A6FA5;
+            }
+
+            .btn-save-all {
+                background: #2D7D5A;
+            }
+
+            .btn-reset-all {
+                background: #8A6D2B;
+            }
+
+            .btn-stats {
+                background: #6B5B8A;
+            }
+
+            .btn-save-password {
+                background: var(--dr-primary-gold);
+                color: var(--dr-gray-700);
+            }
+
+            .btn-cancel-password {
+                background: #2D3B4A;
+                color: var(--dr-gray-500);
+            }
+
+                .btn-cancel-password:hover {
+                    background: #3A4A5A;
+                }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- ===== رأس الصفحة ===== -->
+        <div class="main-header">
+            <button id="menuToggleBtn" class="menu-toggle-btn"><span></span><span></span><span></span></button>
+            <div class="logo-area">
+                <img src="https://via.placeholder.com/45?text=Logo" class="doctor-logo-img" alt="شعار الجامعة" />
+                <div class="logo-text"><h2>جامعة تعز</h2><span>نظام إدارة شؤون الطلاب</span></div>
+            </div>
+            <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> خروج</button>
+        </div>
+
+        <!-- ===== رسالة الترحيب ===== -->
+        <div id="welcomeMessage" class="welcome-message">
+            <i class="fas fa-chalkboard-user"></i>
+            <h3 id="welcomeTitle">مرحباً دكتور في نظام إدارة شؤون الطلاب</h3>
+            <p>اختر أحد العناصر من القائمة الجانبية للبدء</p>
+        </div>
+
+        <!-- ===== المحتوى الديناميكي ===== -->
+        <div id="dynamicContent" style="display: none;">
+            <div class="dynamic-content-area">
+                <div id="subjects-container" class="selection-bar"></div>
+
+                <div class="tabs-container" id="grades-tabs">
+                    <button class="tab-btn active" data-tab="input-tab"><i class="fas fa-edit"></i> إدخال الدرجات</button>
+                    <button class="tab-btn" data-tab="display-tab"><i class="fas fa-eye"></i> عرض الدرجات</button>
+                </div>
+
+                <div id="input-tab" class="tab-content active">
+                    <div class="input-toolbar">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="input-search-input" placeholder="بحث بالاسم أو الرقم الجامعي..." />
+                        </div>
+                        <div class="sort-wrapper">
+                            <label><i class="fas fa-sort"></i> ترتيب:</label>
+                            <select id="input-sort-select">
+                                <option value="id_asc">الرقم ↑</option>
+                                <option value="id_desc">الرقم ↓</option>
+                                <option value="name_asc">الاسم ↑</option>
+                                <option value="name_desc">الاسم ↓</option>
+                            </select>
+                        </div>
+                        <div class="toolbar-buttons">
+                            <button class="toolbar-btn btn-refresh" id="btn-refresh-data" title="تحديث البيانات من قاعدة البيانات">
+                                <i class="fas fa-sync-alt"></i> تحديث
+                            </button>
+                            <button class="toolbar-btn btn-save-all" id="btn-save-all-grades" title="حفظ جميع الدرجات في قاعدة البيانات">
+                                <i class="fas fa-save"></i> حفظ الكل
+                            </button>
+                            <button class="toolbar-btn btn-reset-all" id="btn-reset-all-grades" title="إعادة تعيين جميع الدرجات">
+                                <i class="fas fa-undo-alt"></i> إعادة تعيين
+                            </button>
+                            <button class="toolbar-btn btn-stats" id="btn-show-stats" title="عرض الإحصائيات">
+                                <i class="fas fa-chart-bar"></i> إحصائيات
+                            </button>
+                        </div>
+                    </div>
+                    <div id="input-grades-container"></div>
+                </div>
+
+                <div id="display-tab" class="tab-content">
+                    <div class="display-toolbar">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="display-search-input" placeholder="بحث بالاسم أو الرقم الجامعي..." />
+                        </div>
+                        <div class="sort-wrapper">
+                            <label><i class="fas fa-sort"></i> ترتيب:</label>
+                            <select id="display-sort-select">
+                                <option value="id_asc">الرقم ↑</option>
+                                <option value="id_desc">الرقم ↓</option>
+                                <option value="name_asc">الاسم ↑</option>
+                                <option value="name_desc">الاسم ↓</option>
+                                <option value="total_desc">المجموع ↓ (الأعلى أولاً)</option>
+                            </select>
+                        </div>
+                        <div class="toolbar-buttons">
+                            <button class="toolbar-btn btn-stats" id="btn-show-stats-display" title="عرض الإحصائيات">
+                                <i class="fas fa-chart-bar"></i> إحصائيات
+                            </button>
+                        </div>
+                    </div>
+                    <div id="display-grades-container"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== القائمة الجانبية ===== -->
+    <div id="sidebarMenu" class="sidebar-menu">
+        <div class="sidebar-header">
+            <button id="closeSidebarBtn" class="close-sidebar"><i class="fas fa-times"></i></button>
+            <div>
+                <h3><i class="fas fa-chalkboard-user"></i> القائمة الرئيسية</h3>
+                <p>لوحة الدكتور</p>
+            </div>
+        </div>
+        <ul class="main-menu-list">
+            <li class="menu-main-item">
+                <div class="menu-main-title"><i class="fas fa-chart-line"></i> إدارة الدرجات</div>
+                <ul class="menu-sub-items"><li><button id="menu-grades-btn"><i class="fas fa-edit"></i> إدارة الدرجات</button></li></ul>
+            </li>
+            <li class="menu-main-item">
+                <div class="menu-main-title"><i class="fas fa-chart-bar"></i> التقارير والإحصائيات</div>
+                <ul class="menu-sub-items"><li><button id="menu-reports-btn"><i class="fas fa-chart-line"></i> عرض التقارير والإحصائيات</button></li></ul>
+            </li>
+            <li class="menu-main-item">
+                <div class="menu-main-title"><i class="fas fa-key"></i> كلمة المرور</div>
+                <ul class="menu-sub-items"><li><button id="menu-change-password-btn"><i class="fas fa-lock"></i> تغيير كلمة المرور</button></li></ul>
+            </li>
+            <li class="menu-main-item">
+                <div class="menu-main-title"><i class="fas fa-book-open"></i> المكتبة الرقمية</div>
+                <ul class="menu-sub-items"><li><button id="menu-library-btn"><i class="fas fa-landmark"></i> المكتبة الرقمية</button></li></ul>
+            </li>
+        </ul>
+    </div>
+    <div id="menuOverlay" class="menu-overlay"></div>
+
+    <!-- ===== نافذة الإحصائيات ===== -->
+    <div id="statsModal" class="stats-modal">
+        <div class="stats-modal-header">
+            <h3><i class="fas fa-chart-bar"></i> إحصائيات الدرجات</h3>
+            <button class="stats-close-btn" id="closeStatsBtn">&times;</button>
+        </div>
+        <div id="statsContent">
+            <div class="stats-grid">
+                <div class="stats-item pass">
+                    <div class="stats-number" id="stats-pass">0</div>
+                    <div class="stats-label">✅ ناجح</div>
+                </div>
+                <div class="stats-item fail">
+                    <div class="stats-number" id="stats-fail">0</div>
+                    <div class="stats-label">❌ راسب</div>
+                </div>
+                <div class="stats-item excellent">
+                    <div class="stats-number" id="stats-excellent">0</div>
+                    <div class="stats-label">⭐ ممتاز (≥90)</div>
+                </div>
+                <div class="stats-item average">
+                    <div class="stats-number" id="stats-average">0</div>
+                    <div class="stats-label">📊 متوسط المجموع</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== نافذة التقارير ===== -->
+    <div id="reportModal" class="report-modal">
+        <div class="report-modal-header">
+            <strong><i class="fas fa-chart-line"></i> التقارير والتصفية</strong>
+            <button id="closeReportModalBtn">&times;</button>
+        </div>
+        <div id="reportOptions">
+            <div class="report-option" data-filter="all"><i class="fas fa-users"></i> <span>الكل</span></div>
+            <div class="report-option" data-filter="passed"><i class="fas fa-check-circle" style="color:#2D7D5A;"></i> <span>الناجحين</span></div>
+            <div class="report-option" data-filter="failed"><i class="fas fa-times-circle" style="color:#B33A3A;"></i> <span>الراسبين</span></div>
+            <div class="report-option" data-filter="excellent"><i class="fas fa-star" style="color:#8A6D2B;"></i> <span>المتميزين (≥90)</span></div>
+            <div class="report-option" data-filter="top"><i class="fas fa-trophy" style="color:#E8C84A;"></i> <span>أعلى درجة</span></div>
+            <div class="report-option" data-filter="lowest"><i class="fas fa-arrow-down" style="color:#B33A3A;"></i> <span>أدنى درجة</span></div>
+        </div>
+    </div>
+
+    <!-- ===== نافذة تغيير كلمة المرور ===== -->
+    <div id="passwordModal" class="password-modal">
+        <h3><i class="fas fa-key"></i> تغيير كلمة المرور</h3>
+        <div class="form-group">
+            <label>كلمة المرور الحالية</label>
+            <input type="password" id="currentPassword" placeholder="أدخل كلمة المرور الحالية" />
+            <button class="show-pwd-toggle" data-target="currentPassword"><i class="fas fa-eye"></i></button>
+        </div>
+        <div class="form-group">
+            <label>كلمة المرور الجديدة</label>
+            <input type="password" id="newPassword" placeholder="أدخل كلمة المرور الجديدة" />
+            <button class="show-pwd-toggle" data-target="newPassword"><i class="fas fa-eye"></i></button>
+        </div>
+        <div class="form-group">
+            <label>تأكيد كلمة المرور الجديدة</label>
+            <input type="password" id="confirmPassword" placeholder="أعد إدخال كلمة المرور الجديدة" />
+            <button class="show-pwd-toggle" data-target="confirmPassword"><i class="fas fa-eye"></i></button>
+        </div>
+        <div id="password-strength">
+            <span>قوة كلمة المرور: </span>
+            <span id="strength-text" style="font-weight:bold;">ضعيفة</span>
+        </div>
+        <div class="modal-buttons">
+            <button id="savePasswordBtn" class="btn-save-password"><i class="fas fa-save"></i> حفظ</button>
+            <button id="cancelPasswordBtn" class="btn-cancel-password"><i class="fas fa-times"></i> إلغاء</button>
+        </div>
+    </div>
+
+    <!-- ===== رسائل التوست ===== -->
+    <div id="toastMsg" class="toast-msg"><i class="fas fa-info-circle"></i> <span id="toastText"></span></div>
+
+    <script type="module">
+        // =================================================================
+        // 1. CONFIG
+        // =================================================================
+        const config = {
+            API_BASE_URL: "https://localhost:7190/api",
+            TOKEN_KEY: "auth_token",
+            USER_KEY: "current_user",
+            SESSION_TIMEOUT_MINUTES: 30
+        };
+
+        // =================================================================
+        // 2. REAL API
+        // =================================================================
+        class RealAPI {
+            constructor() {
+                this.baseURL = config.API_BASE_URL;
+                this.authManager = null;
+            }
+
+            setAuthManager(authManager) {
+                this.authManager = authManager;
+            }
+
+            getHeaders() {
+                const headers = { 'Content-Type': 'application/json' };
+                let token = null;
+                if (this.authManager && typeof this.authManager.getToken === 'function') {
+                    token = this.authManager.getToken();
+                }
+                if (!token) {
+                    token = localStorage.getItem(config.TOKEN_KEY) ||
+                        sessionStorage.getItem(config.TOKEN_KEY) ||
+                        localStorage.getItem('token') ||
+                        sessionStorage.getItem('token');
+                }
+                if (token && token !== "null" && token !== "undefined" && token.trim() !== "") {
+                    let cleanToken = token.trim();
+                    if (cleanToken.startsWith("Bearer ")) cleanToken = cleanToken.substring(7).trim();
+                    headers['Authorization'] = `Bearer ${cleanToken}`;
+                }
+                return headers;
+            }
+
+            async _request(method, endpoint, data = null, options = {}) {
+                try {
+                    let cleanEndpoint = endpoint.trim();
+                    if (cleanEndpoint.toLowerCase().startsWith('/api/')) cleanEndpoint = cleanEndpoint.substring(4);
+                    else if (cleanEndpoint.toLowerCase().startsWith('api/')) cleanEndpoint = cleanEndpoint.substring(3);
+                    const base = this.baseURL.replace(/\/$/, '');
+                    const path = cleanEndpoint.startsWith('/') ? cleanEndpoint : `/${cleanEndpoint}`;
+                    const finalURL = `${base}${path}`;
+                    const mergedHeaders = { ...this.getHeaders(), ...(options.headers || {}) };
+                    const fetchOptions = { method, headers: mergedHeaders, ...options };
+                    if (data && method !== 'GET') {
+                        fetchOptions.body = JSON.stringify(data);
+                    }
+                    const response = await fetch(finalURL, fetchOptions);
+                    let responseBody = null;
+                    const contentType = response.headers.get('content-type');
+                    if (contentType && contentType.includes('application/json')) {
+                        responseBody = await response.json();
+                    } else {
+                        responseBody = await response.text();
+                    }
+
+                    if (response.status === 401) {
+                        this._handleAuthError();
+                        return { success: false, status: 401, message: 'غير مصرح، يرجى تسجيل الدخول مجدداً' };
+                    }
+                    if (!response.ok) {
+                        let errorMsg = `خطأ ${response.status}`;
+                        if (responseBody) {
+                            if (typeof responseBody === 'object') {
+                                errorMsg = responseBody.message || responseBody.error || JSON.stringify(responseBody);
+                            } else {
+                                errorMsg = String(responseBody);
+                            }
+                        }
+                        return { success: false, status: response.status, message: errorMsg };
+                    }
+                    return { success: true, data: responseBody };
+                } catch (e) {
+                    console.error(`❌ ${method} ${endpoint} Error:`, e);
+                    return { success: false, message: e.message || 'حدث خطأ في الاتصال بالسيرفر' };
+                }
+            }
+
+            async get(endpoint, options = {}) {
+                const result = await this._request('GET', endpoint, null, options);
+                return result.success ? result.data : null;
+            }
+
+            async post(endpoint, data, options = {}) {
+                const result = await this._request('POST', endpoint, data, options);
+                return result;
+            }
+
+            _handleAuthError() {
+                this.clearToken();
+                if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('auth:unauthorized'));
+            }
+
+            clearToken() {
+                localStorage.removeItem(config.TOKEN_KEY);
+                sessionStorage.removeItem(config.TOKEN_KEY);
+                localStorage.removeItem('token');
+                sessionStorage.removeItem('token');
+            }
+
+            setToken(token) {
+                if (token) {
+                    localStorage.setItem(config.TOKEN_KEY, token);
+                    sessionStorage.setItem(config.TOKEN_KEY, token);
+                }
+            }
+
+            _extractUserId(obj) {
+                if (!obj) return null;
+                const keys = ['userId', 'UserId', 'id', 'Id', 'user_id'];
+                for (let key of keys) {
+                    if (obj[key] !== undefined && obj[key] !== null) {
+                        const id = Number(obj[key]);
+                        if (!isNaN(id) && id > 0) return id;
+                    }
+                }
+                return null;
+            }
+
+            // ===== دوال API =====
+            async login(username, password) {
+                const result = await this.post('/auth/login', { username, password });
+                if (!result.success) return { success: false, message: result.message || 'فشل الاتصال بالسيرفر' };
+                const data = result.data;
+                const secureToken = data.token || data.Token || data.accessToken || data.AccessToken;
+                if (secureToken) {
+                    this.setToken(secureToken);
+                    const userId = this._extractUserId(data);
+                    if (userId) sessionStorage.setItem('userId', String(userId));
+                    return { success: true, ...data };
+                }
+                return { success: false, message: data.message || 'فشل تسجيل الدخول' };
+            }
+
+            async logout() {
+                this.clearToken();
+                sessionStorage.removeItem('userId');
+                return true;
+            }
+
+            async getDoctorByUserId(userId, options = {}) {
+                const result = await this.get(`/doctor/by-user/${userId}`, options);
+                return result || null;
+            }
+
+            async getSubjectsByDoctor(doctorId, options = {}) {
+                const result = await this.get(`/doctor/${doctorId}/subjects`, options);
+                if (result && result.success && Array.isArray(result.subjects)) {
+                    return result.subjects;
+                }
+                return [];
+            }
+
+            async getStudentsBySubject(subjectId, options = {}) {
+                const result = await this.get(`/doctor/subject/${subjectId}/students`, options);
+                if (result && result.success && Array.isArray(result.students)) {
+                    return result.students;
+                }
+                return [];
+            }
+
+            // ===== التعديل الرئيسي: استخدام /subjects بدلاً من /doctor/subject =====
+            async getSubjectById(subjectId, options = {}) {
+                const result = await this.get(`/subjects/${subjectId}`, options);
+                return result || null;
+            }
+
+            async getGrades(subjectId, options = {}) {
+                const result = await this.get(`/grades/subject/${subjectId}`, options);
+                return result || { gradeData: {} };
+            }
+
+            async saveFullGrade(payload, options = {}) {
+                const result = await this.post('/grades/save-full', payload, options);
+                return result;
+            }
+
+            async changePassword(userId, oldPassword, newPassword, options = {}) {
+                const payload = { userId, oldPassword, newPassword };
+                return await this.post('/auth/change-password', payload, options);
+            }
+        }
+
+        // =================================================================
+        // 3. AUTH MANAGER
+        // =================================================================
+        class AuthManager {
+            constructor() {
+                this.api = new RealAPI();
+                this.api.setAuthManager(this);
+                this.currentUser = null;
+                this.sessionKey = config.USER_KEY || 'current_user';
+                this.sessionTimeout = null;
+                this.loadSession();
+            }
+
+            getToken() {
+                return localStorage.getItem(config.TOKEN_KEY) ||
+                    sessionStorage.getItem(config.TOKEN_KEY) ||
+                    localStorage.getItem('token') ||
+                    sessionStorage.getItem('token') ||
+                    null;
+            }
+
+            loadSession() {
+                const saved = sessionStorage.getItem(this.sessionKey);
+                if (saved) {
+                    try {
+                        const parsed = JSON.parse(saved);
+                        this.currentUser = parsed.user;
+                    } catch (e) { console.error("Session parse error", e); }
+                }
+            }
+
+            saveSession() {
+                if (this.currentUser) {
+                    sessionStorage.setItem(this.sessionKey, JSON.stringify({ user: this.currentUser }));
+                }
+            }
+
+            clearSession() {
+                this.currentUser = null;
+                sessionStorage.removeItem(this.sessionKey);
+                sessionStorage.removeItem('userId');
+                localStorage.removeItem(config.TOKEN_KEY);
+                localStorage.removeItem('token');
+                if (this.sessionTimeout) { clearTimeout(this.sessionTimeout); }
+            }
+
+            async login(username, password) {
+                const result = await this.api.login(username, password);
+                if (result && result.success) {
+                    const user = result.user || result.User;
+                    const token = result.token || result.Token || result.accessToken;
+                    if (token) {
+                        localStorage.setItem(config.TOKEN_KEY, token);
+                        sessionStorage.setItem(config.TOKEN_KEY, token);
+                        localStorage.setItem('token', token);
+                        sessionStorage.setItem('token', token);
+                        this.api.setToken(token);
+                    }
+                    this.currentUser = {
+                        UserId: user.UserId || user.userId || user.id,
+                        Username: user.Username || user.username,
+                        FullName: user.FullName || user.fullName || user.name,
+                        UserType: user.UserType || user.userType,
+                        StudentId: user.StudentId || user.studentId,
+                        IsActive: true,
+                        ChangePassword: user.ChangePassword !== undefined ? user.ChangePassword : user.changePassword
+                    };
+                    if (this.currentUser.StudentId) {
+                        localStorage.setItem('studentId', String(this.currentUser.StudentId));
+                        sessionStorage.setItem('studentId', String(this.currentUser.StudentId));
+                    }
+                    localStorage.setItem('userId', String(this.currentUser.UserId));
+                    sessionStorage.setItem('userId', String(this.currentUser.UserId));
+                    this.saveSession();
+                    this.startSessionTimeout();
+                }
+                return result;
+            }
+
+            logout() {
+                this.clearSession();
+            }
+
+            startSessionTimeout() {
+                if (config.SESSION_TIMEOUT_MINUTES) {
+                    this.sessionTimeout = setTimeout(() => {
+                        this.logout();
+                        alert('انتهت الجلسة، يرجى تسجيل الدخول مجدداً');
+                        window.location.href = 'home.html';
+                    }, config.SESSION_TIMEOUT_MINUTES * 60 * 1000);
+                }
+            }
+
+            isAuthenticated() { return this.currentUser !== null; }
+            getCurrentUser() { return this.currentUser; }
+            getUserId() { return this.currentUser?.UserId || localStorage.getItem('userId') || null; }
+            getUserType() { return this.currentUser?.UserType || null; }
+            getFullName() { return this.currentUser?.FullName || ''; }
+            isDoctor() { const t = this.getUserType(); return t === 'دكتور' || t === 'Doctor'; }
+        }
+
+        // =================================================================
+        // 4. APIClient
+        // =================================================================
+        class APIClient {
+            constructor() {
+                this.api = new RealAPI();
+                this.authManager = null;
+            }
+
+            setAuthManager(authManager) {
+                this.authManager = authManager;
+                if (this.api && typeof this.api.setAuthManager === 'function') {
+                    this.api.setAuthManager(authManager);
+                }
+            }
+
+            _getToken() {
+                if (this.authManager && typeof this.authManager.getToken === 'function') {
+                    const token = this.authManager.getToken();
+                    if (token) return token;
+                }
+                return sessionStorage.getItem(config.TOKEN_KEY) ||
+                    localStorage.getItem(config.TOKEN_KEY) ||
+                    sessionStorage.getItem('token') ||
+                    localStorage.getItem('token') ||
+                    null;
+            }
+
+            async get(endpoint) {
+                const token = this._getToken();
+                const options = { headers: { 'Content-Type': 'application/json' } };
+                if (token) options.headers['Authorization'] = `Bearer ${token}`;
+                return await this.api.get(endpoint, options);
+            }
+
+            async post(endpoint, data) {
+                const token = this._getToken();
+                const options = { headers: { 'Content-Type': 'application/json' } };
+                if (token) options.headers['Authorization'] = `Bearer ${token}`;
+                return await this.api.post(endpoint, data, options);
+            }
+
+            async login(username, password) { return await this.api.login(username, password); }
+            async logout() { return await this.api.logout(); }
+            async changePassword(userId, oldPassword, newPassword) {
+                return await this.post('/auth/change-password', { userId, oldPassword, newPassword });
+            }
+            async getDoctorByUserId(userId) { return await this.api.getDoctorByUserId(userId); }
+            async getSubjectsByDoctor(doctorId) { return await this.api.getSubjectsByDoctor(doctorId); }
+            async getStudentsBySubject(subjectId) { return await this.api.getStudentsBySubject(subjectId); }
+
+            // ===== التعديل الرئيسي: استخدام /subjects بدلاً من /doctor/subject =====
+            async getSubjectById(subjectId) {
+                const token = this._getToken();
+                const options = { headers: { 'Content-Type': 'application/json' } };
+                if (token) options.headers['Authorization'] = `Bearer ${token}`;
+                const result = await this.api.get(`/subjects/${subjectId}`, options);
+                return result || null;
+            }
+
+            async getGrades(subjectId) { return await this.api.getGrades(subjectId); }
+            async saveFullGrade(payload) { return await this.api.saveFullGrade(payload); }
+        }
+
+        // =================================================================
+        // 5. UI MANAGER
+        // =================================================================
+        class UIManager {
+            constructor() {
+                this.loadingOverlay = null;
+                this.init();
+            }
+
+            init() {
+                this.createLoadingOverlay();
+            }
+
+            createLoadingOverlay() {
+                if (document.getElementById('loading-overlay')) return;
+                const overlay = document.createElement('div');
+                overlay.id = 'loading-overlay';
+                overlay.style.cssText = `
+                        position: fixed; top:0; left:0; width:100%; height:100%;
+                        background:rgba(0,0,0,0.5); display:none; justify-content:center;
+                        align-items:center; z-index:9999; backdrop-filter:blur(3px);
+                    `;
+                overlay.innerHTML = `
+                        <div style="background:white; padding:20px 30px; border-radius:16px; text-align:center;">
+                            <i class="fas fa-spinner fa-pulse fa-2x" style="color:#2563EB;"></i>
+                            <p style="margin-top:10px; color:#1F2937;">جاري التحميل...</p>
+                        </div>
+                    `;
+                document.body.appendChild(overlay);
+                this.loadingOverlay = overlay;
+            }
+
+            showLoading(message = 'جاري التحميل...') {
+                if (this.loadingOverlay) {
+                    const text = this.loadingOverlay.querySelector('p');
+                    if (text) text.textContent = message;
+                    this.loadingOverlay.style.display = 'flex';
+                }
+            }
+
+            hideLoading() {
+                if (this.loadingOverlay) this.loadingOverlay.style.display = 'none';
+            }
+
+            showSuccess(message) { this.showToast(message, '#10B981'); }
+            showError(message) { this.showToast(message, '#EF4444'); }
+            showInfo(message) { this.showToast(message, '#2563EB'); }
+            showWarning(message) { this.showToast(message, '#F59E0B'); }
+
+            showToast(message, bgColor = '#1F2937') {
+                let toast = document.getElementById('custom-toast');
+                if (!toast) {
+                    toast = document.createElement('div');
+                    toast.id = 'custom-toast';
+                    toast.style.cssText = `
+                            position:fixed; bottom:20px; left:20px; background:#1F2937;
+                            color:white; padding:12px 24px; border-radius:50px; z-index:9998;
+                            opacity:0; transition:opacity 0.3s ease; pointer-events:none;
+                            font-size:0.9rem; box-shadow:0 4px 12px rgba(0,0,0,0.15);
+                        `;
+                    document.body.appendChild(toast);
+                }
+                toast.style.backgroundColor = bgColor;
+                toast.textContent = message;
+                toast.style.opacity = '1';
+                setTimeout(() => { toast.style.opacity = '0'; }, 3000);
+            }
+        }
+
+        // =================================================================
+        // 6. VALIDATION SERVICE
+        // =================================================================
+        class ValidationService {
+            validateGrade(value, maxGrade) {
+                if (value === '' || value === null || value === undefined) {
+                    return { valid: true, sanitizedValue: null, message: '' };
+                }
+                const num = parseFloat(value);
+                if (isNaN(num)) {
+                    return { valid: false, sanitizedValue: null, message: 'الرجاء إدخال رقم صحيح' };
+                }
+                if (num < 0) {
+                    return { valid: false, sanitizedValue: null, message: 'الدرجة لا يمكن أن تكون سالبة' };
+                }
+                if (num > maxGrade) {
+                    return { valid: false, sanitizedValue: null, message: `الدرجة تتجاوز الحد الأقصى (${maxGrade})` };
+                }
+                const rounded = Math.round(num * 10) / 10;
+                return { valid: true, sanitizedValue: rounded, message: '' };
+            }
+
+            calculateResultText(studentGrades, subjectType, failGrade) {
+                const total = (studentGrades.coursework || 0) + (studentGrades.attendance || 0) +
+                    (studentGrades.practical || 0) + (studentGrades.final || 0);
+
+                const type = (subjectType || '').trim();
+                let isFailedByExam = false;
+
+                if (type.includes('نظري') && !type.includes('عملي') && (studentGrades.final === 0 || studentGrades.final === null)) {
+                    isFailedByExam = true;
+                }
+                if (type.includes('عملي') && !type.includes('نظري') && (studentGrades.practical === 0 || studentGrades.practical === null)) {
+                    isFailedByExam = true;
+                }
+                if (type.includes('نظري') && type.includes('عملي') &&
+                    ((studentGrades.final === 0 || studentGrades.final === null) || (studentGrades.practical === 0 || studentGrades.practical === null))) {
+                    isFailedByExam = true;
+                }
+
+                if (isFailedByExam) return 'راسب';
+
+                const fail = failGrade || 50;
+                return total >= fail ? 'ناجح' : 'راسب';
+            }
+
+            calculateResultStatus(failedCount, totalSubjects, failedThreshold, allowedCarryOver) {
+                if (failedCount === 0) return 'ناجح';
+                if (failedCount <= allowedCarryOver) return 'ناجح بحمل';
+                if (failedCount > allowedCarryOver && failedCount < failedThreshold) return 'مكمل';
+                if (failedCount >= failedThreshold) return 'راسب';
+                return 'قيد الرصد';
+            }
+        }
+
+        // =================================================================
+        // 7. SEARCH AND FILTER
+        // =================================================================
+        class SearchAndFilter {
+            constructor() {
+                this.searchTerm = '';
+                this.sortField = null;
+                this.sortOrder = 'asc';
+            }
+
+            setSearchTerm(term) { this.searchTerm = term.toLowerCase().trim(); }
+
+            applySortOption(option) {
+                switch (option) {
+                    case 'id_asc':
+                        this.sortField = 'academicNumber';
+                        this.sortOrder = 'asc';
+                        break;
+                    case 'id_desc':
+                        this.sortField = 'academicNumber';
+                        this.sortOrder = 'desc';
+                        break;
+                    case 'name_asc':
+                        this.sortField = 'name';
+                        this.sortOrder = 'asc';
+                        break;
+                    case 'name_desc':
+                        this.sortField = 'name';
+                        this.sortOrder = 'desc';
+                        break;
+                    case 'total_desc':
+                        this.sortField = 'total';
+                        this.sortOrder = 'desc';
+                        break;
+                    case 'total_asc':
+                        this.sortField = 'total';
+                        this.sortOrder = 'asc';
+                        break;
+                    default:
+                        this.sortField = null;
+                        this.sortOrder = 'asc';
+                }
+            }
+
+            search(items, fields) {
+                if (!this.searchTerm) return items;
+                return items.filter(item => {
+                    for (let field of fields) {
+                        const parts = field.split('.');
+                        let value = item;
+                        for (let p of parts) {
+                            if (value && typeof value === 'object') value = value[p];
+                            else break;
+                        }
+                        if (value && String(value).toLowerCase().includes(this.searchTerm)) return true;
+                    }
+                    return false;
+                });
+            }
+
+            sort(items, field, order = 'asc') {
+                if (!field) return items;
+                const sorted = [...items];
+                sorted.sort((a, b) => {
+                    let valA = a,
+                        valB = b;
+                    const parts = field.split('.');
+                    for (let p of parts) {
+                        if (valA && typeof valA === 'object') valA = valA[p];
+                        else valA = null;
+                        if (valB && typeof valB === 'object') valB = valB[p];
+                        else valB = null;
+                    }
+                    if (valA === null && valB === null) return 0;
+                    if (valA === null) return 1;
+                    if (valB === null) return -1;
+                    if (typeof valA === 'string' && typeof valB === 'string') {
+                        return order === 'asc' ? valA.localeCompare(valB) : valB.localeCompare(valA);
+                    }
+                    return order === 'asc' ? valA - valB : valB - valA;
+                });
+                return sorted;
+            }
+        }
+
+        // =================================================================
+        // 8. INPUT GRADES TABLE
+        // =================================================================
+        class InputGradesTable {
+            constructor(containerId, onSaveCallback = null) {
+                this.containerId = containerId;
+                this.api = new APIClient();
+                this.validator = new ValidationService();
+                this.ui = new UIManager();
+                this.searchFilter = new SearchAndFilter();
+
+                this.students = [];
+                this.currentSubjectId = null;
+                this.onSaveCallback = onSaveCallback;
+
+                this.currentSubjectData = null;
+                this.currentSubjectType = '';
+                this.currentFailGrade = 50;
+                this.hasPractical = false;
+                this.gradesData = {};
+
+                this.currentLevelId = 1;
+                this.currentYearId = 3;
+
+                this.handleFocusClear = this.handleFocusClear.bind(this);
+                this.handleArrowNavigation = this.handleArrowNavigation.bind(this);
+                this.preventNonNumeric = this.preventNonNumeric.bind(this);
+                this.handleGradeInput = this.handleGradeInput.bind(this);
+                this.handleActionClick = this.handleActionClick.bind(this);
+                this.validateAndPreventInvalidInput = this.validateAndPreventInvalidInput.bind(this);
+                this.checkSubjectData = this.checkSubjectData.bind(this);
+
+                this.onSaveComplete = null;
+            }
+
+            setOnSaveComplete(callback) {
+                this.onSaveComplete = callback;
+            }
+
+            checkSubjectData() {
+                if (!this.currentSubjectData) {
+                    this.ui.showError('❌ لم يتم تحميل بيانات المادة. يرجى تحديث الصفحة.');
+                    return false;
+                }
+                const hasValidData = (this.currentSubjectData.courseWorkDegree > 0) ||
+                    (this.currentSubjectData.finalTheoretical > 0) ||
+                    (this.currentSubjectData.attendance > 0) ||
+                    (this.currentSubjectData.practical > 0);
+                if (!hasValidData) {
+                    this.ui.showError('⚠️ بيانات المادة غير مكتملة (جميع الدرجات العظمى صفر). يرجى تحديث الصفحة أو التواصل مع المسؤول.');
+                    return false;
+                }
+                return true;
+            }
+
+            async load(subjectId) {
+                if (!subjectId) return;
+                this.currentSubjectId = subjectId;
+
+                this.ui.showLoading('جاري تحميل بيانات الطلاب...');
+                try {
+                    // ===== التعديل: استخدام /subjects بدلاً من /doctor/subject =====
+                    this.currentSubjectData = await this.api.getSubjectById(subjectId);
+
+                    if (!this.currentSubjectData) {
+                        this.ui.showError('❌ لم يتم تحميل بيانات المادة.');
+                        this.ui.hideLoading();
+                        this.render();
+                        return;
+                    }
+
+                    if (!this.checkSubjectData()) {
+                        this.ui.hideLoading();
+                        this.render();
+                        return;
+                    }
+
+                    this.currentLevelId = this.currentSubjectData?.levelId || 1;
+                    this.currentSubjectType = this.currentSubjectData.subjectType || '';
+                    this.currentFailGrade = this.currentSubjectData.failGrade || 50;
+                    this.hasPractical = this.currentSubjectData?.practical > 0;
+
+                    this.students = await this.api.getStudentsBySubject(subjectId);
+                    if (!this.students || this.students.length === 0) {
+                        this.render();
+                        this.ui.hideLoading();
+                        return;
+                    }
+
+                    const gradesData = await this.api.getGrades(subjectId);
+                    console.log('📥 البيانات الخام من API:', gradesData);
+
+                    this.gradesData = {};
+                    for (const student of this.students) {
+                        const sid = student.id;
+                        const key = String(sid);
+                        const studentData = gradesData.gradeData && gradesData.gradeData[key]
+                            ? gradesData.gradeData[key]
+                            : {};
+
+                        const midtermValue = studentData.midtermTheoretical !== undefined && studentData.midtermTheoretical !== null
+                            ? studentData.midtermTheoretical
+                            : '';
+
+                        const finalValue = studentData.finalTheoretical !== undefined && studentData.finalTheoretical !== null
+                            ? studentData.finalTheoretical
+                            : '';
+
+                        const practicalValue = studentData.practical !== undefined && studentData.practical !== null
+                            ? studentData.practical
+                            : '';
+
+                        const courseworkValue = studentData.coursework !== undefined && studentData.coursework !== null
+                            ? studentData.coursework
+                            : '';
+
+                        const attendanceValue = studentData.attendance !== undefined && studentData.attendance !== null
+                            ? studentData.attendance
+                            : '';
+
+                        const hasGrade = studentData.hasGrade === true;
+
+                        this.gradesData[key] = {
+                            midterm: {
+                                value: midtermValue,
+                                fromDB: hasGrade && midtermValue !== ''
+                            },
+                            final: {
+                                value: finalValue,
+                                fromDB: hasGrade && finalValue !== ''
+                            },
+                            practical: {
+                                value: practicalValue,
+                                fromDB: hasGrade && practicalValue !== ''
+                            },
+                            coursework: {
+                                value: courseworkValue,
+                                fromDB: hasGrade && courseworkValue !== ''
+                            },
+                            attendance: {
+                                value: attendanceValue,
+                                fromDB: hasGrade && attendanceValue !== ''
+                            }
+                        };
+
+                        console.log(`📥 الطالب ${student.academicNumber}: midterm=${midtermValue}, final=${finalValue}, hasGrade=${hasGrade}`);
+                    }
+
+                    this.render();
+                } catch (error) {
+                    console.error('Error loading input table:', error);
+                    this.ui.showError('حدث خطأ في تحميل بيانات الطلاب');
+                    this.render();
+                } finally {
+                    this.ui.hideLoading();
+                }
+            }
+
+            render() {
+                const container = document.getElementById(this.containerId);
+                if (!container) return;
+
+                if (!this.currentSubjectData || !this.checkSubjectData()) {
+                    container.innerHTML = `
+                            <div class="empty-msg" style="color:#EF4444;">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <p style="margin-top:10px;">⚠️ بيانات المادة غير مكتملة أو لم يتم تحميلها.</p>
+                                <p style="font-size:0.9rem; color:#64748b;">يرجى تحديث الصفحة أو التواصل مع المسؤول.</p>
+                            </div>
+                        `;
+                    return;
+                }
+
+                if (!this.students || this.students.length === 0) {
+                    container.innerHTML = '<div class="empty-msg"><i class="fas fa-folder-open"></i> لا يوجد طلاب مسجلين في هذه المادة</div>';
+                    return;
+                }
+
+                let filteredStudents = [...this.students];
+                if (this.searchFilter.searchTerm) {
+                    filteredStudents = this.searchFilter.search(filteredStudents, ['name', 'academicNumber']);
+                }
+                if (this.searchFilter.sortField) {
+                    filteredStudents = this.searchFilter.sort(filteredStudents, this.searchFilter.sortField, this.searchFilter.sortOrder);
+                }
+
+                // ===== قراءة الدرجات العظمى من بيانات المادة (الأسماء الصحيحة من الـ Model) =====
+                const maxMidterm = this.currentSubjectData?.midtermTheoretical || 0;
+                const maxFinal = this.currentSubjectData?.finalTheoretical || 0;
+                const maxPractical = this.currentSubjectData?.practical || 0;
+                const maxCoursework = this.currentSubjectData?.courseWorkDegree || 0;
+                const maxAttendance = this.currentSubjectData?.attendance || 0;
+
+                console.log('📊 القيم العظمى:', { maxMidterm, maxFinal, maxPractical, maxCoursework, maxAttendance });
+
+                const inputStyle = 'style="text-align:center;width:65px;padding:6px 4px;border:1px solid #E5E7EB;border-radius:6px;font-size:12px;"';
+
+                let html = `
+                        <div class="table-wrapper">
+                            <table class="data-table" id="input-grades-table">
+                                <thead><tr>
+                                    <th>#</th>
+                                    <th>الرقم الجامعي</th>
+                                    <th>اسم الطالب</th>
+                                    <th>النصفي (${maxMidterm})</th>
+                                    <th>النهائي (${maxFinal})</th>
+                                    ${this.hasPractical ? `<th>العملي (${maxPractical})</th>` : ''}
+                                    <th>أعمال فصل (${maxCoursework})</th>
+                                    <th>المواظبة (${maxAttendance})</th>
+                                    <th>المجموع</th>
+                                    <th>الإجراءات</th>
+                                </tr></thead>
+                                <tbody>
+                    `;
+
+                filteredStudents.forEach((student, index) => {
+                    const sid = student.id;
+                    const key = String(sid);
+                    const gd = this.gradesData[key] || {
+                        midterm: { value: '', fromDB: false },
+                        final: { value: '', fromDB: false },
+                        practical: { value: '', fromDB: false },
+                        coursework: { value: '', fromDB: false },
+                        attendance: { value: '', fromDB: false }
+                    };
+
+                    const mid = gd.midterm.value;
+                    const fin = gd.final.value;
+                    const prac = gd.practical.value;
+                    const cw = gd.coursework.value;
+                    const att = gd.attendance.value;
+
+                    const midFromDB = gd.midterm.fromDB;
+                    const finFromDB = gd.final.fromDB;
+                    const pracFromDB = gd.practical.fromDB;
+                    const cwFromDB = gd.coursework.fromDB;
+                    const attFromDB = gd.attendance.fromDB;
+
+                    const midNum = mid !== '' ? parseFloat(mid) : null;
+                    const finNum = fin !== '' ? parseFloat(fin) : null;
+                    const pracNum = prac !== '' ? parseFloat(prac) : null;
+                    const cwNum = cw !== '' ? parseFloat(cw) : null;
+                    const attNum = att !== '' ? parseFloat(att) : null;
+
+                    let allPresent = midNum !== null && finNum !== null && cwNum !== null && attNum !== null;
+                    if (this.hasPractical) {
+                        allPresent = allPresent && pracNum !== null;
+                    }
+
+                    let total = null;
+                    if (allPresent) {
+                        total = midNum + finNum + (pracNum || 0) + cwNum + attNum;
+                    }
+
+                    const isDisabled = midFromDB || finFromDB || pracFromDB || cwFromDB || attFromDB;
+                    const disabledAttr = isDisabled ? 'disabled' : '';
+                    const savedClass = isDisabled ? 'saved' : '';
+                    const tooltipTitle = isDisabled ? 'هذه الدرجة محفوظة في قاعدة البيانات ولا يمكن تعديلها' : '';
+
+                    let practicalCell = '';
+                    if (this.hasPractical) {
+                        practicalCell = `<td><input type="text" inputmode="numeric" class="grade-input practical-input ${savedClass}" value="${prac}" placeholder="0-${maxPractical}" data-student-id="${sid}" data-field="practical" data-max="${maxPractical}" ${disabledAttr} title="${tooltipTitle}" ${inputStyle}></td>`;
+                    }
+
+                    html += `
+                            <tr data-student-id="${sid}" data-student-name="${student.name}">
+                                <td>${index + 1}</td>
+                                <td>${student.academicNumber}</td>
+                                <td>${student.name}</td>
+                                <td><input type="text" inputmode="numeric" class="grade-input midterm-input ${savedClass}" value="${mid}" placeholder="0-${maxMidterm}" data-student-id="${sid}" data-field="midterm" data-max="${maxMidterm}" ${disabledAttr} title="${tooltipTitle}" ${inputStyle}></td>
+                                <td><input type="text" inputmode="numeric" class="grade-input final-input ${savedClass}" value="${fin}" placeholder="0-${maxFinal}" data-student-id="${sid}" data-field="final" data-max="${maxFinal}" ${disabledAttr} title="${tooltipTitle}" ${inputStyle}></td>
+                                ${practicalCell}
+                                <td><input type="text" inputmode="numeric" class="grade-input coursework-input ${savedClass}" value="${cw}" placeholder="0-${maxCoursework}" data-student-id="${sid}" data-field="coursework" data-max="${maxCoursework}" ${disabledAttr} title="${tooltipTitle}" ${inputStyle}></td>
+                                <td><input type="text" inputmode="numeric" class="grade-input attendance-input ${savedClass}" value="${att}" placeholder="0-${maxAttendance}" data-student-id="${sid}" data-field="attendance" data-max="${maxAttendance}" ${disabledAttr} title="${tooltipTitle}" ${inputStyle}></td>
+                                <td><strong class="total-display">${total !== null ? total : '—'}</strong></td>
+                                <td>
+                                    <div class="action-icons">
+                                        ${!isDisabled ? `<i class="fas fa-save" title="حفظ الدرجات المدخلة" data-action="save-all" data-student-id="${sid}" style="color:#10B981;cursor:pointer;"></i>` : '<i class="fas fa-check-circle" title="محفوظة في قاعدة البيانات" style="color:#10B981;"></i>'}
+                                        ${!isDisabled ? `<i class="fas fa-undo-alt" title="إعادة تعيين الدرجات" data-action="reset-all" data-student-id="${sid}" style="color:#F59E0B;cursor:pointer;"></i>` : ''}
+                                    </div>
+                                </td>
+                            </tr>
+                        `;
+                });
+                html += '</tbody></table></div>';
+                container.innerHTML = html;
+                this.attachEvents();
+                this.setupFullArrowNavigation();
+            }
+
+            setupFullArrowNavigation() {
+                const inputs = document.querySelectorAll('#input-grades-table .grade-input:not([disabled])');
+                inputs.forEach(input => {
+                    input.removeEventListener('keydown', this.handleArrowNavigation);
+                    input.addEventListener('keydown', this.handleArrowNavigation);
+                });
+            }
+
+            handleArrowNavigation(event) {
+                const key = event.key;
+                if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(key)) return;
+                event.preventDefault();
+                const current = event.target;
+                const allInputs = Array.from(document.querySelectorAll('#input-grades-table .grade-input:not([disabled])'));
+                const idx = allInputs.indexOf(current);
+                if (idx === -1) return;
+                const row = current.closest('tr');
+                const rowInputs = Array.from(row.querySelectorAll('.grade-input:not([disabled])'));
+                const cols = rowInputs.length;
+                let targetIdx = -1;
+                if (key === 'ArrowLeft') targetIdx = idx + 1;
+                else if (key === 'ArrowRight') targetIdx = idx - 1;
+                else if (key === 'ArrowDown') targetIdx = idx + cols;
+                else if (key === 'ArrowUp') targetIdx = idx - cols;
+                if (targetIdx < 0 || targetIdx >= allInputs.length) return;
+                const target = allInputs[targetIdx];
+                if (target) {
+                    target.focus();
+                    target.select();
+                }
+            }
+
+            attachEvents() {
+                document.querySelectorAll('#input-grades-table .action-icons i[data-action]').forEach(icon => {
+                    icon.removeEventListener('click', this.handleActionClick);
+                    icon.addEventListener('click', this.handleActionClick);
+                });
+                document.querySelectorAll('#input-grades-table .grade-input:not([disabled])').forEach(input => {
+                    input.removeEventListener('input', this.handleGradeInput);
+                    input.addEventListener('input', this.handleGradeInput);
+                    input.removeEventListener('keydown', this.preventNonNumeric);
+                    input.addEventListener('keydown', this.preventNonNumeric);
+                    input.removeEventListener('blur', this.validateAndPreventInvalidInput);
+                    input.addEventListener('blur', this.validateAndPreventInvalidInput);
+                    input.removeEventListener('focus', this.handleFocusClear);
+                    input.addEventListener('focus', this.handleFocusClear);
+                });
+            }
+
+            handleFocusClear(event) {
+                const input = event.target;
+                if (input.value == '0' || input.value === '') {
+                    input.value = '';
+                }
+            }
+
+            validateAndPreventInvalidInput(event) {
+                const input = event.target;
+                const val = input.value;
+                const max = parseInt(input.getAttribute('data-max') || 0);
+                if (val !== '') {
+                    const num = parseFloat(val);
+                    if (!isNaN(num) && num > max) {
+                        this.ui.showError(`⚠️ القيمة ${num} أكبر من الدرجة العظمى (${max})`);
+                        const studentId = parseInt(input.getAttribute('data-student-id'));
+                        const field = input.getAttribute('data-field');
+                        const key = String(studentId);
+                        input.value = '';
+                        const gd = this.gradesData[key]?.[field];
+                        if (gd && !gd.fromDB) {
+                            gd.value = '';
+                        }
+                        this.updateRowTotal(input.closest('tr'), studentId);
+                        input.classList.add('error');
+                        setTimeout(() => input.classList.remove('error'), 2000);
+                    }
+                }
+            }
+
+            preventNonNumeric(event) {
+                if (['Backspace', 'Delete', 'Tab', 'Escape', 'Enter', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown',
+                    'Home', 'End'
+                ].includes(event.key)) return;
+                if (event.key === '.') {
+                    if (event.target.value.includes('.')) event.preventDefault();
+                    return;
+                }
+                if (!/^[0-9]$/.test(event.key)) event.preventDefault();
+            }
+
+            async handleActionClick(event) {
+                const icon = event.currentTarget;
+                const action = icon.getAttribute('data-action');
+                const studentId = parseInt(icon.getAttribute('data-student-id'));
+                if (action === 'save-all') await this.saveAllGradesForStudent(studentId);
+                else if (action === 'reset-all') {
+                    if (confirm('هل أنت متأكد من إعادة تعيين الدرجات لهذا الطالب؟')) await this.resetGradesForStudent(studentId);
+                }
+            }
+
+            async saveAllGradesForStudent(studentId) {
+                if (!this.checkSubjectData()) return;
+
+                const row = document.querySelector(`tr[data-student-id="${studentId}"]`);
+                if (!row) return;
+
+                const midInput = row.querySelector('.midterm-input');
+                const finInput = row.querySelector('.final-input');
+                const pracInput = row.querySelector('.practical-input');
+                const cwInput = row.querySelector('.coursework-input');
+                const attInput = row.querySelector('.attendance-input');
+
+                const key = String(studentId);
+                const gd = this.gradesData[key] || {};
+                if (gd.midterm?.fromDB || gd.final?.fromDB || gd.practical?.fromDB || gd.coursework?.fromDB || gd.attendance?.fromDB) {
+                    this.ui.showWarning('⚠️ هذه الدرجات محفوظة بالفعل في قاعدة البيانات');
+                    return;
+                }
+
+                const fields = [
+                    { input: midInput, type: 'النصفي', max: this.currentSubjectData?.midtermTheoretical || 0 },
+                    { input: finInput, type: 'النهائي', max: this.currentSubjectData?.finalTheoretical || 0 },
+                    { input: cwInput, type: 'أعمال الفصل', max: this.currentSubjectData?.courseWorkDegree || 0 },
+                    { input: attInput, type: 'المواظبة', max: this.currentSubjectData?.attendance || 0 }
+                ];
+
+                if (this.hasPractical) {
+                    fields.push({ input: pracInput, type: 'العملي', max: this.currentSubjectData?.practical || 0 });
+                }
+
+                const values = {};
+                let allValid = true;
+                let hasAnyValue = false;
+                let emptyFields = [];
+
+                for (const f of fields) {
+                    const val = f.input ? f.input.value.trim() : '';
+                    if (val === '') {
+                        emptyFields.push(f.type);
+                        f.input?.classList.add('empty-error');
+                        allValid = false;
+                    } else {
+                        f.input?.classList.remove('empty-error');
+                        const num = parseFloat(val);
+                        if (isNaN(num) || num < 0 || num > f.max) {
+                            allValid = false;
+                            this.ui.showError(`❌ قيمة غير صالحة في حقل ${f.type} (يجب أن تكون بين 0 و ${f.max})`);
+                            f.input?.classList.add('error');
+                            setTimeout(() => f.input?.classList.remove('error'), 3000);
+                            return;
+                        }
+                        values[f.type] = num;
+                        hasAnyValue = true;
+                    }
+                }
+
+                if (!allValid) {
+                    const fieldsList = emptyFields.join('، ');
+                    this.ui.showError(`⚠️ يجب عليك ملء جميع الحقول: ${fieldsList}`);
+                    setTimeout(() => {
+                        document.querySelectorAll('.empty-error').forEach(el => el.classList.remove('empty-error'));
+                    }, 3000);
+                    return;
+                }
+
+                if (!hasAnyValue) {
+                    this.ui.showWarning('⚠️ لم يتم إدخال أي درجات لحفظها');
+                    return;
+                }
+
+                const grades = {
+                    midterm: values['النصفي'] || 0,
+                    final: values['النهائي'] || 0,
+                    practical: values['العملي'] || 0,
+                    coursework: values['أعمال الفصل'] || 0,
+                    attendance: values['المواظبة'] || 0
+                };
+                const total = grades.midterm + grades.final + grades.practical + grades.coursework + grades.attendance;
+                const resultText = this.validator.calculateResultText({
+                    coursework: grades.coursework,
+                    attendance: grades.attendance,
+                    practical: grades.practical,
+                    final: grades.final
+                }, this.currentSubjectType, this.currentFailGrade);
+
+                const yearId = this.currentSubjectData?.yearId || 3;
+                const subjectSemester = this.currentSubjectData?.semesterName || "الفصل الأول";
+                const semesterName = subjectSemester.includes("الثاني") ? false : true;
+
+                const payload = {
+                    studentId: studentId,
+                    subjectId: this.currentSubjectId,
+                    levelId: this.currentLevelId,
+                    yearId: yearId,
+                    midtermTheoretical: grades.midterm,
+                    finalTheoretical: grades.final,
+                    practical: grades.practical,
+                    courseWork: grades.coursework,
+                    attendance: grades.attendance,
+                    total: total,
+                    resultText: resultText,
+                    semesterName: semesterName
+                };
+
+                console.log('📤 الـ payload المرسل:', payload);
+
+                this.ui.showLoading('جاري حفظ الدرجات...');
+                try {
+                    const result = await this.api.saveFullGrade(payload);
+                    console.log('📥 نتيجة الحفظ:', result);
+                    if (result && result.success) {
+                        if (this.gradesData[key]) {
+                            this.gradesData[key].midterm.fromDB = true;
+                            this.gradesData[key].final.fromDB = true;
+                            this.gradesData[key].practical.fromDB = true;
+                            this.gradesData[key].coursework.fromDB = true;
+                            this.gradesData[key].attendance.fromDB = true;
+                        }
+                        this.updateRowTotal(row, studentId);
+                        this.ui.showSuccess('✅ تم حفظ الدرجات بنجاح');
+
+                        if (this.onSaveComplete) {
+                            await this.onSaveComplete();
+                        }
+
+                        this.render();
+                    } else {
+                        this.ui.showError(`❌ فشل الحفظ: ${result?.message || 'خطأ غير معروف'}`);
+                    }
+                } catch (error) {
+                    console.error('Save all error:', error);
+                    this.ui.showError('حدث خطأ في حفظ الدرجات');
+                } finally {
+                    this.ui.hideLoading();
+                }
+            }
+
+            async resetGradesForStudent(studentId) {
+                const row = document.querySelector(`tr[data-student-id="${studentId}"]`);
+                if (!row) return;
+                const inputs = row.querySelectorAll('.grade-input');
+                const key = String(studentId);
+                let changed = false;
+                inputs.forEach(input => {
+                    const field = input.getAttribute('data-field');
+                    const gd = this.gradesData[key]?.[field];
+                    if (gd && !gd.fromDB) {
+                        gd.value = '';
+                        changed = true;
+                    }
+                });
+                if (changed) {
+                    this.render();
+                    this.ui.showSuccess('تم إعادة تعيين الدرجات');
+                } else {
+                    this.ui.showInfo('لا توجد درجات لإعادة تعيينها');
+                }
+                if (this.onSaveCallback) await this.onSaveCallback();
+            }
+
+            handleGradeInput(event) {
+                const input = event.target;
+                const row = input.closest('tr');
+                const studentId = parseInt(row.getAttribute('data-student-id'));
+                const field = input.getAttribute('data-field');
+                const value = input.value;
+                const max = parseInt(input.getAttribute('data-max') || 0);
+
+                input.classList.remove('empty-error');
+                input.classList.remove('error');
+
+                if (value !== '') {
+                    const num = parseFloat(value);
+                    if (!isNaN(num) && num > max) {
+                        input.classList.add('error');
+                        return;
+                    } else {
+                        input.classList.remove('error');
+                    }
+                }
+
+                const key = String(studentId);
+                const gd = this.gradesData[key]?.[field];
+                if (gd && !gd.fromDB) {
+                    gd.value = value !== '' ? parseFloat(value) : '';
+                }
+                this.updateRowTotal(row, studentId);
+            }
+
+            updateRowTotal(row, studentId) {
+                const key = String(studentId);
+                const gd = this.gradesData[key] || {};
+
+                const mid = gd.midterm?.value !== undefined && gd.midterm.value !== '' ? parseFloat(gd.midterm.value) : null;
+                const fin = gd.final?.value !== undefined && gd.final.value !== '' ? parseFloat(gd.final.value) : null;
+                const prac = gd.practical?.value !== undefined && gd.practical.value !== '' ? parseFloat(gd.practical.value) : null;
+                const cw = gd.coursework?.value !== undefined && gd.coursework.value !== '' ? parseFloat(gd.coursework.value) : null;
+                const att = gd.attendance?.value !== undefined && gd.attendance.value !== '' ? parseFloat(gd.attendance.value) : null;
+
+                let hasAll = mid !== null && fin !== null && cw !== null && att !== null;
+                if (this.hasPractical) {
+                    hasAll = hasAll && prac !== null;
+                }
+
+                let total = null;
+                if (hasAll) {
+                    total = (mid || 0) + (fin || 0) + (prac || 0) + (cw || 0) + (att || 0);
+                }
+
+                const totalDisplay = row.querySelector('.total-display');
+                if (totalDisplay) totalDisplay.textContent = total !== null ? total : '—';
+            }
+
+            setSearchTerm(term) {
+                this.searchFilter.setSearchTerm(term);
+                this.render();
+            }
+
+            setSortOption(option) {
+                this.searchFilter.applySortOption(option);
+                this.render();
+            }
+
+            async saveAllGrades() {
+                if (!this.checkSubjectData()) return;
+                let savedCount = 0;
+                for (const student of this.students) {
+                    const key = String(student.id);
+                    const gd = this.gradesData[key] || {};
+                    if (!gd.midterm?.fromDB && !gd.final?.fromDB && !gd.practical?.fromDB && !gd.coursework?.fromDB && !gd.attendance?.fromDB) {
+                        await this.saveAllGradesForStudent(student.id);
+                        savedCount++;
+                    }
+                }
+                this.ui.showSuccess(`تم حفظ درجات ${savedCount} طالب بنجاح`);
+
+                if (this.onSaveComplete) {
+                    await this.onSaveComplete();
+                }
+
+                if (this.onSaveCallback) await this.onSaveCallback();
+            }
+
+            async resetAllGrades() {
+                if (!confirm('⚠️ هل أنت متأكد من إعادة تعيين جميع الدرجات غير المحفوظة؟')) return;
+                for (const student of this.students) {
+                    const key = String(student.id);
+                    const gd = this.gradesData[key] || {};
+                    if (!gd.midterm?.fromDB && !gd.final?.fromDB && !gd.practical?.fromDB && !gd.coursework?.fromDB && !gd.attendance?.fromDB) {
+                        await this.resetGradesForStudent(student.id);
+                    }
+                }
+                this.ui.showSuccess('تم إعادة تعيين جميع الدرجات غير المحفوظة');
+
+                if (this.onSaveComplete) {
+                    await this.onSaveComplete();
+                }
+
+                if (this.onSaveCallback) await this.onSaveCallback();
+            }
+        }
+
+        // =================================================================
+        // 9. DISPLAY GRADES TABLE (تم تعديل الفلتر)
+        // =================================================================
+        class DisplayGradesTable {
+            constructor(containerId) {
+                this.containerId = containerId;
+                this.api = new APIClient();
+                this.validator = new ValidationService();
+                this.ui = new UIManager();
+                this.searchFilter = new SearchAndFilter();
+
+                this.students = [];
+                this.allGrades = {};
+                this.currentSubjectId = null;
+                this.currentSubjectName = null;
+                this.currentSubjectType = '';
+                this.currentFailGrade = 50;
+                this.hasPractical = false;
+                this.reportFilter = 'all';
+            }
+
+            async load(subjectId) {
+                if (!subjectId) return;
+
+                this.currentSubjectId = subjectId;
+                this.ui.showLoading('جاري تحميل الدرجات...');
+
+                try {
+                    const subject = await this.api.getSubjectById(subjectId);
+                    this.hasPractical = subject && subject.practical > 0;
+                    this.currentSubjectName = subject?.subjectName || '—';
+                    this.currentSubjectType = subject?.subjectType || '';
+                    this.currentFailGrade = subject?.failGrade || 50;
+
+                    this.students = await this.api.getStudentsBySubject(subjectId);
+
+                    if (!this.students || this.students.length === 0) {
+                        this.render();
+                        return;
+                    }
+
+                    const gradesData = await this.api.getGrades(subjectId);
+                    console.log('📥 بيانات العرض من API:', gradesData);
+
+                    this.allGrades = {};
+                    for (const student of this.students) {
+                        const sid = student.id;
+                        const key = String(sid);
+
+                        const studentData = gradesData.gradeData && gradesData.gradeData[key]
+                            ? gradesData.gradeData[key]
+                            : {};
+
+                        this.allGrades[key] = {
+                            midterm: studentData.midtermTheoretical !== undefined ? studentData.midtermTheoretical : null,
+                            final: studentData.finalTheoretical !== undefined ? studentData.finalTheoretical : null,
+                            practical: studentData.practical !== undefined ? studentData.practical : null,
+                            coursework: studentData.coursework !== undefined ? studentData.coursework : null,
+                            attendance: studentData.attendance !== undefined ? studentData.attendance : null
+                        };
+                    }
+
+                    this.render();
+                } catch (error) {
+                    console.error('Error loading display table:', error);
+                    this.ui.showError('حدث خطأ في تحميل الدرجات');
+                } finally {
+                    this.ui.hideLoading();
+                }
+            }
+
+            // دالة مساعدة لحساب النتيجة النصية
+            _calculateResultText(studentGrades) {
+                return this.validator.calculateResultText({
+                    coursework: studentGrades.coursework || 0,
+                    attendance: studentGrades.attendance || 0,
+                    practical: studentGrades.practical || 0,
+                    final: studentGrades.final || 0
+                }, this.currentSubjectType, this.currentFailGrade);
+            }
+
+            render() {
+                const container = document.getElementById(this.containerId);
+                if (!container) return;
+
+                if (!this.students || this.students.length === 0) {
+                    container.innerHTML =
+                        '<div class="empty-msg"><i class="fas fa-folder-open"></i> لا يوجد طلاب مسجلين في هذه المادة</div>';
+                    return;
+                }
+
+                // ===== بناء البيانات الكاملة مع حساب النتيجة =====
+                let rowsData = this.students.map(student => {
+                    const key = String(student.id);
+                    const grades = this.allGrades[key] || {};
+                    const midterm = grades.midterm !== null ? parseFloat(grades.midterm) : null;
+                    const final = grades.final !== null ? parseFloat(grades.final) : null;
+                    const practical = grades.practical !== null ? parseFloat(grades.practical) : null;
+                    const coursework = grades.coursework !== null ? parseFloat(grades.coursework) : null;
+                    const attendance = grades.attendance !== null ? parseFloat(grades.attendance) : null;
+
+                    let total = null;
+                    let totalCalculated = 0;
+                    let allPresent = true;
+
+                    if (midterm !== null) totalCalculated += midterm;
+                    else allPresent = false;
+                    if (final !== null) totalCalculated += final;
+                    else allPresent = false;
+                    if (coursework !== null) totalCalculated += coursework;
+                    else allPresent = false;
+                    if (attendance !== null) totalCalculated += attendance;
+                    else allPresent = false;
+                    if (this.hasPractical) {
+                        if (practical !== null) totalCalculated += practical;
+                        else allPresent = false;
+                    }
+
+                    total = allPresent ? totalCalculated : null;
+
+                    // حساب النتيجة النصية
+                    const resultText = total !== null ? this._calculateResultText({
+                        coursework: coursework || 0,
+                        attendance: attendance || 0,
+                        practical: practical || 0,
+                        final: final || 0
+                    }) : 'قيد الرصد';
+
+                    return {
+                        student,
+                        midterm,
+                        final,
+                        practical,
+                        coursework,
+                        attendance,
+                        total,
+                        resultText,
+                        allPresent
+                    };
+                });
+
+                // ===== تطبيق الفلتر =====
+                if (this.reportFilter !== 'all') {
+                    rowsData = rowsData.filter(row => {
+                        // تجاهل الطلاب الذين ليس لديهم مجموع كامل (قيد الرصد)
+                        if (row.total === null) return false;
+                        switch (this.reportFilter) {
+                            case 'failed':
+                                return row.resultText === 'راسب';
+                            case 'passed':
+                                return row.resultText === 'ناجح';
+                            case 'excellent':
+                                return row.total >= 90;
+                            case 'top': {
+                                const validTotals = rowsData.filter(r => r.total !== null).map(r => r.total);
+                                if (validTotals.length === 0) return false;
+                                const maxTotal = Math.max(...validTotals);
+                                return row.total === maxTotal;
+                            }
+                            case 'lowest': {
+                                const validTotals = rowsData.filter(r => r.total !== null).map(r => r.total);
+                                if (validTotals.length === 0) return false;
+                                const minTotal = Math.min(...validTotals);
+                                return row.total === minTotal;
+                            }
+                            default:
+                                return true;
+                        }
+                    });
+                }
+
+                // ===== ترتيب تنازلي حسب المجموع =====
+                rowsData.sort((a, b) => {
+                    if (a.total === null && b.total === null) return 0;
+                    if (a.total === null) return 1;
+                    if (b.total === null) return -1;
+                    return b.total - a.total;
+                });
+
+                // ===== إضافة الترتيب =====
+                let rank = 1;
+                let prevTotal = null;
+                let rankCounter = 1;
+                rowsData.forEach((row, index) => {
+                    if (row.total !== null) {
+                        if (prevTotal !== null && row.total < prevTotal) {
+                            rank = rankCounter;
+                        }
+                        row.rank = rank;
+                        rankCounter++;
+                        prevTotal = row.total;
+                    } else {
+                        row.rank = '-';
+                    }
+                });
+
+                // ===== تطبيق البحث والترتيب الإضافي =====
+                let filteredData = [...rowsData];
+                if (this.searchFilter.searchTerm) {
+                    filteredData = this.searchFilter.search(filteredData, ['student.name', 'student.academicNumber']);
+                }
+                if (this.searchFilter.sortField) {
+                    filteredData = this.searchFilter.sort(filteredData, this.searchFilter.sortField, this.searchFilter.sortOrder);
+                }
+
+                // ===== بناء الجدول =====
+                const practicalColumn = this.hasPractical ? '<th>العملي</th>' : '';
+
+                const html = `
+                        <div class="table-wrapper">
+                            <table class="data-table" id="display-grades-table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>الترتيب</th>
+                                        <th>الرقم الجامعي</th>
+                                        <th>اسم الطالب</th>
+                                        <th>النصفي</th>
+                                        <th>النهائي</th>
+                                        ${practicalColumn}
+                                        <th>أعمال فصل</th>
+                                        <th>المواظبة</th>
+                                        <th>المجموع</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${filteredData.map((row, index) => {
+                    const practicalCell = this.hasPractical ? `<td>${row.practical !== null ? row.practical : '—'}</td>` : '';
+                    return `
+                                            <tr>
+                                                <td>${index + 1}</td>
+                                                <td><strong>${row.rank}</strong></td>
+                                                <td>${row.student.academicNumber}</td>
+                                                <td>${row.student.name}</td>
+                                                <td>${row.midterm !== null ? row.midterm : '—'}</td>
+                                                <td>${row.final !== null ? row.final : '—'}</td>
+                                                ${practicalCell}
+                                                <td>${row.coursework !== null ? row.coursework : '—'}</td>
+                                                <td>${row.attendance !== null ? row.attendance : '—'}</td>
+                                                <td><strong>${row.total !== null ? row.total : '—'}</strong></td>
+                                            </tr>
+                                        `;
+                }).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+
+                container.innerHTML = html;
+            }
+
+            getStatusClass(status) {
+                if (status === 'ناجح') return 'status-pass';
+                if (status === 'ناجح بحمل') return 'status-carry';
+                if (status === 'مكمل') return 'status-supp';
+                if (status === 'قيد الرصد') return 'status-monitor';
+                if (status === 'راسب') return 'status-fail';
+                return 'status-empty';
+            }
+
+            setReportFilter(filter) {
+                this.reportFilter = filter;
+                this.render();
+            }
+
+            setSearchTerm(term) {
+                this.searchFilter.setSearchTerm(term);
+                this.render();
+            }
+
+            setSortOption(optionValue) {
+                this.searchFilter.applySortOption(optionValue);
+                this.render();
+            }
+
+            async refresh() {
+                if (this.currentSubjectId) await this.load(this.currentSubjectId);
+            }
+
+            getStats() {
+                let passCount = 0,
+                    failCount = 0,
+                    excellentCount = 0;
+                let totalSum = 0,
+                    totalCount = 0;
+
+                const rowsData = this.students.map(student => {
+                    const key = String(student.id);
+                    const grades = this.allGrades[key] || {};
+                    const midterm = grades.midterm !== null ? parseFloat(grades.midterm) : null;
+                    const final = grades.final !== null ? parseFloat(grades.final) : null;
+                    const practical = grades.practical !== null ? parseFloat(grades.practical) : null;
+                    const coursework = grades.coursework !== null ? parseFloat(grades.coursework) : null;
+                    const attendance = grades.attendance !== null ? parseFloat(grades.attendance) : null;
+
+                    let total = null;
+                    let totalCalculated = 0;
+                    let allPresent = true;
+
+                    if (midterm !== null) totalCalculated += midterm;
+                    else allPresent = false;
+                    if (final !== null) totalCalculated += final;
+                    else allPresent = false;
+                    if (coursework !== null) totalCalculated += coursework;
+                    else allPresent = false;
+                    if (attendance !== null) totalCalculated += attendance;
+                    else allPresent = false;
+                    if (this.hasPractical) {
+                        if (practical !== null) totalCalculated += practical;
+                        else allPresent = false;
+                    }
+
+                    total = allPresent ? totalCalculated : null;
+                    return { total, allPresent };
+                });
+
+                rowsData.forEach(row => {
+                    if (row.total !== null) {
+                        totalSum += row.total;
+                        totalCount++;
+                        if (row.total >= 90) excellentCount++;
+                        if (row.total >= this.currentFailGrade) passCount++;
+                        else failCount++;
+                    }
+                });
+
+                const average = totalCount > 0 ? (totalSum / totalCount) : 0;
+
+                return {
+                    pass: passCount,
+                    fail: failCount,
+                    excellent: excellentCount,
+                    average: average.toFixed(1)
+                };
+            }
+        }
+
+        // =================================================================
+        // 10. GRADES MANAGER
+        // =================================================================
+        class GradesManager {
+            constructor() {
+                this.api = new APIClient();
+                this.ui = new UIManager();
+                this.currentSubjectId = null;
+                this.inputTable = null;
+                this.displayTable = null;
+            }
+
+            linkTables(inputTable, displayTable) {
+                this.inputTable = inputTable;
+                this.displayTable = displayTable;
+
+                if (this.inputTable) {
+                    this.inputTable.setOnSaveComplete(async () => {
+                        if (this.displayTable && this.currentSubjectId) {
+                            await this.displayTable.refresh();
+                            this.ui.showInfo('🔄 تم تحديث جدول العرض تلقائياً');
+                        }
+                    });
+                }
+            }
+
+            async onSubjectChange(subjectId) {
+                this.currentSubjectId = subjectId;
+                if (this.inputTable) {
+                    await this.inputTable.load(subjectId);
+                }
+                if (this.displayTable) {
+                    await this.displayTable.load(subjectId);
+                }
+            }
+
+            async refreshData() {
+                this.ui.showLoading('جاري تحديث البيانات من قاعدة البيانات...');
+                try {
+                    if (this.inputTable && this.currentSubjectId) {
+                        await this.inputTable.load(this.currentSubjectId);
+                    }
+                    if (this.displayTable && this.currentSubjectId) {
+                        await this.displayTable.refresh();
+                    }
+                    this.ui.showSuccess('✅ تم تحديث البيانات من قاعدة البيانات بنجاح');
+                } catch (error) {
+                    console.error('Refresh error:', error);
+                    this.ui.showError('حدث خطأ في تحديث البيانات');
+                } finally {
+                    this.ui.hideLoading();
+                }
+            }
+
+            async saveAllGrades() {
+                if (!this.inputTable) {
+                    this.ui.showError('جدول الإدخال غير متاح');
+                    return;
+                }
+                await this.inputTable.saveAllGrades();
+            }
+
+            async resetAllGrades() {
+                if (!this.inputTable) {
+                    this.ui.showError('جدول الإدخال غير متاح');
+                    return;
+                }
+                await this.inputTable.resetAllGrades();
+            }
+        }
+
+        // =================================================================
+        // 11. SUBJECTS LIST
+        // =================================================================
+        class SubjectsList {
+            constructor(containerId, onSubjectChange = null) {
+                this.containerId = containerId;
+                this.api = new APIClient();
+                this.auth = new AuthManager();
+                this.ui = new UIManager();
+                this.subjects = [];
+                this.selectedSubjectId = null;
+                this.onSubjectChange = onSubjectChange;
+                this.init();
+            }
+
+            async init() {
+                await this.loadSubjects();
+                this.render();
+                this.attachEvents();
+            }
+
+            async loadSubjects() {
+                this.ui.showLoading('جاري تحميل المواد...');
+                try {
+                    const userId = this.auth.getUserId();
+                    if (!userId) {
+                        this.ui.showError('الرجاء تسجيل الدخول أولاً');
+                        this.subjects = [];
+                        return;
+                    }
+
+                    const doctor = await this.api.getDoctorByUserId(parseInt(userId));
+                    if (!doctor) {
+                        this.ui.showError('لم يتم العثور على بيانات الدكتور');
+                        this.subjects = [];
+                        return;
+                    }
+
+                    const doctorId = doctor.doctorId || doctor.id;
+                    if (!doctorId) {
+                        this.ui.showError('معرف الدكتور غير موجود');
+                        this.subjects = [];
+                        return;
+                    }
+
+                    this.subjects = await this.api.getSubjectsByDoctor(doctorId);
+
+                    if (!this.subjects || this.subjects.length === 0) {
+                        this.ui.showWarning('لا توجد مواد مسندة لهذا الدكتور');
+                        return;
+                    }
+
+                    if (this.subjects.length > 0) {
+                        this.selectedSubjectId = this.subjects[0].id || this.subjects[0].subjectId;
+                        if (this.onSubjectChange) {
+                            const selected = this.getSelectedSubject();
+                            this.onSubjectChange(selected);
+                        }
+                    }
+                } catch (error) {
+                    console.error('Error loading subjects:', error);
+                    this.ui.showError('حدث خطأ في تحميل المواد');
+                    this.subjects = [];
+                } finally {
+                    this.ui.hideLoading();
+                }
+            }
+
+            render() {
+                const container = document.getElementById(this.containerId);
+                if (!container) return;
+
+                if (!this.subjects || this.subjects.length === 0) {
+                    container.innerHTML = `
+                            <div class="selection-bar">
+                                <label><i class="fas fa-book"></i> المادة:</label>
+                                <select disabled><option>لا توجد مواد متاحة</option></select>
+                            </div>
+                        `;
+                    return;
+                }
+
+                const html = `
+                        <div class="selection-bar">
+                            <label><i class="fas fa-book"></i> المادة:</label>
+                            <select id="subjects-select" class="select-filter">
+                                ${this.subjects.map(subject => {
+                    const id = subject.id || subject.subjectId;
+                    const name = subject.name || subject.subjectName || 'مادة';
+                    return `
+                                    <option value="${id}" ${this.selectedSubjectId === id ? 'selected' : ''}>
+                                        ${name}
+                                    </option>
+                                `;
+                }).join('')}
+                            </select>
+                        </div>
+                    `;
+                container.innerHTML = html;
+            }
+
+            attachEvents() {
+                const select = document.getElementById('subjects-select');
+                if (select) {
+                    select.addEventListener('change', (e) => {
+                        this.selectedSubjectId = parseInt(e.target.value);
+                        if (this.onSubjectChange) {
+                            const selectedSubject = this.getSelectedSubject();
+                            this.onSubjectChange(selectedSubject);
+                        }
+                    });
+                }
+            }
+
+            getSelectedSubject() {
+                return this.subjects.find(s => {
+                    const id = s.id || s.subjectId;
+                    return id === this.selectedSubjectId;
+                }) || null;
+            }
+
+            getSelectedSubjectId() {
+                return this.selectedSubjectId;
+            }
+
+            async refresh() {
+                await this.loadSubjects();
+                this.render();
+                this.attachEvents();
+                if (this.onSubjectChange && this.selectedSubjectId) {
+                    const selectedSubject = this.getSelectedSubject();
+                    this.onSubjectChange(selectedSubject);
+                }
+            }
+        }
+
+        // =================================================================
+        // 12. تهيئة الصفحة
+        // =================================================================
+        (async function init() {
+            const auth = new AuthManager();
+            const api = new APIClient();
+            api.setAuthManager(auth);
+
+            const userId = localStorage.getItem('userId') || sessionStorage.getItem('userId');
+            let doctor = null;
+            let doctorName = 'دكتور';
+
+            if (userId) {
+                try {
+                    doctor = await api.getDoctorByUserId(parseInt(userId));
+                    if (doctor && doctor.fullName) {
+                        doctorName = doctor.fullName;
+                    }
+                } catch (e) {
+                    console.error('Error loading doctor:', e);
+                }
+            }
+
+            const welcomeTitle = document.getElementById('welcomeTitle');
+            if (welcomeTitle) welcomeTitle.innerHTML = `مرحباً بك ${doctorName}`;
+
+            // ===== تهيئة القائمة الجانبية =====
+            const sidebar = document.getElementById('sidebarMenu');
+            const overlay = document.getElementById('menuOverlay');
+            const menuToggle = document.getElementById('menuToggleBtn');
+            const closeSidebar = document.getElementById('closeSidebarBtn');
+
+            function openMenu() {
+                sidebar.classList.add('open');
+                overlay.classList.add('show');
+            }
+
+            function closeMenu() {
+                sidebar.classList.remove('open');
+                overlay.classList.remove('show');
+            }
+
+            menuToggle.addEventListener('click', openMenu);
+            closeSidebar.addEventListener('click', closeMenu);
+            overlay.addEventListener('click', closeMenu);
+
+            document.querySelectorAll('.menu-main-title').forEach(title => {
+                title.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    const parent = this.parentElement;
+                    parent.classList.toggle('open');
+                });
+            });
+
+            // ===== دالة عرض التوست =====
+            function showToast(message, type = 'success') {
+                const toast = document.getElementById('toastMsg');
+                const text = document.getElementById('toastText');
+                text.textContent = message;
+                toast.classList.add('show');
+                if (type === 'error') {
+                    toast.style.backgroundColor = '#EF4444';
+                } else if (type === 'warning') {
+                    toast.style.backgroundColor = '#F59E0B';
+                } else {
+                    toast.style.backgroundColor = '#1F2937';
+                }
+                setTimeout(() => { toast.classList.remove('show'); }, 3000);
+            }
+
+            // ===== إظهار/إخفاء كلمة المرور =====
+            document.querySelectorAll('.show-pwd-toggle').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const targetId = this.getAttribute('data-target');
+                    const input = document.getElementById(targetId);
+                    if (input) {
+                        const isPassword = input.type === 'password';
+                        input.type = isPassword ? 'text' : 'password';
+                        this.querySelector('i').className = isPassword ? 'fas fa-eye-slash' : 'fas fa-eye';
+                    }
+                });
+            });
+
+            // ===== التحقق من قوة كلمة المرور =====
+            const newPasswordInput = document.getElementById('newPassword');
+            const strengthDiv = document.getElementById('password-strength');
+            const strengthText = document.getElementById('strength-text');
+
+            newPasswordInput.addEventListener('input', function () {
+                const val = this.value;
+                if (val.length === 0) {
+                    strengthDiv.style.display = 'none';
+                    return;
+                }
+                strengthDiv.style.display = 'block';
+                let score = 0;
+                if (val.length >= 6) score++;
+                if (val.length >= 10) score++;
+                if (/[a-z]/.test(val) && /[A-Z]/.test(val)) score++;
+                if (/\d/.test(val)) score++;
+                if (/[^a-zA-Z0-9]/.test(val)) score++;
+                const levels = ['ضعيفة', 'ضعيفة', 'متوسطة', 'جيدة', 'قوية', 'قوية جداً'];
+                const colors = ['#EF4444', '#EF4444', '#F59E0B', '#FBBF24', '#10B981', '#059669'];
+                const idx = Math.min(score, 5);
+                strengthText.textContent = levels[idx];
+                strengthText.style.color = colors[idx];
+            });
+
+            // ===== متغيرات للكلاسات =====
+            let subjectsList = null;
+            let inputTable = null;
+            let displayTable = null;
+            let gradesManager = null;
+            let gradesInitialized = false;
+
+            // ===== عرض إدارة الدرجات =====
+            async function showGradesManagement() {
+                closeMenu();
+                const welcomeMsg = document.getElementById('welcomeMessage');
+                const dynamicContent = document.getElementById('dynamicContent');
+                welcomeMsg.style.display = 'none';
+                dynamicContent.style.display = 'block';
+
+                if (!gradesInitialized) {
+                    gradesManager = new GradesManager();
+
+                    inputTable = new InputGradesTable('input-grades-container', async () => {
+                        if (displayTable && subjectsList.selectedSubjectId) {
+                            await displayTable.refresh();
+                        }
+                    });
+
+                    displayTable = new DisplayGradesTable('display-grades-container');
+
+                    gradesManager.linkTables(inputTable, displayTable);
+
+                    subjectsList = new SubjectsList('subjects-container', async (subject) => {
+                        if (subject) {
+                            const subjectId = subject.id || subject.subjectId;
+                            await gradesManager.onSubjectChange(subjectId);
+                            const name = subject.name || subject.subjectName || 'مادة';
+                            showToast(`تم اختيار المادة: ${name}`, 'info');
+                        }
+                    });
+
+                    // ربط أحداث التبويبات
+                    const tabs = document.querySelectorAll('#grades-tabs .tab-btn');
+                    const tabContents = {
+                        'input-tab': document.getElementById('input-tab'),
+                        'display-tab': document.getElementById('display-tab')
+                    };
+                    tabs.forEach(tab => {
+                        tab.addEventListener('click', () => {
+                            const tabId = tab.getAttribute('data-tab');
+                            tabs.forEach(t => t.classList.remove('active'));
+                            tab.classList.add('active');
+                            Object.values(tabContents).forEach(c => c?.classList.remove('active'));
+                            if (tabContents[tabId]) tabContents[tabId].classList.add('active');
+                            if (tabId === 'display-tab' && subjectsList && subjectsList
+                                .selectedSubjectId) {
+                                const subjectId = subjectsList.selectedSubjectId;
+                                gradesManager.onSubjectChange(subjectId);
+                            }
+                        });
+                    });
+
+                    // ربط البحث والترتيب في تبويب الإدخال
+                    document.getElementById('input-search-input')?.addEventListener('input', (e) => {
+                        if (inputTable) inputTable.setSearchTerm(e.target.value);
+                    });
+                    document.getElementById('input-sort-select')?.addEventListener('change', (e) => {
+                        if (inputTable) inputTable.setSortOption(e.target.value);
+                    });
+
+                    // ربط البحث والترتيب في تبويب العرض
+                    document.getElementById('display-search-input')?.addEventListener('input', (e) => {
+                        if (displayTable) displayTable.setSearchTerm(e.target.value);
+                    });
+                    document.getElementById('display-sort-select')?.addEventListener('change', (e) => {
+                        if (displayTable) displayTable.setSortOption(e.target.value);
+                    });
+
+                    // أزرار شريط الإدخال
+                    document.getElementById('btn-refresh-data')?.addEventListener('click', async () => {
+                        if (gradesManager) await gradesManager.refreshData();
+                    });
+
+                    document.getElementById('btn-save-all-grades')?.addEventListener('click', async () => {
+                        if (gradesManager) await gradesManager.saveAllGrades();
+                    });
+
+                    document.getElementById('btn-reset-all-grades')?.addEventListener('click', async () => {
+                        if (gradesManager) await gradesManager.resetAllGrades();
+                    });
+
+                    // زر الإحصائيات في تبويب الإدخال
+                    document.getElementById('btn-show-stats')?.addEventListener('click', () => {
+                        if (displayTable) {
+                            const stats = displayTable.getStats();
+                            document.getElementById('stats-pass').textContent = stats.pass;
+                            document.getElementById('stats-fail').textContent = stats.fail;
+                            document.getElementById('stats-excellent').textContent = stats.excellent;
+                            document.getElementById('stats-average').textContent = stats.average;
+                            document.getElementById('statsModal').classList.add('show');
+                        } else {
+                            showToast('الرجاء تحميل البيانات أولاً', 'warning');
+                        }
+                    });
+
+                    // زر الإحصائيات في تبويب العرض
+                    document.getElementById('btn-show-stats-display')?.addEventListener('click', () => {
+                        if (displayTable) {
+                            const stats = displayTable.getStats();
+                            document.getElementById('stats-pass').textContent = stats.pass;
+                            document.getElementById('stats-fail').textContent = stats.fail;
+                            document.getElementById('stats-excellent').textContent = stats.excellent;
+                            document.getElementById('stats-average').textContent = stats.average;
+                            document.getElementById('statsModal').classList.add('show');
+                        } else {
+                            showToast('الرجاء تحميل البيانات أولاً', 'warning');
+                        }
+                    });
+
+                    // إغلاق نافذة الإحصائيات
+                    document.getElementById('closeStatsBtn')?.addEventListener('click', () => {
+                        document.getElementById('statsModal').classList.remove('show');
+                    });
+
+                    // إغلاق نافذة الإحصائيات بالنقر خارجها
+                    document.getElementById('statsModal')?.addEventListener('click', (e) => {
+                        if (e.target === e.currentTarget) {
+                            document.getElementById('statsModal').classList.remove('show');
+                        }
+                    });
+
+                    gradesInitialized = true;
+                } else {
+                    if (subjectsList) {
+                        await subjectsList.refresh();
+                    }
+                }
+            }
+
+            // ===== ربط أزرار القائمة =====
+            document.getElementById('menu-grades-btn')?.addEventListener('click', showGradesManagement);
+
+            document.getElementById('menu-reports-btn')?.addEventListener('click', function () {
+                closeMenu();
+                const modal = document.getElementById('reportModal');
+                if (modal) modal.style.display = 'block';
+            });
+
+            document.getElementById('menu-change-password-btn')?.addEventListener('click', function () {
+                closeMenu();
+                const modal = document.getElementById('passwordModal');
+                if (modal) {
+                    modal.style.display = 'block';
+                    document.getElementById('currentPassword').value = '';
+                    document.getElementById('newPassword').value = '';
+                    document.getElementById('confirmPassword').value = '';
+                    document.getElementById('password-strength').style.display = 'none';
+                    document.querySelectorAll('.show-pwd-toggle i').forEach(i => {
+                        i.className = 'fas fa-eye';
+                    });
+                    document.querySelectorAll('.password-modal input[type="password"]').forEach(inp => {
+                        inp.type = 'password';
+                    });
+                }
+            });
+
+            document.getElementById('menu-library-btn')?.addEventListener('click', function () {
+                closeMenu();
+                showToast('سيتم فتح المكتبة الرقمية قريباً', 'info');
+            });
+
+            document.getElementById('logoutBtn')?.addEventListener('click', function () {
+                auth.logout();
+                showToast('تم تسجيل الخروج بنجاح', 'success');
+                setTimeout(() => { window.location.href = 'home.html'; }, 1000);
+            });
+
+            // ===== إغلاق النوافذ المنبثقة =====
+            document.getElementById('closeReportModalBtn')?.addEventListener('click', function () {
+                document.getElementById('reportModal').style.display = 'none';
+            });
+
+            document.getElementById('cancelPasswordBtn')?.addEventListener('click', function () {
+                document.getElementById('passwordModal').style.display = 'none';
+            });
+
+            // ===== حفظ كلمة المرور =====
+            document.getElementById('savePasswordBtn')?.addEventListener('click', async function () {
+                const current = document.getElementById('currentPassword').value.trim();
+                const newPwd = document.getElementById('newPassword').value.trim();
+                const confirm = document.getElementById('confirmPassword').value.trim();
+
+                if (!current || !newPwd || !confirm) {
+                    showToast('الرجاء ملء جميع الحقول', 'error');
+                    return;
+                }
+                if (newPwd !== confirm) {
+                    showToast('كلمة المرور الجديدة وتأكيدها غير متطابقين', 'error');
+                    return;
+                }
+                if (newPwd.length < 6) {
+                    showToast('كلمة المرور الجديدة يجب أن تكون 6 أحرف على الأقل', 'error');
+                    return;
+                }
+                if (newPwd === current) {
+                    showToast('كلمة المرور الجديدة يجب أن تكون مختلفة عن القديمة', 'error');
+                    return;
+                }
+
+                const userId = localStorage.getItem('userId') || sessionStorage.getItem('userId');
+                if (!userId) {
+                    showToast('الرجاء تسجيل الدخول أولاً', 'error');
+                    return;
+                }
+
+                const saveBtn = document.getElementById('savePasswordBtn');
+                const originalText = saveBtn.innerHTML;
+                saveBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> جاري الحفظ...';
+                saveBtn.disabled = true;
+
+                try {
+                    const result = await api.changePassword(parseInt(userId), current, newPwd);
+                    if (result && result.success) {
+                        showToast('✅ تم تغيير كلمة المرور بنجاح', 'success');
+                        document.getElementById('passwordModal').style.display = 'none';
+                        document.getElementById('currentPassword').value = '';
+                        document.getElementById('newPassword').value = '';
+                        document.getElementById('confirmPassword').value = '';
+                        document.getElementById('password-strength').style.display = 'none';
+                    } else {
+                        const errMsg = result?.message || 'فشل تغيير كلمة المرور';
+                        showToast(`❌ ${errMsg}`, 'error');
+                    }
+                } catch (err) {
+                    console.error('Change password error:', err);
+                    showToast('❌ حدث خطأ أثناء الاتصال بالسيرفر', 'error');
+                } finally {
+                    saveBtn.innerHTML = originalText;
+                    saveBtn.disabled = false;
+                }
+            });
+
+            // ===== خيارات التقارير =====
+            document.querySelectorAll('.report-option').forEach(opt => {
+                opt.addEventListener('click', function () {
+                    const filter = this.getAttribute('data-filter');
+                    const filterName = this.querySelector('span')?.innerText || filter;
+                    if (displayTable) {
+                        displayTable.setReportFilter(filter);
+                    }
+                    showToast(`تم التصفية: ${filterName}`, 'info');
+                    document.getElementById('reportModal').style.display = 'none';
+                });
+            });
+
+            showToast(`مرحباً د. ${doctorName}`, 'success');
+        })();
+    </script>
+
+</body>
+</html>
